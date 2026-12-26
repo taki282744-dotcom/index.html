@@ -19,17 +19,19 @@
     canvas#gameCanvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
     #top-bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:20;pointer-events:none}
     .top-left-group{display:flex;align-items:center;gap:6px;pointer-events:auto}
-    .top-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(15,23,42,.54);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+    .top-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(15,23,42,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
     .time-pill{font-size:11px;padding:5px 10px;color:#fef08a}
     .top-actions{display:flex;gap:6px;pointer-events:auto}
-    .icon-btn{width:35px;height:35px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.54);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s ease}
+    .icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s ease,opacity .15s ease}
     .icon-btn:active{transform:scale(.9)}
+    .icon-btn.muted{opacity:.55}
     #hud{position:absolute;top:calc(env(safe-area-inset-top,0px) + 48px);left:12px;right:12px;z-index:15;pointer-events:none;display:flex;flex-direction:column;align-items:center}
-    #live-score{font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(15,23,42,.55),0 10px 24px rgba(0,0,0,.35);line-height:1;letter-spacing:-1px}
+    #live-score{font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(15,23,42,.5),0 10px 26px rgba(0,0,0,.35);line-height:1;letter-spacing:-1px}
     #hud-badges{margin-top:7px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-    .hud-chip{padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.26);color:#fff;display:inline-flex;align-items:center;gap:4px}
+    .hud-chip{padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(15,23,42,.68);border:1px solid rgba(255,255,255,.26);color:#fff;display:inline-flex;align-items:center;gap:4px}
+    .hud-chip.awakened{background:linear-gradient(90deg,rgba(250,204,21,.38),rgba(232,121,249,.38));border-color:#fef08a;color:#fef9c3;box-shadow:0 0 12px rgba(250,204,21,.5)}
     #orb-bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 52px);left:12px;z-index:16;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-width:146px}
-    .orb-bar-item{background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:4px 7px;font-size:10.5px;font-weight:800}
+    .orb-bar-item{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:4px 7px;font-size:10.5px;font-weight:800}
     .orb-bar-head{display:flex;justify-content:space-between;gap:6px;margin-bottom:3px}
     .orb-bar-track{width:100%;height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
     .orb-bar-fill{height:100%;border-radius:99px}
@@ -44,15 +46,15 @@
     .skill-label{font-size:9px;font-weight:900;letter-spacing:.2px;margin-top:3px;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.85)}
     .skill-key{position:absolute;top:5px;font-size:8px;font-weight:900;opacity:.75;z-index:2}
     .skill-cd-overlay{position:absolute;inset:0;background:rgba(15,23,42,.76);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;z-index:3}
-    #skill-banner{position:absolute;top:22%;left:50%;transform:translateX(-50%) scale(.86);z-index:24;pointer-events:none;padding:7px 20px;border-radius:999px;background:linear-gradient(90deg,rgba(15,23,42,.08),rgba(15,23,42,.88) 20%,rgba(15,23,42,.88) 80%,rgba(15,23,42,.08));border-top:1.5px solid rgba(254,240,138,.82);border-bottom:1.5px solid rgba(254,240,138,.82);color:#fef08a;font-size:14px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .2s ease,transform .22s ease}
+    #skill-banner{position:absolute;top:22%;left:50%;transform:translateX(-50%) scale(.86);z-index:24;pointer-events:none;padding:7px 22px;border-radius:999px;background:linear-gradient(90deg,rgba(15,23,42,.08),rgba(15,23,42,.88) 20%,rgba(15,23,42,.88) 80%,rgba(15,23,42,.08));border-top:1.5px solid rgba(254,240,138,.85);border-bottom:1.5px solid rgba(254,240,138,.85);color:#fef08a;font-size:14px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .22s ease,transform .22s ease}
     #skill-banner.show{opacity:1;transform:translateX(-50%) scale(1)}
     #ready-hint{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);z-index:16;pointer-events:none;text-align:center;animation:pulseHint 1.4s ease-in-out infinite}
-    #ready-hint .pill{display:inline-block;padding:10px 22px;border-radius:999px;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.45);font-size:15px;font-weight:900;letter-spacing:.5px;color:#fef08a;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    #ready-hint .pill{display:inline-block;padding:10px 22px;border-radius:999px;background:rgba(15,23,42,.7);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.45);font-size:15px;font-weight:900;letter-spacing:.5px;color:#fef08a;box-shadow:0 10px 24px rgba(0,0,0,.35)}
     #ready-sub{margin-top:6px;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)}
     @keyframes pulseHint{0%,100%{transform:translateX(-50%) scale(1);opacity:.94}50%{transform:translateX(-50%) scale(1.05);opacity:1}}
-    .overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 52px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(15,23,42,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+    .overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 52px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(15,23,42,.26);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
     .hidden{display:none!important;pointer-events:none!important}
-    .card{width:100%;max-width:392px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(24,33,56,.92),rgba(12,18,34,.96));border:1.5px solid rgba(255,255,255,.22);border-radius:26px;padding:18px 16px;box-shadow:0 22px 54px rgba(0,0,0,.55);text-align:center;overflow:hidden}
+    .card{width:100%;max-width:392px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(24,33,56,.91),rgba(12,18,34,.96));border:1.5px solid rgba(255,255,255,.22);border-radius:26px;padding:18px 16px;box-shadow:0 22px 54px rgba(0,0,0,.55);text-align:center;overflow:hidden}
     .card-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
     .logo-title{font-size:32px;font-weight:900;letter-spacing:-.4px;background:linear-gradient(180deg,#fff 0%,#fef08a 45%,#fb923c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(15,23,42,.65));margin-bottom:3px}
     .subtitle{font-size:11.5px;color:#cbd5e1;font-weight:600;margin-bottom:12px}
@@ -90,7 +92,7 @@
     .shop-item{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:10px}
     .shop-item.tier-rare{border-color:rgba(56,189,248,.38)}
     .shop-item.tier-epic{border-color:rgba(192,132,252,.52);background:linear-gradient(135deg,rgba(168,85,247,.14),rgba(255,255,255,.04))}
-    .shop-item.tier-legendary{border-color:rgba(250,204,21,.68);background:linear-gradient(135deg,rgba(245,158,11,.19),rgba(234,88,12,.08))}
+    .shop-item.tier-legendary{border-color:rgba(250,204,21,.72);background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(232,121,249,.09))}
     .shop-item.equipped{box-shadow:inset 0 0 0 2px #38bdf8}
     .item-icon{width:64px;height:64px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#1e3a8a,#0f172a);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden;cursor:pointer}
     .item-info{flex:1;min-width:0}
@@ -106,6 +108,7 @@
     .skill-tag{font-size:9.8px;line-height:1.25;color:#e2e8f0;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:3px 6px}
     .skill-tag strong{color:#7dd3fc}
     .skill-tag.s2 strong{color:#fde047}
+    .skill-tag.awk{background:linear-gradient(90deg,rgba(250,204,21,.16),rgba(232,121,249,.16));border-color:rgba(250,204,21,.45);color:#fef9c3}
     .item-controls{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
     .sound-test-btn{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.85);color:#cbd5e1;cursor:pointer}
     .toggle-pill{font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.8);color:#94a3b8;cursor:pointer}
@@ -132,6 +135,7 @@
           <div class="top-pill time-pill" id="top-time-pill">🌅 Sunrise</div>
         </div>
         <div class="top-actions">
+          <button class="icon-btn" id="btn-bgm" title="Toggle Music">🎵</button>
           <button class="icon-btn" id="btn-sfx" title="Toggle Sound">🔊</button>
           <button class="icon-btn" id="btn-fs" title="Fullscreen">⛶</button>
         </div>
@@ -148,7 +152,7 @@
 
       <div id="ready-hint" class="hidden">
         <div class="pill">TAP TO SOAR • USE YOUR 2 SKILLS!</div>
-        <div id="ready-sub">Glide past floating sky islands &amp; living sky spirits</div>
+        <div id="ready-sub">Relaxing Ghibli skies • Breaching whales • Living world</div>
       </div>
 
       <div id="skill-bar" class="hidden">
@@ -170,7 +174,7 @@
       <div id="screen-menu" class="overlay">
         <div class="card card-scroll">
           <div class="logo-title">SKYWARD WINGS</div>
-          <div class="subtitle">Anime Sky Odyssey • Cel-Shaded Flight • 2 Skills Per Bird</div>
+          <div class="subtitle">Living Anime Odyssey • Calm BGM • 26 Unique Skills</div>
 
           <div class="stats-grid">
             <div class="stat-box"><div class="stat-label">Best</div><div class="stat-val" id="menu-best">0</div></div>
@@ -185,12 +189,12 @@
             </div>
             <div class="eq-skills">
               <div class="eq-skill-box">
-                <div class="eq-skill-title" id="eq-s1-title">🌬️ Gust Dash</div>
-                <div class="eq-skill-desc" id="eq-s1-desc">Brief wind dash &amp; shield</div>
+                <div class="eq-skill-title" id="eq-s1-title">🌬️ Gust Cyclone</div>
+                <div class="eq-skill-desc" id="eq-s1-desc">Spinning wind cone dash</div>
               </div>
               <div class="eq-skill-box">
-                <div class="eq-skill-title" id="eq-s2-title">🪶 Soft Glide</div>
-                <div class="eq-skill-desc" id="eq-s2-desc">Gentle low-gravity glide</div>
+                <div class="eq-skill-title" id="eq-s2-title">🪶 Thermal Float</div>
+                <div class="eq-skill-desc" id="eq-s2-desc">Rising wind updraft glide</div>
               </div>
             </div>
           </div>
@@ -201,9 +205,9 @@
           </div>
 
           <div class="orb-legend">
-            • Dynamic <strong>Sunrise → Day → Sunset → Twilight → Starry Night</strong><br />
-            • Soar past <strong>Floating Sky Islands</strong> &amp; <strong>Sky Creatures</strong> (use skills to turn creatures into coins!)<br />
-            • Every <strong>5 pts</strong> = <strong>+10 Bonus Coins</strong> • Tap bottom orbs (or Q/E) for your <strong>2 Bird Skills</strong>
+            • <strong>Living World:</strong> Breaching Blue Whales, Mountain Spirit Guardians &amp; serene ambient music<br />
+            • <strong>Legendary Awakening (Score 20+):</strong> Legendary birds &amp; companions evolve into sparkling Awakened Forms!<br />
+            • Every <strong>5 pts</strong> = <strong>+10 Coins</strong> • <strong>26 completely unique visual skills</strong> across 13 birds
           </div>
         </div>
       </div>
@@ -261,12 +265,13 @@
       <div id="toast" class="toast"></div>
     </div>
   </div>
-
   <script>
   (function () {
     "use strict";
 
-    // Safe Storage (preserves existing coins, best score, owned skins)
+    // =========================================================================
+    // SAFE STORAGE (Preserves existing coins, best score, owned skins)
+    // =========================================================================
     const memStore = {};
     const SafeStore = {
       get(k, fb) {
@@ -281,15 +286,18 @@
 
     const STORE_KEY = "flappy_dash_save_v3";
     const save = Object.assign({
-      best: 0, coins: 0, sfx: true,
+      best: 0, coins: 0, sfx: true, bgm: true,
       armorStock: 0, magnetStock: 0, doubleStock: 0,
       autoArmor: true, autoMagnet: true, autoDouble: true,
       ownedSkins: ["classic"], equippedSkin: "classic"
     }, SafeStore.get(STORE_KEY, {}));
     if (!Array.isArray(save.ownedSkins) || save.ownedSkins.indexOf("classic") === -1) save.ownedSkins = ["classic"];
+    if (typeof save.bgm !== "boolean") save.bgm = true;
     function persist() { SafeStore.set(STORE_KEY, save); }
 
-    // Makoto Shinkai / Ghibli Sky Cycle
+    // =========================================================================
+    // MAKOTO SHINKAI / GHIBLI SKY PALETTES (Sunrise -> Day -> Sunset -> Night)
+    // =========================================================================
     function lerp(a, b, t) { return a + (b - a) * t; }
     function mixRGB(c1, c2, t) { return [lerp(c1[0], c2[0], t), lerp(c1[1], c2[1], t), lerp(c1[2], c2[2], t)]; }
     function rgba(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a + ")"; }
@@ -297,43 +305,43 @@
     const SKY_PHASES = [
       {
         name: "Sunrise", icon: "🌅",
-        top: [52, 74, 152], mid: [228, 134, 154], bot: [255, 214, 146],
-        sun: [255, 244, 194], cloudLit: [255, 238, 214], cloudShad: [144, 114, 170],
-        mtnFar: [108, 94, 156], mtnNear: [66, 60, 118],
-        seaTop: [248, 180, 150], seaBot: [86, 80, 148],
-        starAlpha: 0.14, nightGlow: 0.28, rayAlpha: 0.26, sunX: 282, sunY: 360
+        top: [54, 78, 158], mid: [232, 138, 158], bot: [255, 218, 152],
+        sun: [255, 246, 200], cloudLit: [255, 240, 218], cloudShad: [148, 118, 174],
+        mtnFar: [112, 98, 160], mtnNear: [68, 62, 122],
+        seaTop: [250, 184, 154], seaBot: [84, 78, 148],
+        starAlpha: 0.14, nightGlow: 0.28, rayAlpha: 0.26, sunX: 282, sunY: 356
       },
       {
         name: "Azure Day", icon: "☀️",
-        top: [12, 116, 230], mid: [78, 186, 252], bot: [208, 246, 255],
-        sun: [255, 254, 228], cloudLit: [255, 255, 255], cloudShad: [140, 192, 238],
-        mtnFar: [92, 166, 220], mtnNear: [50, 120, 176],
-        seaTop: [98, 202, 252], seaBot: [24, 108, 186],
-        starAlpha: 0.0, nightGlow: 0.0, rayAlpha: 0.2, sunX: 318, sunY: 106
+        top: [14, 118, 232], mid: [82, 188, 254], bot: [212, 248, 255],
+        sun: [255, 254, 230], cloudLit: [255, 255, 255], cloudShad: [140, 194, 240],
+        mtnFar: [94, 168, 222], mtnNear: [52, 124, 180],
+        seaTop: [100, 204, 254], seaBot: [24, 108, 188],
+        starAlpha: 0.0, nightGlow: 0.0, rayAlpha: 0.22, sunX: 318, sunY: 106
       },
       {
         name: "Golden Sunset", icon: "🌇",
-        top: [38, 42, 116], mid: [220, 86, 108], bot: [255, 186, 88],
-        sun: [255, 220, 124], cloudLit: [255, 214, 146], cloudShad: [108, 56, 106],
-        mtnFar: [114, 56, 100], mtnNear: [58, 32, 74],
-        seaTop: [252, 150, 96], seaBot: [72, 38, 90],
-        starAlpha: 0.12, nightGlow: 0.48, rayAlpha: 0.3, sunX: 162, sunY: 392
+        top: [40, 44, 120], mid: [222, 88, 110], bot: [255, 188, 92],
+        sun: [255, 222, 128], cloudLit: [255, 216, 150], cloudShad: [112, 58, 110],
+        mtnFar: [116, 58, 104], mtnNear: [60, 34, 78],
+        seaTop: [252, 152, 98], seaBot: [72, 38, 92],
+        starAlpha: 0.12, nightGlow: 0.48, rayAlpha: 0.30, sunX: 162, sunY: 390
       },
       {
         name: "Twilight", icon: "🌆",
-        top: [18, 24, 72], mid: [88, 54, 140], bot: [224, 120, 160],
-        sun: [248, 232, 255], cloudLit: [220, 148, 190], cloudShad: [42, 34, 92],
-        mtnFar: [52, 40, 98], mtnNear: [26, 22, 62],
-        seaTop: [128, 76, 148], seaBot: [22, 20, 60],
+        top: [18, 24, 74], mid: [90, 56, 144], bot: [226, 122, 164],
+        sun: [248, 234, 255], cloudLit: [222, 150, 194], cloudShad: [44, 36, 94],
+        mtnFar: [54, 42, 100], mtnNear: [28, 24, 64],
+        seaTop: [130, 78, 150], seaBot: [24, 22, 62],
         starAlpha: 0.68, nightGlow: 0.85, rayAlpha: 0.06, sunX: 112, sunY: 158
       },
       {
         name: "Starry Night", icon: "🌌",
-        top: [6, 12, 38], mid: [18, 38, 88], bot: [48, 88, 142],
-        sun: [236, 248, 255], cloudLit: [116, 150, 204], cloudShad: [16, 26, 62],
-        mtnFar: [24, 44, 88], mtnNear: [14, 26, 56],
-        seaTop: [38, 78, 136], seaBot: [10, 18, 44],
-        starAlpha: 1.0, nightGlow: 1.0, rayAlpha: 0.09, sunX: 300, sunY: 108
+        top: [6, 12, 38], mid: [18, 40, 90], bot: [50, 90, 146],
+        sun: [238, 249, 255], cloudLit: [118, 154, 208], cloudShad: [16, 26, 64],
+        mtnFar: [24, 46, 90], mtnNear: [14, 26, 58],
+        seaTop: [40, 80, 138], seaBot: [10, 18, 46],
+        starAlpha: 1.0, nightGlow: 1.0, rayAlpha: 0.10, sunX: 300, sunY: 108
       }
     ];
 
@@ -356,7 +364,9 @@
       };
     }
 
-    // Power-ups & 13 Anime Birds (2 Skills Each)
+    // =========================================================================
+    // POWER-UPS & 13 ANIME BIRDS — 26 COMPLETELY UNIQUE VISUAL SKILLS!
+    // =========================================================================
     const POWERUPS = [
       { id: "armor", name: "Wind Aegis", icon: "🛡️", price: 10, stockKey: "armorStock", autoKey: "autoArmor", desc: "Blocks 1 hit from islands or sky creatures + 1.6s recovery." },
       { id: "magnet", name: "Sky Magnet", icon: "🧲", price: 15, stockKey: "magnetStock", autoKey: "autoMagnet", desc: "Pulls floating coins smoothly toward your bird all flight." },
@@ -370,17 +380,17 @@
         body: "#38bdf8", breast: "#f8fafc", wingTop: "#0284c7", wingTip: "#e0f2fe",
         beak: "#f59e0b", eye: "#1e3a8a", crest: "swallow", tail: "forked",
         trailType: "wind", featherColors: ["#ffffff", "#bae6fd", "#38bdf8"], flapSfx: "wind", companion: null,
-        skill1: { icon: "🌬️", name: "Gust Dash", cd: 9.0, desc: "1.3s wind dash + brief shield", type: "dash", dur: 1.3, clearR: 80 },
-        skill2: { icon: "🪶", name: "Soft Glide", cd: 11.0, desc: "3.4s serene low-gravity glide", type: "glide", dur: 3.4 }
+        skill1: { icon: "🌬️", name: "Gust Cyclone", cd: 8.5, desc: "Spinning horizontal wind cone dash", type: "gustCyclone", dur: 1.4, clearR: 85, bonus: 2 },
+        skill2: { icon: "🪶", name: "Thermal Float", cd: 10.5, desc: "Rising updraft wind columns + slow glide", type: "thermalFloat", dur: 3.6 }
       },
       {
         id: "sakura", name: "Sakura Crane", tier: "rare", price: 100,
-        desc: "Spring blossom crane • Swirling cherry petals & koto chime",
+        desc: "Spring blossom crane • Swirling cherry petals & soft koto chime",
         body: "#fbcfe8", breast: "#ffffff", wingTop: "#f472b6", wingTip: "#be185d",
         beak: "#fb7185", eye: "#9d174d", crest: "plume", tail: "long",
         trailType: "petal", featherColors: ["#fdf2f8", "#f9a8d4", "#f472b6"], flapSfx: "sakura", companion: null,
-        skill1: { icon: "🌸", name: "Petal Drift", cd: 7.5, desc: "4.5s dreamy slow-fall float", type: "glide", dur: 4.5 },
-        skill2: { icon: "🌺", name: "Petal Pull", cd: 10.0, desc: "5.5s coin magnet + clears wisps", type: "vortex", dur: 5.5, clearR: 145 }
+        skill1: { icon: "🌸", name: "Cherry Storm", cd: 7.8, desc: "Sweeping pink petal tempest clears sky", type: "cherryStorm", dur: 1.8, bonus: 3 },
+        skill2: { icon: "🌺", name: "Lotus Magnet", cd: 9.8, desc: "Blooming sakura aura pulls coins + float", type: "lotusMagnet", dur: 5.5 }
       },
       {
         id: "cyber", name: "Neon Hawk", tier: "rare", price: 120,
@@ -388,35 +398,35 @@
         body: "#1e293b", breast: "#334155", wingTop: "#06b6d4", wingTip: "#67e8f9",
         beak: "#38bdf8", eye: "#22d3ee", crest: "visor", tail: "blade",
         trailType: "neon", featherColors: ["#22d3ee", "#38bdf8", "#a855f7"], flapSfx: "cyber", companion: null,
-        skill1: { icon: "⚡", name: "Pulse Dash", cd: 7.5, desc: "1.6s plasma dash smashing creatures", type: "dash", dur: 1.6, clearR: 110, bonus: 3 },
-        skill2: { icon: "📡", name: "EMP Wave", cd: 10.5, desc: "Zaps sky creatures into +3 coins", type: "blast", clearR: 230, bonus: 3 }
+        skill1: { icon: "⚡", name: "Holo Blink", cd: 7.2, desc: "Instant cyan afterimage warp dash", type: "holoBlink", dur: 1.5, clearR: 115, bonus: 3 },
+        skill2: { icon: "📡", name: "Laser Sweep", cd: 10.0, desc: "Dual cyan scanner beams vaporize creatures", type: "laserSweep", dur: 1.4, bonus: 3 }
       },
       {
         id: "ninja", name: "Shadow Crow", tier: "rare", price: 140,
-        desc: "Midnight raven with crimson scarf • Katana wind-slice SFX",
+        desc: "Midnight raven with crimson scarf • Velvety katana breeze SFX",
         body: "#1e293b", breast: "#334155", wingTop: "#0f172a", wingTip: "#ef4444",
         beak: "#cbd5e1", eye: "#dc2626", crest: "scarf", tail: "sharp",
         trailType: "shadow", featherColors: ["#334155", "#0f172a", "#ef4444"], flapSfx: "ninja", companion: null,
-        skill1: { icon: "💨", name: "Mist Phase", cd: 7.5, desc: "2.3s smoke veil through obstacles", type: "phase", dur: 2.3 },
-        skill2: { icon: "🌪️", name: "3 Wind Blades", cd: 9.5, desc: "Slices creatures ahead for +3 coins", type: "volley", count: 3, color: "#ef4444", bonus: 3 }
+        skill1: { icon: "💨", name: "Ink Veil", cd: 7.4, desc: "Sumi-e black & crimson smoke phase cloak", type: "inkVeil", dur: 2.5 },
+        skill2: { icon: "🌙", name: "Crescent Fan", cd: 9.2, desc: "3 spinning crimson crescent slashes", type: "crescentFan", bonus: 3 }
       },
       {
         id: "penguin", name: "Frost Owl", tier: "rare", price: 160,
-        desc: "Snowy crystal owl • Frost mist ribbon & ice chime",
+        desc: "Snowy crystal owl • Frost mist ribbon & warm crystalline chime",
         body: "#e0f2fe", breast: "#ffffff", wingTop: "#38bdf8", wingTip: "#0284c7",
         beak: "#f59e0b", eye: "#0284c7", crest: "owlEars", tail: "fan",
         trailType: "ice", featherColors: ["#ffffff", "#bae6fd", "#38bdf8"], flapSfx: "ice", companion: null,
-        skill1: { icon: "🧊", name: "Frost Barrier", cd: 8.5, desc: "6s ice shield absorbing 1 hit", type: "shield", dur: 6.0 },
-        skill2: { icon: "❄️", name: "Winter Slow", cd: 10.5, desc: "4.8s serene slow-motion flight", type: "slow", dur: 4.8 }
+        skill1: { icon: "🧊", name: "Hex Crystal", cd: 8.2, desc: "Rotating snowflake prism shield (1 hit)", type: "hexCrystal", dur: 6.5 },
+        skill2: { icon: "❄️", name: "Absolute Zero", cd: 10.2, desc: "Frosty screen freeze + slows time & foes", type: "absoluteZero", dur: 5.0 }
       },
       {
         id: "phoenix", name: "Crimson Phoenix", tier: "epic", price: 200,
-        desc: "Blazing firebird • Glowing flame ribbon & burning feathers",
+        desc: "Blazing firebird • Warm hearth fire ribbon & burning feathers",
         body: "#dc2626", breast: "#fed7aa", wingTop: "#f97316", wingTip: "#fef08a",
         beak: "#fde047", eye: "#f59e0b", crest: "flame", tail: "phoenix",
         trailType: "fire", featherColors: ["#fef08a", "#f97316", "#ef4444"], flapSfx: "fire", companion: "chibiPhoenix",
-        skill1: { icon: "🔥", name: "Blaze Dash", cd: 6.5, desc: "2.2s fire-comet dash (+4🪙/kill)", type: "dash", dur: 2.2, clearR: 135, bonus: 4 },
-        skill2: { icon: "☀️", name: "Phoenix Nova", cd: 9.5, desc: "Fiery shockwave + 6s Fire Shield", type: "novaShield", clearR: 290, dur: 6.0, bonus: 4 }
+        skill1: { icon: "🔥", name: "Flame Helix", cd: 6.4, desc: "Twin spiraling fire-ribbons dash (+4🪙)", type: "flameHelix", dur: 2.2, clearR: 135, bonus: 4 },
+        skill2: { icon: "☀️", name: "Solar Pillars", cd: 9.2, desc: "3 towering flame pillars erupt from sea!", type: "solarPillars", dur: 1.6, bonus: 4 }
       },
       {
         id: "dragon", name: "Golden Sky-Dragon", tier: "epic", price: 240,
@@ -424,62 +434,65 @@
         body: "#eab308", breast: "#fef9c3", wingTop: "#10b981", wingTip: "#fde047",
         beak: "#f59e0b", eye: "#059669", crest: "horns", tail: "dragon",
         trailType: "gold", featherColors: ["#fef08a", "#eab308", "#34d399"], flapSfx: "dragon", companion: "chibiDragon",
-        skill1: { icon: "🐉", name: "Dragon Beam", cd: 6.5, desc: "5 golden fireballs (+4🪙/kill)", type: "volley", count: 5, color: "#facc15", bonus: 4 },
-        skill2: { icon: "👑", name: "Royal Aura", cd: 10.0, desc: "6s 2x Coins + Magnet + Shield", type: "royalBuff", dur: 6.0 }
+        skill1: { icon: "🐉", name: "Dragon Cannon", cd: 6.6, desc: "Continuous golden dragon breath beam!", type: "dragonBeam", dur: 1.7, bonus: 4 },
+        skill2: { icon: "👑", name: "Jade Hoard", cd: 9.8, desc: "Rains 8 gold coins + emerald scale shield", type: "jadeHoard", dur: 6.5 }
       },
       {
         id: "koi", name: "Azure Sky-Heron", tier: "epic", price: 270,
-        desc: "Flowing aqua spirit heron • Liquid wave ribbon & bubbles",
+        desc: "Flowing aqua spirit heron • Liquid wave ribbon & marimba splash",
         body: "#06b6d4", breast: "#ecfeff", wingTop: "#0ea5e9", wingTip: "#fb7185",
         beak: "#f97316", eye: "#0e7490", crest: "plume", tail: "long",
         trailType: "water", featherColors: ["#ecfeff", "#67e8f9", "#fb7185"], flapSfx: "water", companion: "chibiKoi",
-        skill1: { icon: "🌊", name: "Tidal Surge", cd: 6.5, desc: "4 aqua waves clearing sky (+4🪙)", type: "volley", count: 4, color: "#38bdf8", bonus: 4 },
-        skill2: { icon: "🫧", name: "Aqua Haven", cd: 9.5, desc: "6.5s Bubble Shield + Coin Magnet", type: "vortexShield", dur: 6.5, clearR: 155 }
+        skill1: { icon: "🌊", name: "Tsunami Crest", cd: 6.8, desc: "Giant anime ocean wave sweeps the sky!", type: "tsunamiWave", bonus: 4 },
+        skill2: { icon: "🫧", name: "Pearl Dome", cd: 9.4, desc: "Iridescent bubble dome shield + coin pull", type: "pearlDome", dur: 6.5 }
       },
       {
         id: "wizard", name: "Arcane Owl-Mage", tier: "epic", price: 300,
-        desc: "Starlight mystic owl • Glowing violet rune ribbon",
+        desc: "Starlight mystic owl • Glowing violet rune ribbon & harp chime",
         body: "#6d28d9", breast: "#ddd6fe", wingTop: "#8b5cf6", wingTip: "#fde047",
         beak: "#fde047", eye: "#a855f7", crest: "wizardHat", tail: "fan",
         trailType: "arcane", featherColors: ["#e9d5ff", "#a855f7", "#fde047"], flapSfx: "wizard", companion: "chibiSpellbook",
-        skill1: { icon: "🔮", name: "Astral Phase", cd: 6.8, desc: "3.2s fly right through islands!", type: "phase", dur: 3.2 },
-        skill2: { icon: "✨", name: "Rune Rain", cd: 9.5, desc: "Clears nearby sky + 6 bonus coins", type: "starGift", clearR: 265, giftCoins: 6 }
+        skill1: { icon: "🔮", name: "Rune Circle", cd: 6.6, desc: "Rotating magic circle grants phase flight", type: "runeCircle", dur: 3.3 },
+        skill2: { icon: "✨", name: "Star Seekers", cd: 9.0, desc: "5 homing violet stars lock onto creatures!", type: "starSeekers", bonus: 4 }
       },
       {
         id: "thunder", name: "Storm Falcon", tier: "epic", price: 340,
-        desc: "Crackling storm raptor • Electric arc ribbon & thunder",
+        desc: "Crackling storm raptor • Electric arc ribbon & deep velvet thunder",
         body: "#1d4ed8", breast: "#dbeafe", wingTop: "#2563eb", wingTip: "#facc15",
         beak: "#fde047", eye: "#facc15", crest: "bolt", tail: "sharp",
         trailType: "lightning", featherColors: ["#fef08a", "#38bdf8", "#ffffff"], flapSfx: "thunder", companion: "chibiCloud",
-        skill1: { icon: "⚡", name: "Volt Flash", cd: 6.0, desc: "2.2s lightning dash (+4🪙/kill)", type: "dash", dur: 2.2, clearR: 145, bonus: 4 },
-        skill2: { icon: "⛈️", name: "Thunder Call", cd: 9.5, desc: "Blasts creatures + 4.5s Slow-Mo", type: "stormSlow", clearR: 340, dur: 4.5, bonus: 4 }
+        skill1: { icon: "⚡", name: "Chain Bolt", cd: 6.0, desc: "Jagged lightning arcs chain all creatures!", type: "chainBolt", bonus: 4 },
+        skill2: { icon: "⛈️", name: "Tempest Eye", cd: 9.4, desc: "Swirling storm ring slows time + shield", type: "tempestEye", dur: 5.0 }
       },
       {
         id: "angel", name: "Celestial Seraph", tier: "legendary", price: 450,
-        desc: "Radiant angel bird • Golden light ribbon & harp chords",
+        desc: "Radiant angel bird • Golden light ribbon & heavenly harp",
+        awakenText: "✨ Score 20+: 6-Wing Prism Seraph + Arch-Doves!",
         body: "#ffffff", breast: "#fef9c3", wingTop: "#fef08a", wingTip: "#fbbf24",
         beak: "#f59e0b", eye: "#0284c7", crest: "halo", tail: "phoenix",
         trailType: "holy", featherColors: ["#ffffff", "#fef08a", "#fde047"], flapSfx: "angel", companion: "chibiCherubs",
-        skill1: { icon: "🕊️", name: "Divine Phase", cd: 5.5, desc: "3.8s untouchable golden glide!", type: "phaseGlide", dur: 3.8 },
-        skill2: { icon: "🌟", name: "Heaven Grace", cd: 9.0, desc: "Purifies sky + Shield + 8 Coins!", type: "ultimateGrace", clearR: 460, dur: 7.5, giftCoins: 8 }
+        skill1: { icon: "🕊️", name: "Seraph Wings", cd: 5.4, desc: "Giant luminous angel wings + invincible glide", type: "seraphWings", dur: 3.8 },
+        skill2: { icon: "🌟", name: "Choir Beams", cd: 8.8, desc: "5 cathedral light shafts purify sky + 8🪙", type: "choirBeams", dur: 7.0, giftCoins: 8, bonus: 5 }
       },
       {
         id: "galaxy", name: "Astral Nebula-Bird", tier: "legendary", price: 550,
-        desc: "Living starry cosmos bird • Iridescent nebula ribbon",
+        desc: "Living starry cosmos bird • Iridescent nebula ribbon & star chimes",
+        awakenText: "✨ Score 20+: Prismatic Star-Empress + Twin Galaxies!",
         body: "#1e1b4b", breast: "#6366f1", wingTop: "#a855f7", wingTip: "#38bdf8",
         beak: "#38bdf8", eye: "#fde047", crest: "starCrown", tail: "phoenix",
         trailType: "cosmic", featherColors: ["#e879f9", "#38bdf8", "#fde047"], flapSfx: "galaxy", companion: "chibiCosmos",
-        skill1: { icon: "🌌", name: "Cosmic Warp", cd: 5.5, desc: "3.4s Phase + 50% Time Slow-Mo!", type: "phaseSlow", dur: 3.4 },
-        skill2: { icon: "🪐", name: "Supernova", cd: 8.8, desc: "Screen blast + 6.5s Magnet & 2x!", type: "ultimateNova", clearR: 500, dur: 6.5, bonus: 5 }
+        skill1: { icon: "🌌", name: "Singularity", cd: 5.8, desc: "Mini black hole sucks coins & crushes foes!", type: "blackHole", dur: 3.6, bonus: 5 },
+        skill2: { icon: "🪐", name: "Meteor Shower", cd: 8.6, desc: "Starfall rain streaks across sky + 2x coins", type: "meteorShower", dur: 6.5, bonus: 5 }
       },
       {
         id: "inferno", name: "Inferno Sovereign", tier: "legendary", price: 650,
-        desc: "Volcanic phoenix-dragon • Roaring hellfire & twin imps",
+        desc: "Volcanic phoenix-dragon • White-gold hellfire & twin imps",
+        awakenText: "✨ Score 20+: White-Gold Solar Phoenix + Flame Drakes!",
         body: "#450a0a", breast: "#dc2626", wingTop: "#ea580c", wingTip: "#facc15",
         beak: "#facc15", eye: "#fef08a", crest: "demonHorns", tail: "phoenix",
         trailType: "hellfire", featherColors: ["#facc15", "#f97316", "#dc2626"], flapSfx: "inferno", companion: "chibiImps",
-        skill1: { icon: "☄️", name: "Solar Comet", cd: 5.0, desc: "2.8s blazing meteor (+5🪙/kill)!", type: "dash", dur: 2.8, clearR: 165, bonus: 5 },
-        skill2: { icon: "🌋", name: "Cataclysm", cd: 8.5, desc: "7 fireballs + Blast + 8s Shield!", type: "ultimateInferno", clearR: 480, dur: 8.0, bonus: 5 }
+        skill1: { icon: "☄️", name: "Solar Comet", cd: 5.0, desc: "Anime speed-lines blazing comet form (+5🪙)", type: "solarComet", dur: 2.8, clearR: 170, bonus: 5 },
+        skill2: { icon: "🌋", name: "Magma Geysers", cd: 8.4, desc: "Volcanic lava eruptions + obsidian shield!", type: "magmaGeysers", dur: 8.0, bonus: 5 }
       }
     ];
 
@@ -492,8 +505,13 @@
 
     function getSkin(id) { return SKINS.find(s => s.id === id) || SKINS[0]; }
 
-    // Procedural Layered Audio Engine
-    let audioCtx = null, masterGain = null, whiteBuf = null, pinkBuf = null, brownBuf = null;
+    // =========================================================================
+    // SERENE GHIBLI AMBIENT BGM + PLEASANT MUSICAL FLAP SFX ENGINE
+    // =========================================================================
+    let audioCtx = null, sfxGain = null, bgmGain = null;
+    let whiteBuf = null, pinkBuf = null, brownBuf = null;
+    let bgmStarted = false, bgmTimer = null, bgmStep = 0;
+
     function initAudio() {
       try {
         if (!audioCtx) {
@@ -501,12 +519,18 @@
           if (!AC) return null;
           audioCtx = new AC();
           const comp = audioCtx.createDynamicsCompressor();
-          comp.threshold.value = -12; comp.ratio.value = 6;
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.88;
-          masterGain.connect(comp); comp.connect(audioCtx.destination);
-          const sr = audioCtx.sampleRate, len = Math.floor(sr * 0.6);
+          comp.threshold.value = -14; comp.ratio.value = 5;
+          comp.connect(audioCtx.destination);
 
+          sfxGain = audioCtx.createGain();
+          sfxGain.gain.value = 0.85;
+          sfxGain.connect(comp);
+
+          bgmGain = audioCtx.createGain();
+          bgmGain.gain.value = save.bgm ? 0.34 : 0.0001;
+          bgmGain.connect(comp);
+
+          const sr = audioCtx.sampleRate, len = Math.floor(sr * 0.7);
           whiteBuf = audioCtx.createBuffer(1, len, sr);
           const wd = whiteBuf.getChannelData(0);
           for (let i = 0; i < len; i++) wd[i] = Math.random() * 2 - 1;
@@ -535,6 +559,77 @@
       } catch (e) { return null; }
     }
 
+    // Peaceful Studio Ghibli-inspired Pentatonic Piano/Harp & Warm Pad BGM
+    const BGM_CHORDS = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+    const BGM_MELODY = [
+      523.25, 659.25, 783.99, 659.25, 987.77, 783.99, 659.25, 587.33,
+      523.25, 587.33, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25,
+      440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 587.33, 659.25,
+      587.33, 493.88, 587.33, 783.99, 659.25, 587.33, 523.25, 0
+    ];
+
+    function playBgmNote(freq, dur, vol, isPad) {
+      if (!save.bgm || !audioCtx || !bgmGain) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const flt = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = isPad ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        flt.type = "lowpass";
+        flt.frequency.setValueAtTime(isPad ? 720 : 1900, now);
+        if (!isPad) flt.frequency.exponentialRampToValueAtTime(620, now + dur);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + (isPad ? 0.55 : 0.035));
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(flt); flt.connect(g); g.connect(bgmGain);
+        osc.start(now); osc.stop(now + dur + 0.06);
+      } catch (e) {}
+    }
+
+    function startAmbientBgm() {
+      if (bgmStarted) return;
+      bgmStarted = true;
+      function tickBgm() {
+        if (save.bgm && audioCtx && audioCtx.state === "running") {
+          const chordIdx = Math.floor(bgmStep / 8) % BGM_CHORDS.length;
+          // Play warm sustained pad chord every 8 beats
+          if (bgmStep % 8 === 0) {
+            const chord = BGM_CHORDS[chordIdx];
+            chord.forEach((f, idx) => playBgmNote(f, 3.8, idx === 0 ? 0.14 : 0.08, true));
+          }
+          // Gentle harp/piano melody note
+          const mel = BGM_MELODY[bgmStep % BGM_MELODY.length];
+          if (mel > 0) {
+            playBgmNote(mel, 1.35, 0.13, false);
+            if (bgmStep % 4 === 0) playBgmNote(mel * 0.5, 1.8, 0.08, true);
+          }
+          bgmStep = (bgmStep + 1) % BGM_MELODY.length;
+        }
+        bgmTimer = setTimeout(tickBgm, 460);
+      }
+      tickBgm();
+    }
+
+    function setBgmEnabled(on) {
+      save.bgm = on;
+      persist();
+      if (bgmGain && audioCtx) {
+        try {
+          bgmGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          bgmGain.gain.setTargetAtTime(on ? 0.34 : 0.0001, audioCtx.currentTime, 0.12);
+        } catch (e) {}
+      }
+    }
+
     function unlockAudio() {
       const ac = initAudio();
       if (!ac) return;
@@ -543,13 +638,14 @@
         const buf = ac.createBuffer(1, 1, 22050);
         const src = ac.createBufferSource();
         src.buffer = buf; src.connect(ac.destination); src.start(0);
+        startAmbientBgm();
       } catch (e) {}
     }
     ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(ev => window.addEventListener(ev, unlockAudio, { passive: true }));
 
     function tone(f1, f2, dur, type, vol, delay, lpf) {
       if (!save.sfx) return;
-      const ac = initAudio(); if (!ac || !masterGain) return;
+      const ac = initAudio(); if (!ac || !sfxGain) return;
       try {
         const now = ac.currentTime + (delay || 0);
         const osc = ac.createOscillator(), g = ac.createGain();
@@ -557,106 +653,107 @@
         osc.frequency.setValueAtTime(Math.max(25, f1), now);
         if (f2 && f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(vol || 0.22, now + Math.min(0.014, dur * 0.22));
+        g.gain.linearRampToValueAtTime(vol || 0.18, now + Math.min(0.018, dur * 0.25));
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         if (lpf) {
           const flt = ac.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.setValueAtTime(lpf, now);
           osc.connect(flt); flt.connect(g);
         } else { osc.connect(g); }
-        g.connect(masterGain); osc.start(now); osc.stop(now + dur + 0.03);
+        g.connect(sfxGain); osc.start(now); osc.stop(now + dur + 0.04);
       } catch (e) {}
     }
 
     function noiseSweep(kind, dur, f1, f2, fType, Q, vol, delay) {
       if (!save.sfx) return;
-      const ac = initAudio(); if (!ac || !masterGain) return;
+      const ac = initAudio(); if (!ac || !sfxGain) return;
       const buf = kind === "pink" ? pinkBuf : (kind === "brown" ? brownBuf : whiteBuf);
       if (!buf) return;
       try {
         const now = ac.currentTime + (delay || 0);
         const src = ac.createBufferSource(); src.buffer = buf;
-        const flt = ac.createBiquadFilter(); flt.type = fType || "bandpass"; flt.Q.value = Q || 1.4;
+        const flt = ac.createBiquadFilter(); flt.type = fType || "bandpass"; flt.Q.value = Q || 1.2;
         flt.frequency.setValueAtTime(Math.max(40, f1), now);
         if (f2 && f2 !== f1) flt.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
         const g = ac.createGain();
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(vol || 0.3, now + Math.min(0.02, dur * 0.22));
+        g.gain.linearRampToValueAtTime(vol || 0.26, now + Math.min(0.025, dur * 0.25));
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        src.connect(flt); flt.connect(g); g.connect(masterGain);
-        src.start(now, Math.random() * 0.14); src.stop(now + dur + 0.03);
+        src.connect(flt); flt.connect(g); g.connect(sfxGain);
+        src.start(now, Math.random() * 0.16); src.stop(now + dur + 0.04);
       } catch (e) {}
     }
 
+    // Lush, warm, musical wingbeat sounds (velvety air + pleasant acoustic resonance!)
     function playSkinFlapSfx(t) {
       switch (t) {
-        case "fire":
-          noiseSweep("brown", 0.24, 180, 620, "lowpass", 1.2, 0.52, 0);
-          noiseSweep("pink", 0.22, 340, 1850, "bandpass", 1.1, 0.42, 0.01);
-          noiseSweep("white", 0.022, 3600, 2200, "highpass", 1.8, 0.25, 0.03);
-          noiseSweep("white", 0.02, 4200, 2600, "highpass", 2.0, 0.22, 0.09);
+        case "fire": // Warm roaring hearth flame + delicate ember sparkle
+          noiseSweep("brown", 0.24, 150, 520, "lowpass", 1.0, 0.44, 0);
+          noiseSweep("pink", 0.22, 320, 1450, "bandpass", 1.0, 0.32, 0.01);
+          tone(330, 440, 0.14, "triangle", 0.10, 0.01, 1100);
+          noiseSweep("white", 0.025, 3200, 1900, "bandpass", 2.0, 0.12, 0.05);
           break;
-        case "dragon":
-          tone(120, 48, 0.18, "sine", 0.38, 0);
-          noiseSweep("brown", 0.24, 240, 860, "bandpass", 0.9, 0.48, 0);
-          noiseSweep("pink", 0.19, 1500, 520, "bandpass", 1.6, 0.32, 0.04);
-          tone(1047, 1568, 0.12, "triangle", 0.11, 0.05);
+        case "dragon": // Deep velvety wingbeat + warm golden harp harmonic
+          tone(115, 58, 0.20, "sine", 0.34, 0);
+          noiseSweep("brown", 0.24, 210, 680, "bandpass", 0.9, 0.40, 0);
+          tone(523.25, 783.99, 0.16, "triangle", 0.11, 0.03, 1500);
           break;
-        case "cyber":
-          tone(260, 1180, 0.11, "sawtooth", 0.15, 0, 2000);
-          noiseSweep("white", 0.09, 1200, 4000, "bandpass", 3.0, 0.22, 0);
+        case "cyber": // Smooth sci-fi synth glide + airy shimmer (no harsh buzz!)
+          noiseSweep("pink", 0.14, 900, 2600, "bandpass", 1.8, 0.20, 0);
+          tone(440, 880, 0.14, "sine", 0.15, 0);
+          tone(659.25, 1318.5, 0.12, "triangle", 0.09, 0.02, 2200);
           break;
-        case "ninja":
-          noiseSweep("white", 0.12, 1500, 5200, "bandpass", 3.2, 0.38, 0);
-          noiseSweep("pink", 0.11, 2200, 600, "bandpass", 2.0, 0.28, 0.03);
-          tone(2200, 1750, 0.08, "sine", 0.14, 0.01);
+        case "ninja": // Silky silk-wind swoosh + gentle bamboo flute accent
+          noiseSweep("pink", 0.16, 1100, 3200, "bandpass", 2.2, 0.30, 0);
+          noiseSweep("brown", 0.12, 320, 140, "lowpass", 1.0, 0.22, 0);
+          tone(880, 784, 0.12, "sine", 0.10, 0.01);
           break;
-        case "ice":
-          noiseSweep("pink", 0.16, 2200, 4400, "highpass", 1.5, 0.2, 0);
-          tone(1319, 1340, 0.16, "sine", 0.2, 0);
-          tone(1976, 1995, 0.18, "sine", 0.14, 0.03);
+        case "ice": // Delicate crystal kalimba chime + soft winter breeze
+          noiseSweep("pink", 0.18, 1600, 3200, "bandpass", 1.5, 0.16, 0);
+          tone(1046.5, 1046.5, 0.22, "sine", 0.16, 0);
+          tone(1567.98, 1567.98, 0.24, "sine", 0.11, 0.03);
           break;
-        case "sakura":
-          noiseSweep("pink", 0.18, 700, 1650, "bandpass", 1.7, 0.22, 0);
-          tone(587, 587, 0.16, "triangle", 0.2, 0);
-          tone(880, 880, 0.18, "sine", 0.16, 0.035);
+        case "sakura": // Soft Japanese koto pluck + gentle spring breeze
+          noiseSweep("pink", 0.19, 600, 1400, "bandpass", 1.3, 0.20, 0);
+          tone(587.33, 587.33, 0.22, "triangle", 0.16, 0, 1600);
+          tone(880.0, 880.0, 0.24, "sine", 0.12, 0.035);
           break;
-        case "wizard":
-          noiseSweep("pink", 0.16, 900, 3200, "bandpass", 2.4, 0.22, 0);
-          tone(523, 784, 0.09, "sine", 0.16, 0);
-          tone(784, 1175, 0.1, "triangle", 0.14, 0.035);
-          tone(1175, 1760, 0.12, "sine", 0.12, 0.07);
+        case "wizard": // Ethereal celesta twinkle + airy swoop
+          noiseSweep("pink", 0.17, 700, 2200, "bandpass", 1.6, 0.18, 0);
+          tone(523.25, 659.25, 0.15, "sine", 0.14, 0);
+          tone(783.99, 1046.5, 0.18, "sine", 0.11, 0.04);
           break;
-        case "water":
-          noiseSweep("pink", 0.15, 650, 2500, "bandpass", 2.2, 0.32, 0);
-          tone(280, 720, 0.08, "sine", 0.25, 0);
-          tone(430, 1060, 0.085, "sine", 0.2, 0.045);
+        case "water": // Pleasant water-drop marimba bloop + soft surf
+          noiseSweep("pink", 0.16, 550, 1800, "bandpass", 1.6, 0.24, 0);
+          tone(392, 659.25, 0.11, "sine", 0.20, 0);
+          tone(587.33, 987.77, 0.12, "sine", 0.14, 0.04);
           break;
-        case "thunder":
-          noiseSweep("white", 0.045, 4000, 1800, "bandpass", 2.0, 0.4, 0);
-          noiseSweep("brown", 0.25, 250, 75, "lowpass", 1.0, 0.48, 0.02);
-          tone(110, 42, 0.19, "triangle", 0.26, 0.02);
+        case "thunder": // Velvet distant thunder roll + crisp spark chime
+          noiseSweep("brown", 0.26, 220, 75, "lowpass", 1.0, 0.44, 0);
+          noiseSweep("pink", 0.12, 1800, 3400, "bandpass", 2.0, 0.18, 0);
+          tone(220, 146.8, 0.16, "triangle", 0.14, 0.01, 900);
           break;
-        case "angel":
-          noiseSweep("pink", 0.2, 1300, 2600, "bandpass", 1.6, 0.16, 0);
-          tone(523, 523, 0.22, "sine", 0.18, 0);
-          tone(659, 659, 0.22, "sine", 0.16, 0.025);
-          tone(784, 784, 0.22, "sine", 0.15, 0.05);
-          tone(1047, 1047, 0.25, "sine", 0.12, 0.08);
+        case "angel": // Heavenly golden harp arpeggio + silken wing air
+          noiseSweep("pink", 0.20, 900, 2100, "bandpass", 1.3, 0.16, 0);
+          tone(523.25, 523.25, 0.26, "sine", 0.15, 0);
+          tone(659.25, 659.25, 0.26, "sine", 0.13, 0.028);
+          tone(783.99, 783.99, 0.28, "sine", 0.11, 0.056);
+          tone(1046.5, 1046.5, 0.30, "triangle", 0.08, 0.084, 2200);
           break;
-        case "galaxy":
-          tone(165, 420, 0.22, "sine", 0.25, 0);
-          noiseSweep("pink", 0.22, 420, 2400, "bandpass", 3.2, 0.24, 0);
-          tone(1760, 2637, 0.16, "sine", 0.12, 0.06);
+        case "galaxy": // Dreamy cosmic glass-harmonica swell
+          noiseSweep("pink", 0.22, 420, 1900, "bandpass", 2.0, 0.18, 0);
+          tone(329.63, 493.88, 0.24, "sine", 0.18, 0);
+          tone(987.77, 1318.5, 0.22, "sine", 0.10, 0.05);
           break;
-        case "inferno":
-          tone(110, 44, 0.22, "sawtooth", 0.24, 0, 400);
-          noiseSweep("brown", 0.26, 200, 760, "lowpass", 1.1, 0.58, 0);
-          noiseSweep("pink", 0.22, 500, 1700, "bandpass", 1.2, 0.36, 0.02);
-          noiseSweep("white", 0.028, 3400, 2000, "highpass", 1.8, 0.25, 0.05);
+        case "inferno": // Deep volcanic wing whoosh + resonant ember chord
+          noiseSweep("brown", 0.26, 170, 600, "lowpass", 1.0, 0.50, 0);
+          noiseSweep("pink", 0.22, 420, 1400, "bandpass", 1.1, 0.30, 0.02);
+          tone(146.83, 110.0, 0.22, "triangle", 0.20, 0, 750);
+          tone(440, 587.33, 0.14, "sine", 0.10, 0.04);
           break;
-        default:
-          noiseSweep("pink", 0.15, 340, 1250, "bandpass", 1.3, 0.4, 0);
-          noiseSweep("brown", 0.11, 220, 480, "lowpass", 1.0, 0.28, 0);
+        default: // Sky Swallow: silky natural feathered wing swoosh + soft airy note
+          noiseSweep("pink", 0.17, 300, 1050, "bandpass", 1.1, 0.34, 0);
+          noiseSweep("brown", 0.13, 200, 420, "lowpass", 1.0, 0.24, 0);
+          tone(523.25, 659.25, 0.12, "sine", 0.09, 0.01);
           break;
       }
     }
@@ -665,27 +762,38 @@
     let chimeIdx = 0;
     const SFX = {
       flap(sk) { playSkinFlapSfx(sk ? sk.flapSfx : "wind"); },
-      score() { const f = PENTA[chimeIdx++ % PENTA.length]; tone(f, f, 0.22, "sine", 0.16, 0); tone(f * 1.5, f * 1.5, 0.24, "triangle", 0.08, 0.04); },
-      coin() { tone(1175, 1175, 0.06, "sine", 0.18, 0); tone(1568, 1568, 0.14, "sine", 0.18, 0.045); },
-      skill(ult) {
-        noiseSweep("pink", 0.28, 420, 3200, "bandpass", 1.6, 0.36, 0);
-        tone(ult ? 392 : 523, ult ? 784 : 880, 0.18, "triangle", 0.24, 0);
-        tone(ult ? 587 : 659, ult ? 1175 : 1047, 0.22, "sine", 0.2, 0.05);
-        if (ult) tone(784, 1568, 0.28, "sine", 0.18, 0.1);
+      score() { const f = PENTA[chimeIdx++ % PENTA.length]; tone(f, f, 0.26, "sine", 0.14, 0); tone(f * 1.5, f * 1.5, 0.28, "triangle", 0.07, 0.04, 1800); },
+      coin() { tone(1174.66, 1174.66, 0.08, "sine", 0.16, 0); tone(1567.98, 1567.98, 0.18, "sine", 0.15, 0.045); },
+      awaken() {
+        noiseSweep("pink", 0.5, 400, 3400, "bandpass", 1.4, 0.28, 0);
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => tone(f, f * 1.01, 0.45, "sine", 0.18, idx * 0.06));
       },
-      creatureClear() { noiseSweep("pink", 0.14, 1200, 3600, "bandpass", 1.8, 0.26, 0); tone(659, 1319, 0.14, "triangle", 0.2, 0); },
-      milestone() { tone(523, 523, 0.12, "sine", 0.2, 0); tone(659, 659, 0.12, "sine", 0.2, 0.07); tone(784, 784, 0.12, "sine", 0.2, 0.14); tone(1047, 1047, 0.32, "sine", 0.22, 0.21); },
-      orb() { noiseSweep("pink", 0.18, 700, 3200, "bandpass", 2.0, 0.22, 0); tone(440, 880, 0.15, "sine", 0.2, 0); tone(659, 1319, 0.2, "triangle", 0.18, 0.07); },
-      armorBreak() { tone(600, 140, 0.24, "sawtooth", 0.26, 0, 1600); noiseSweep("white", 0.22, 3000, 800, "highpass", 1.5, 0.32, 0); },
-      hit() { tone(170, 50, 0.28, "sawtooth", 0.28, 0, 700); noiseSweep("brown", 0.26, 380, 90, "lowpass", 1.0, 0.48, 0); },
-      buy() { tone(587, 587, 0.08, "sine", 0.2, 0); tone(880, 1175, 0.16, "sine", 0.22, 0.06); }
+      whale() {
+        tone(145, 220, 0.55, "sine", 0.12, 0);
+        tone(220, 165, 0.55, "sine", 0.10, 0.45);
+        noiseSweep("pink", 0.35, 380, 1400, "bandpass", 1.2, 0.14, 0.1);
+      },
+      skill(ult) {
+        noiseSweep("pink", 0.28, 420, 2800, "bandpass", 1.4, 0.28, 0);
+        tone(ult ? 392 : 523.25, ult ? 783.99 : 880, 0.22, "triangle", 0.20, 0, 2000);
+        tone(ult ? 587.33 : 659.25, ult ? 1174.66 : 1046.5, 0.26, "sine", 0.17, 0.05);
+        if (ult) tone(783.99, 1567.98, 0.32, "sine", 0.15, 0.10);
+      },
+      creatureClear() { noiseSweep("pink", 0.14, 1000, 3000, "bandpass", 1.6, 0.20, 0); tone(659.25, 1318.5, 0.16, "sine", 0.18, 0); },
+      milestone() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, f, i === 3 ? 0.38 : 0.14, "sine", 0.18, i * 0.075)); },
+      orb() { noiseSweep("pink", 0.18, 650, 2800, "bandpass", 1.8, 0.18, 0); tone(440, 880, 0.16, "sine", 0.18, 0); tone(659.25, 1318.5, 0.22, "sine", 0.15, 0.07); },
+      armorBreak() { tone(520, 160, 0.24, "triangle", 0.24, 0, 1400); noiseSweep("pink", 0.22, 2600, 700, "bandpass", 1.5, 0.28, 0); },
+      hit() { tone(165, 55, 0.28, "triangle", 0.26, 0, 650); noiseSweep("brown", 0.26, 360, 85, "lowpass", 1.0, 0.44, 0); },
+      buy() { tone(587.33, 587.33, 0.10, "sine", 0.18, 0); tone(880, 1174.66, 0.20, "sine", 0.20, 0.06); }
     };
 
-    // High-DPI Canvas Setup (Auto-heals mobile 0x0 viewport bug!)
+    // =========================================================================
+    // CANVAS & HIGH-DPI AUTO-HEAL SETUP
+    // =========================================================================
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const wrap = document.getElementById("game-wrap");
-    const WORLD_W = 400, WORLD_H = 680, SEA_H = 64, PLAY_H = WORLD_H - SEA_H;
+    const WORLD_W = 400, WORLD_H = 680, SEA_H = 74, PLAY_H = WORLD_H - SEA_H;
 
     function ensureCanvasSize() {
       const r = wrap.getBoundingClientRect();
@@ -694,10 +802,7 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.max(200, Math.round(w * dpr));
       const th = Math.max(300, Math.round(h * dpr));
-      if (canvas.width !== tw || canvas.height !== th) {
-        canvas.width = tw;
-        canvas.height = th;
-      }
+      if (canvas.width !== tw || canvas.height !== th) { canvas.width = tw; canvas.height = th; }
     }
     window.addEventListener("resize", ensureCanvasSize);
     window.addEventListener("orientationchange", ensureCanvasSize);
@@ -711,54 +816,73 @@
       c.arcTo(x, y, x + w, y, rad); c.closePath();
     }
 
-    // Game State
+    // =========================================================================
+    // GAME STATE + LIVING WORLD ENTITIES + 26 UNIQUE SKILL FX
+    // =========================================================================
     const STATES = { MENU: "MENU", SHOP: "SHOP", READY: "READY", PLAYING: "PLAYING", GAMEOVER: "GAMEOVER" };
     let state = STATES.MENU, shopTab = "skins", skinTierFilter = "all", gameOverAt = 0;
 
     const bird = {
       x: 112, y: PLAY_H * 0.44, vy: 0, r: 13.5, rot: 0,
       wingCycle: 0, flapBoost: 0, smearTimer: 0, blinkTimer: 2.5, blinkDur: 0,
-      hasArmor: false, tempShield: 0, invuln: 0
+      hasArmor: false, tempShield: 0, invuln: 0, shieldStyle: "aegis"
     };
 
+    let awakened = false; // Legendary Awakening at score >= 20!
     let trailPoints = [];
     const compState = [{ x: 74, y: PLAY_H * 0.44 }, { x: 74, y: PLAY_H * 0.44 }];
     let runPowerMagnet = false, runPowerDouble = false;
     const activeBuffs = { phase: 0, hyperMagnet: 0, slowmo: 0, surge: 0, glide: 0, dash: 0 };
+    let activeSkillVisual = null; // Stores active unique bird aura/beam/vortex visuals
     let dashClearRadius = 0, dashKillBonus = 3, skillCD = [0, 0];
 
     let score = 0, runCoins = 0, skyCycle = 0.0;
-    let islands = [], creatures = [], projectiles = [], shockwaves = [];
+    let islands = [], creatures = [], projectiles = [], shockwaves = [], skillEffects = [];
     let coins = [], orbs = [], feathers = [], particles = [], popups = [];
     let skyLanterns = [], shootingStars = [], ambientMotes = [];
+    let whaleSplashes = [];
+
+    // Living Background World: Breaching Blue Whale!
+    const whale = { active: false, t: 0, dur: 4.8, xStart: 310, xEnd: 115, peakH: 155, cooldown: 5.5, splashedIn: false };
+    // Living Background World: Distant Resting Mountain Titans (Giant Spirit Fox & Sleeping Forest Titan!)
+    const mountainTitans = [
+      { kind: "fox", x: 260, breath: 0, earPhase: 0, headLift: 0, blinkT: 3.0, blinkD: 0 },
+      { kind: "deer", x: 560, breath: 1.5, earPhase: 2.0, headLift: 0, blinkT: 4.2, blinkD: 0 }
+    ];
+    // Living Background World: Distant Gliding Bird Flocks!
+    const bgFlock = [];
+    for (let i = 0; i < 6; i++) {
+      bgFlock.push({ x: 80 + i * 24 + Math.random() * 14, y: 120 + (i % 3) * 18, vx: -22 - Math.random() * 6, ph: i * 1.1, s: 0.65 + (i % 2) * 0.25 });
+    }
 
     let islandSpawnTimer = 0, creatureSpawnTimer = 2.4, islandsSpawnedCount = 0;
     let mtnFarOffset = 0, mtnNearOffset = 0, seaOffset = 0;
     let shakeTimer = 0, flashAlpha = 0, timeElapsed = 0;
 
     const clouds = [
-      { x: 45, y: 88, s: 1.08, v: 10 },
-      { x: 195, y: 148, s: 0.82, v: 7.5 },
-      { x: 335, y: 72, s: 1.18, v: 12.5 },
-      { x: 445, y: 188, s: 0.72, v: 6.5 }
+      { x: 45, y: 84, s: 1.1, v: 9.5 },
+      { x: 195, y: 146, s: 0.85, v: 7.2 },
+      { x: 335, y: 70, s: 1.2, v: 12 },
+      { x: 445, y: 184, s: 0.75, v: 6.5 }
     ];
     const fgClouds = [
-      { x: 90, y: PLAY_H - 22, s: 1.4, v: 62 },
-      { x: 340, y: PLAY_H - 14, s: 1.2, v: 54 }
+      { x: 90, y: PLAY_H - 18, s: 1.45, v: 58 },
+      { x: 340, y: PLAY_H - 10, s: 1.25, v: 50 }
     ];
     const stars = [];
-    for (let i = 0; i < 58; i++) {
+    for (let i = 0; i < 60; i++) {
       stars.push({ x: (i * 89 + 17) % WORLD_W, y: 16 + ((i * 53) % 340), r: i % 4 === 0 ? 2.1 : 1.15, tw: i * 0.83 });
     }
-    for (let i = 0; i < 20; i++) {
-      ambientMotes.push({ x: Math.random() * WORLD_W, y: Math.random() * PLAY_H, s: 1.4 + Math.random() * 2, vx: -18 - Math.random() * 20, vy: (Math.random() - 0.5) * 14, ph: Math.random() * 6.28 });
+    for (let i = 0; i < 22; i++) {
+      ambientMotes.push({ x: Math.random() * WORLD_W, y: Math.random() * PLAY_H, s: 1.3 + Math.random() * 2, vx: -16 - Math.random() * 18, vy: (Math.random() - 0.5) * 12, ph: Math.random() * 6.28 });
     }
 
-    const GRAVITY = 1040, FLAP_VEL = -362, MAX_FALL = 420, BASE_SPEED = 148, ISLAND_INTERVAL = 1.82;
+    const GRAVITY = 1040, FLAP_VEL = -362, MAX_FALL = 420, BASE_SPEED = 148, ISLAND_INTERVAL = 1.84;
 
     // UI References
     const elTopCoins = document.getElementById("top-coins");
     const elTopTime = document.getElementById("top-time-pill");
+    const elBtnBgm = document.getElementById("btn-bgm");
     const elBtnSfx = document.getElementById("btn-sfx");
     const elHud = document.getElementById("hud");
     const elLiveScore = document.getElementById("live-score");
@@ -784,11 +908,14 @@
 
     let toastTimer = null, bannerTimer = null;
     function showToast(msg) { elToast.textContent = msg; elToast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => elToast.classList.remove("show"), 1900); }
-    function showSkillBanner(txt) { elSkillBanner.textContent = txt; elSkillBanner.classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => elSkillBanner.classList.remove("show"), 1250); }
+    function showSkillBanner(txt) { elSkillBanner.textContent = txt; elSkillBanner.classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => elSkillBanner.classList.remove("show"), 1450); }
 
     function syncTopBar() {
       elTopCoins.textContent = (state === STATES.PLAYING || state === STATES.READY) ? (save.coins + runCoins) : save.coins;
       elBtnSfx.textContent = save.sfx ? "🔊" : "🔇";
+      elBtnSfx.classList.toggle("muted", !save.sfx);
+      elBtnBgm.textContent = save.bgm ? "🎵" : "🎶";
+      elBtnBgm.classList.toggle("muted", !save.bgm);
     }
 
     function syncMenuEquippedCard() {
@@ -832,45 +959,63 @@
       else if (state === STATES.READY || state === STATES.PLAYING) { syncSkillButtonsUI(); }
     }
 
-    // Cel-Shaded Anime Bird Renderer (2-Joint Wing Articulation + Motion Smear)
-    function drawAnimeWing(c, skin, phaseStroke, isBack, smear) {
+    // =========================================================================
+    // CEL-SHADED ANIME BIRD + LEGENDARY AWAKENED FORM (SCORE 20+) RENDERER!
+    // =========================================================================
+    function drawAnimeWing(c, skin, phaseStroke, isBack, smear, isAwakened, animTime, extraAngle) {
       c.save();
-      const shoulderAng = isBack ? (-0.34 + phaseStroke * 0.72) : (-0.16 + phaseStroke * 0.94);
+      const shoulderAng = (isBack ? (-0.34 + phaseStroke * 0.72) : (-0.16 + phaseStroke * 0.94)) + (extraAngle || 0);
       const liftY = isBack ? (-4 + phaseStroke * 5.5) : (-1 + phaseStroke * 8.5);
       const tipFlex = -phaseStroke * 4.5;
       c.translate(isBack ? 2 : -2, liftY);
       c.rotate(shoulderAng);
       if (isBack) c.scale(0.84, 0.84);
+      if (isAwakened) c.scale(1.18, 1.18);
 
       if (!isBack && smear > 0.05) {
         c.save();
         c.globalAlpha = smear * 0.44;
-        c.strokeStyle = skin.wingTip;
-        c.lineWidth = 4.5;
-        c.lineCap = "round";
-        c.beginPath();
-        c.arc(-6, -2, 22, -2.4, -0.7);
-        c.stroke();
+        c.strokeStyle = isAwakened ? "#fef9c3" : skin.wingTip;
+        c.lineWidth = 4.5; c.lineCap = "round";
+        c.beginPath(); c.arc(-6, -2, 22, -2.4, -0.7); c.stroke();
         c.restore();
       }
 
-      const grad = c.createLinearGradient(-26, -18, 8, 10);
-      grad.addColorStop(0, skin.wingTip);
-      grad.addColorStop(0.52, skin.wingTop);
-      grad.addColorStop(1, skin.body);
+      const grad = c.createLinearGradient(-28, -18, 8, 10);
+      if (isAwakened) {
+        const hue = (animTime * 90) % 360;
+        if (skin.id === "angel") {
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.45, "hsl(" + ((48 + Math.sin(animTime * 3) * 18)) + ",100%,84%)");
+          grad.addColorStop(1, "#f59e0b");
+        } else if (skin.id === "galaxy") {
+          grad.addColorStop(0, "hsl(" + hue + ",95%,78%)");
+          grad.addColorStop(0.5, "hsl(" + ((hue + 75) % 360) + ",90%,65%)");
+          grad.addColorStop(1, "#312e81");
+        } else {
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.4, "#fef08a");
+          grad.addColorStop(0.75, "#f97316");
+          grad.addColorStop(1, "#991b1b");
+        }
+      } else {
+        grad.addColorStop(0, skin.wingTip);
+        grad.addColorStop(0.52, skin.wingTop);
+        grad.addColorStop(1, skin.body);
+      }
 
-      c.fillStyle = isBack ? skin.wingTop : grad;
-      c.strokeStyle = "rgba(22, 32, 58, 0.72)";
-      c.lineWidth = 1.5;
+      c.fillStyle = isBack && !isAwakened ? skin.wingTop : grad;
+      c.strokeStyle = isAwakened ? "rgba(255,255,255,0.85)" : "rgba(22, 32, 58, 0.72)";
+      c.lineWidth = isAwakened ? 1.7 : 1.5;
       c.lineJoin = "round";
 
       c.beginPath();
       c.moveTo(6, 1);
-      c.bezierCurveTo(-2, -14, -14, -18 + tipFlex, -28, -13 + tipFlex);
-      c.lineTo(-20, -6 + tipFlex * 0.7);
-      c.lineTo(-27, -2 + tipFlex * 0.6);
+      c.bezierCurveTo(-2, -14, -14, -18 + tipFlex, -29, -13 + tipFlex);
+      c.lineTo(-21, -6 + tipFlex * 0.7);
+      c.lineTo(-28, -2 + tipFlex * 0.6);
       c.lineTo(-18, 2 + tipFlex * 0.4);
-      c.lineTo(-22, 6 + tipFlex * 0.3);
+      c.lineTo(-23, 6 + tipFlex * 0.3);
       c.lineTo(-11, 7);
       c.quadraticCurveTo(-1, 8, 6, 1);
       c.closePath();
@@ -878,39 +1023,78 @@
       c.stroke();
 
       if (!isBack) {
-        c.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        c.strokeStyle = "rgba(255, 255, 255, 0.72)";
         c.lineWidth = 1.4;
         c.beginPath();
         c.moveTo(4, -1);
-        c.quadraticCurveTo(-8, -13 + tipFlex * 0.5, -24, -12 + tipFlex);
+        c.quadraticCurveTo(-8, -13 + tipFlex * 0.5, -25, -12 + tipFlex);
         c.stroke();
       }
       c.restore();
     }
 
-    function renderAnimeBird(c, skin, hasShield, wingAngle, flapBoost, smear, isBlinking, animTime, curVy) {
+    function renderAnimeBird(c, skin, hasShield, wingAngle, flapBoost, smear, isBlinking, animTime, curVy, isAwakened) {
       c.save();
       const stroke = Math.sin(wingAngle) * 0.72 + flapBoost * 0.62;
 
-      if (skin.tier === "legendary") {
+      // Legendary Awakened Prismatic Halo & Orbiting Sparkle Crown!
+      if (isAwakened) {
+        const hue = (animTime * 110) % 360;
+        const rad = c.createRadialGradient(0, 0, 6, 0, 0, 38);
+        if (skin.id === "angel") {
+          rad.addColorStop(0, "rgba(255,255,255,0.55)");
+          rad.addColorStop(0.5, "rgba(254,240,138,0.34)");
+          rad.addColorStop(1, "rgba(56,189,248,0)");
+        } else if (skin.id === "galaxy") {
+          rad.addColorStop(0, "hsla(" + hue + ",100%,80%,0.48)");
+          rad.addColorStop(0.55, "hsla(" + ((hue + 100) % 360) + ",90%,60%,0.26)");
+          rad.addColorStop(1, "rgba(0,0,0,0)");
+        } else {
+          rad.addColorStop(0, "rgba(255,255,255,0.52)");
+          rad.addColorStop(0.45, "rgba(251,146,60,0.38)");
+          rad.addColorStop(1, "rgba(220,38,38,0)");
+        }
+        c.fillStyle = rad;
+        c.beginPath(); c.arc(0, 0, 38 + Math.sin(animTime * 8) * 3, 0, Math.PI * 2); c.fill();
+
+        // Rotating Awakened Sacred Ring behind bird
+        c.save();
+        c.rotate(animTime * 2.2);
+        c.strokeStyle = skin.id === "galaxy" ? ("hsla(" + hue + ",100%,82%,0.7)") : "rgba(254,249,195,0.72)";
+        c.lineWidth = 1.6;
+        c.setLineDash([7, 5]);
+        c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.stroke();
+        c.setLineDash([]);
+        c.restore();
+
+        // Extra second pair of Awakened Seraphim / Astral / Solar Wings!
+        drawAnimeWing(c, skin, stroke * 0.7, true, 0, true, animTime, -0.45);
+        drawAnimeWing(c, skin, stroke * 0.7, true, 0, true, animTime, 0.35);
+      } else if (skin.tier === "legendary") {
         const aCol = skin.id === "angel" ? "rgba(254,240,138,0.28)" : (skin.id === "galaxy" ? "rgba(192,132,252,0.3)" : "rgba(249,115,22,0.3)");
         c.fillStyle = aCol;
         c.beginPath(); c.ellipse(0, 0, 27 + Math.sin(animTime * 5) * 2.5, 20, 0, 0, Math.PI * 2); c.fill();
       }
 
-      drawAnimeWing(c, skin, stroke * 0.85 - 0.16, true, 0);
+      // 1. Far Wing
+      drawAnimeWing(c, skin, stroke * 0.85 - 0.16, true, 0, isAwakened, animTime, 0);
 
+      // 2. Flowing Multi-Segment Anime Tail
       const tw = Math.sin(animTime * 9.5) * 3.0;
       const vyBend = Math.max(-6, Math.min(6, (curVy || 0) * 0.014));
       c.save();
-      c.strokeStyle = "rgba(22, 32, 58, 0.68)"; c.lineWidth = 1.4;
+      c.strokeStyle = isAwakened ? "rgba(255,255,255,0.75)" : "rgba(22, 32, 58, 0.68)";
+      c.lineWidth = 1.4;
       if (skin.tail === "phoenix") {
-        c.fillStyle = skin.wingTip;
-        c.beginPath(); c.moveTo(-13, 2); c.quadraticCurveTo(-28, -6 + tw - vyBend, -42, -2 + tw - vyBend); c.quadraticCurveTo(-26, 5, -13, 5); c.closePath(); c.fill();
-        c.fillStyle = skin.wingTop;
-        c.beginPath(); c.moveTo(-13, 4); c.quadraticCurveTo(-27, 7 - tw - vyBend, -39, 12 - tw - vyBend); c.quadraticCurveTo(-24, 11, -12, 7); c.closePath(); c.fill();
-        c.fillStyle = "rgba(255,255,255,0.72)";
-        c.beginPath(); c.moveTo(-13, 3); c.lineTo(-29, 3 + tw * 0.4 - vyBend * 0.5); c.lineTo(-13, 5); c.closePath(); c.fill();
+        const tLen = isAwakened ? 1.32 : 1.0;
+        c.fillStyle = isAwakened ? "#ffffff" : skin.wingTip;
+        c.beginPath(); c.moveTo(-13, 2); c.quadraticCurveTo(-28 * tLen, -7 + tw - vyBend, -44 * tLen, -3 + tw - vyBend); c.quadraticCurveTo(-26 * tLen, 5, -13, 5); c.closePath(); c.fill();
+        c.fillStyle = isAwakened ? (skin.id === "galaxy" ? "#38bdf8" : "#fde047") : skin.wingTop;
+        c.beginPath(); c.moveTo(-13, 4); c.quadraticCurveTo(-27 * tLen, 8 - tw - vyBend, -40 * tLen, 13 - tw - vyBend); c.quadraticCurveTo(-24 * tLen, 11, -12, 7); c.closePath(); c.fill();
+        if (isAwakened) {
+          c.fillStyle = skin.id === "galaxy" ? "#e879f9" : "#fb923c";
+          c.beginPath(); c.moveTo(-13, 3); c.quadraticCurveTo(-32, 2 + tw * 0.6, -54, 4 - vyBend); c.quadraticCurveTo(-30, 8, -13, 5); c.closePath(); c.fill();
+        }
       } else if (skin.tail === "forked") {
         c.fillStyle = skin.wingTop;
         c.beginPath(); c.moveTo(-12, 1); c.lineTo(-32, -6 + tw * 0.6 - vyBend * 0.6); c.lineTo(-21, 3); c.lineTo(-30, 11 + tw * 0.6 - vyBend * 0.6); c.lineTo(-12, 6); c.closePath(); c.fill(); c.stroke();
@@ -928,20 +1112,30 @@
       }
       c.restore();
 
+      // 3. Cel-Shaded Streamlined Anime Avian Body (Awakened shifts to radiant prism/gold!)
       const bGrad = c.createLinearGradient(0, -12, 0, 12);
-      bGrad.addColorStop(0, skin.body); bGrad.addColorStop(1, skin.breast);
-      c.fillStyle = bGrad; c.strokeStyle = "rgba(22, 32, 58, 0.78)"; c.lineWidth = 1.8;
+      if (isAwakened) {
+        if (skin.id === "angel") { bGrad.addColorStop(0, "#ffffff"); bGrad.addColorStop(1, "#fef08a"); }
+        else if (skin.id === "galaxy") { bGrad.addColorStop(0, "#e879f9"); bGrad.addColorStop(0.5, "#6366f1"); bGrad.addColorStop(1, "#38bdf8"); }
+        else { bGrad.addColorStop(0, "#fef08a"); bGrad.addColorStop(0.5, "#f97316"); bGrad.addColorStop(1, "#b91c1c"); }
+      } else {
+        bGrad.addColorStop(0, skin.body); bGrad.addColorStop(1, skin.breast);
+      }
+      c.fillStyle = bGrad;
+      c.strokeStyle = isAwakened ? "#ffffff" : "rgba(22, 32, 58, 0.78)";
+      c.lineWidth = 1.8;
       c.beginPath();
       c.moveTo(-15, 3); c.bezierCurveTo(-8, -10, 5, -11, 13, -8);
       c.quadraticCurveTo(18, -6, 17, -1); c.quadraticCurveTo(16, 7, 5, 10.5);
       c.quadraticCurveTo(-7, 11.5, -15, 3); c.closePath();
       c.fill(); c.stroke();
 
-      c.strokeStyle = "rgba(255, 255, 255, 0.55)"; c.lineWidth = 1.4;
+      c.strokeStyle = "rgba(255, 255, 255, 0.65)"; c.lineWidth = 1.4;
       c.beginPath(); c.moveTo(-10, -3); c.quadraticCurveTo(2, -9.5, 12, -7.2); c.stroke();
-      c.fillStyle = skin.breast;
+      c.fillStyle = isAwakened ? "rgba(255,255,255,0.55)" : skin.breast;
       c.beginPath(); c.ellipse(5, 4.8, 9, 4.4, -0.15, 0, Math.PI * 2); c.fill();
 
+      // 4. Head Crest / Crown / Awakened Tiara
       if (skin.crest === "flame") {
         c.fillStyle = "#f97316";
         c.beginPath(); c.moveTo(6, -9); c.lineTo(-1, -19); c.lineTo(7, -13); c.lineTo(10, -21); c.lineTo(14, -8); c.closePath(); c.fill();
@@ -951,9 +1145,9 @@
         c.fillStyle = skin.wingTop;
         c.beginPath(); c.moveTo(8, -9); c.quadraticCurveTo(-3, -17, -9, -11); c.quadraticCurveTo(2, -10, 11, -8); c.closePath(); c.fill();
       } else if (skin.crest === "horns" || skin.crest === "demonHorns") {
-        c.fillStyle = skin.crest === "demonHorns" ? "#1c1917" : "#fef08a";
-        c.strokeStyle = skin.crest === "demonHorns" ? "#f97316" : "#713f12"; c.lineWidth = 1.3;
-        c.beginPath(); c.moveTo(6, -9); c.quadraticCurveTo(-3, -20, -8, -17); c.lineTo(10, -8); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = isAwakened ? "#fef08a" : (skin.crest === "demonHorns" ? "#1c1917" : "#fef08a");
+        c.strokeStyle = isAwakened ? "#ffffff" : (skin.crest === "demonHorns" ? "#f97316" : "#713f12"); c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(6, -9); c.quadraticCurveTo(-3, isAwakened ? -24 : -20, -9, -18); c.lineTo(10, -8); c.closePath(); c.fill(); c.stroke();
       } else if (skin.crest === "scarf") {
         c.fillStyle = "#ef4444";
         c.beginPath(); c.moveTo(4, -2); c.quadraticCurveTo(-13, -11 + tw, -26, -7 + tw); c.lineTo(-24, -2 + tw); c.quadraticCurveTo(-10, -4, 4, 2); c.closePath(); c.fill();
@@ -962,23 +1156,31 @@
         c.beginPath(); c.ellipse(10, -9, 10, 2.8, -0.1, 0, Math.PI * 2); c.fill(); c.stroke();
         c.beginPath(); c.moveTo(4, -9); c.lineTo(8, -22); c.lineTo(15, -9); c.closePath(); c.fill(); c.stroke();
       } else if (skin.crest === "halo") {
-        c.strokeStyle = "#fde047"; c.lineWidth = 2.2;
-        c.beginPath(); c.ellipse(10, -16, 8.8, 2.8, 0, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = isAwakened ? "#ffffff" : "#fde047"; c.lineWidth = isAwakened ? 2.8 : 2.2;
+        c.beginPath(); c.ellipse(10, -16, isAwakened ? 11.5 : 8.8, 3.2, 0, 0, Math.PI * 2); c.stroke();
+        if (isAwakened) {
+          c.strokeStyle = "#fde047"; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(10, -21, 7, 2.1, 0, 0, Math.PI * 2); c.stroke();
+        }
       } else if (skin.crest === "bolt") {
         c.fillStyle = "#facc15";
         c.beginPath(); c.moveTo(9, -19); c.lineTo(5, -12); c.lineTo(9, -12); c.lineTo(7, -7); c.lineTo(14, -13); c.lineTo(10, -13); c.closePath(); c.fill();
       } else if (skin.crest === "starCrown") {
-        c.fillStyle = "#fde047"; c.beginPath(); c.arc(10, -13, 3.2, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#38bdf8"; c.lineWidth = 1.4; c.beginPath(); c.ellipse(10, -13, 7.5, 2.2, -0.2, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = isAwakened ? "#ffffff" : "#fde047"; c.beginPath(); c.arc(10, -14, isAwakened ? 4.2 : 3.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = isAwakened ? "#f472b6" : "#38bdf8"; c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(10, -14, isAwakened ? 10 : 7.5, 2.6, -0.2, 0, Math.PI * 2); c.stroke();
       } else if (skin.crest === "owlEars") {
         c.fillStyle = skin.wingTop; c.beginPath(); c.moveTo(6, -9); c.lineTo(3, -16); c.lineTo(10, -9); c.closePath(); c.fill();
       }
 
-      c.fillStyle = skin.beak; c.strokeStyle = "rgba(22, 32, 58, 0.78)"; c.lineWidth = 1.5;
+      // 5. Sharp Anime Bird Beak
+      c.fillStyle = isAwakened ? "#fef08a" : skin.beak;
+      c.strokeStyle = "rgba(22, 32, 58, 0.78)"; c.lineWidth = 1.5;
       c.beginPath();
       c.moveTo(15.5, -5.2); c.quadraticCurveTo(25, -3.5, 26, -0.5); c.quadraticCurveTo(21, 1.8, 15, 0.8);
       c.closePath(); c.fill(); c.stroke();
 
+      // 6. Glossy Blinking Anime Eye
       if (skin.crest === "visor") {
         c.fillStyle = "#22d3ee"; c.strokeStyle = "#ecfeff"; c.lineWidth = 1.3;
         drawRoundRect(c, 8, -7.5, 9, 4.8, 2.2); c.fill(); c.stroke();
@@ -989,7 +1191,9 @@
         c.fillStyle = "#ffffff";
         c.beginPath(); c.ellipse(12.2, -4.4, 3.5, 3.8, 0, 0, Math.PI * 2); c.fill();
         const eyeGrad = c.createRadialGradient(12.8, -5.2, 0.5, 12.8, -4.2, 2.8);
-        eyeGrad.addColorStop(0, "#ffffff"); eyeGrad.addColorStop(0.25, skin.eye); eyeGrad.addColorStop(1, "#0f172a");
+        eyeGrad.addColorStop(0, "#ffffff");
+        eyeGrad.addColorStop(0.28, isAwakened ? "#fde047" : skin.eye);
+        eyeGrad.addColorStop(1, "#0f172a");
         c.fillStyle = eyeGrad;
         c.beginPath(); c.ellipse(12.9, -4.3, 2.2, 2.6, 0, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#ffffff";
@@ -997,23 +1201,51 @@
         c.beginPath(); c.arc(12.2, -3.2, 0.5, 0, Math.PI * 2); c.fill();
       }
 
-      drawAnimeWing(c, skin, stroke, false, smear);
+      // 7. Near Wing
+      drawAnimeWing(c, skin, stroke, false, smear, isAwakened, animTime, 0);
 
+      // 8. Unique Shield Styles (Hex Crystal, Pearl Bubble, Emerald Scales, Aegis!)
       if (hasShield) {
-        c.strokeStyle = "rgba(125, 211, 252, 0.9)";
-        c.fillStyle = "rgba(56, 189, 248, 0.14)";
-        c.lineWidth = 2.4;
-        c.beginPath(); c.ellipse(2, 0, 27, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (bird.shieldStyle === "hex") {
+          c.save(); c.rotate(animTime * 1.6);
+          c.strokeStyle = "#bae6fd"; c.fillStyle = "rgba(125,211,252,0.16)"; c.lineWidth = 2.4;
+          c.beginPath();
+          for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; if (k === 0) c.moveTo(Math.cos(a) * 28, Math.sin(a) * 28); else c.lineTo(Math.cos(a) * 28, Math.sin(a) * 28); }
+          c.closePath(); c.fill(); c.stroke(); c.restore();
+        } else if (bird.shieldStyle === "pearl") {
+          const pg = c.createRadialGradient(-8, -8, 4, 0, 0, 29);
+          pg.addColorStop(0, "rgba(255,255,255,0.42)"); pg.addColorStop(0.6, "rgba(103,232,249,0.16)"); pg.addColorStop(1, "rgba(244,114,182,0.45)");
+          c.fillStyle = pg; c.strokeStyle = "#e0f2fe"; c.lineWidth = 2;
+          c.beginPath(); c.arc(2, 0, 27, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (bird.shieldStyle === "jade") {
+          c.strokeStyle = "#34d399"; c.fillStyle = "rgba(16,185,129,0.14)"; c.lineWidth = 2.6;
+          c.beginPath(); c.arc(2, 0, 27, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.strokeStyle = "#fde047"; c.lineWidth = 1.4; c.setLineDash([5, 5]);
+          c.beginPath(); c.arc(2, 0, 31, animTime * 3, animTime * 3 + Math.PI * 2); c.stroke(); c.setLineDash([]);
+        } else if (bird.shieldStyle === "obsidian") {
+          c.strokeStyle = "#f97316"; c.fillStyle = "rgba(239,68,68,0.16)"; c.lineWidth = 2.8;
+          c.beginPath(); c.arc(2, 0, 28, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+          c.strokeStyle = "rgba(125, 211, 252, 0.9)"; c.fillStyle = "rgba(56, 189, 248, 0.14)"; c.lineWidth = 2.4;
+          c.beginPath(); c.ellipse(2, 0, 27, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
       }
       c.restore();
     }
 
-    function drawSpiritCompanion(c, type, x, y, ph, idx) {
+    // =========================================================================
+    // SPIRIT COMPANIONS — EVOLVE INTO AWAKENED FORMS AT SCORE >= 20!
+    // =========================================================================
+    function drawSpiritCompanion(c, type, x, y, ph, idx, isAwakened) {
       c.save();
-      c.translate(x, y + Math.sin(ph * 6.5 + idx * 2) * 2.5);
-      c.fillStyle = "rgba(255,255,255,0.22)";
-      c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.fill();
-      const wf = Math.sin(ph * 15 + idx) * 3;
+      c.translate(x, y + Math.sin(ph * 6.5 + idx * 2) * 2.8);
+      if (isAwakened) c.scale(1.22, 1.22);
+
+      // Luminous halo around companion
+      c.fillStyle = isAwakened ? "rgba(254,240,138,0.34)" : "rgba(255,255,255,0.2)";
+      c.beginPath(); c.arc(0, 0, isAwakened ? 14 : 11, 0, Math.PI * 2); c.fill();
+      const wf = Math.sin(ph * 15 + idx) * 3.2;
+
       if (type === "chibiPhoenix") {
         c.fillStyle = "#f97316"; c.beginPath(); c.ellipse(-6, 1, 5.5, 2.5, 0, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#ef4444"; c.beginPath(); c.ellipse(0, 0, 6.5, 5.2, 0, 0, Math.PI * 2); c.fill();
@@ -1034,26 +1266,55 @@
         c.fillStyle = "#e0f2fe"; c.beginPath(); c.arc(-4, 1, 4.5, 0, Math.PI * 2); c.arc(4, 1, 4.5, 0, Math.PI * 2); c.arc(0, -2, 5.5, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#facc15"; c.beginPath(); c.moveTo(0, 4); c.lineTo(-2, 9); c.lineTo(2, 9); c.lineTo(-1, 13); c.lineTo(3, 8); c.closePath(); c.fill();
       } else if (type === "chibiCherubs") {
-        c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(-5, -1 + wf * 0.4, 5, 2.3, -0.3, 0, Math.PI * 2); c.ellipse(5, -1 + wf * 0.4, 5, 2.3, 0.3, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#fef08a"; c.beginPath(); c.arc(0, 0, 4.8, 0, Math.PI * 2); c.fill();
+        // Awakened -> Golden 4-Winged Arch-Dove with Double Halo!
+        if (isAwakened) {
+          c.strokeStyle = "#ffffff"; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(0, -10, 7, 2.2, 0, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "#fef08a";
+          c.beginPath(); c.ellipse(-7, -4 + wf * 0.5, 6.5, 2.5, -0.5, 0, Math.PI * 2); c.ellipse(7, -4 + wf * 0.5, 6.5, 2.5, 0.5, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.ellipse(-6, 0 + wf * 0.4, 6, 2.5, -0.3, 0, Math.PI * 2); c.ellipse(6, 0 + wf * 0.4, 6, 2.5, 0.3, 0, Math.PI * 2); c.fill();
+        c.fillStyle = isAwakened ? "#ffffff" : "#fef08a"; c.beginPath(); c.arc(0, 0, 5.2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#f59e0b"; c.beginPath(); c.moveTo(4, -1); c.lineTo(8.5, 0.5); c.lineTo(4, 2); c.closePath(); c.fill();
       } else if (type === "chibiCosmos") {
+        // Awakened -> Prismatic Twin-Ring Galaxy & Rainbow Comet Spirit!
+        const hue = (ph * 120 + idx * 90) % 360;
         if (idx === 0) {
-          c.fillStyle = "#a855f7"; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = "#38bdf8"; c.lineWidth = 1.6; c.beginPath(); c.ellipse(0, 0, 10, 2.6, -0.3, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = isAwakened ? ("hsl(" + hue + ",95%,72%)") : "#a855f7";
+          c.beginPath(); c.arc(0, 0, isAwakened ? 6.5 : 5.5, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#38bdf8"; c.lineWidth = 1.7; c.beginPath(); c.ellipse(0, 0, 11.5, 2.8, -0.3, 0, Math.PI * 2); c.stroke();
+          if (isAwakened) {
+            c.strokeStyle = "#fef08a"; c.lineWidth = 1.4; c.beginPath(); c.ellipse(0, 0, 11.5, 2.8, 0.45, 0, Math.PI * 2); c.stroke();
+          }
         } else {
-          c.fillStyle = "#fde047"; c.beginPath();
-          for (let k = 0; k < 8; k++) { const r = k % 2 === 0 ? 7 : 3, a = k * Math.PI / 4 + ph; if (k === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r); else c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+          c.fillStyle = isAwakened ? ("hsl(" + ((hue + 60) % 360) + ",100%,78%)") : "#fde047";
+          c.beginPath();
+          for (let k = 0; k < 8; k++) { const r = k % 2 === 0 ? (isAwakened ? 9 : 7) : 3.2, a = k * Math.PI / 4 + ph * 1.4; if (k === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r); else c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
           c.closePath(); c.fill();
+          if (isAwakened) { c.fillStyle = "#ffffff"; c.beginPath(); c.arc(0, 0, 2.8, 0, Math.PI * 2); c.fill(); }
         }
       } else {
-        c.fillStyle = "#dc2626"; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#f97316"; c.beginPath(); c.moveTo(-4, 0); c.lineTo(-10, -4 + wf); c.lineTo(-7, 3); c.closePath(); c.fill();
-        c.fillStyle = "#fef08a"; c.beginPath(); c.arc(2, -1, 1.3, 0, Math.PI * 2); c.fill();
+        // chibiImps: Awakened -> Crowned White-Gold Solar Flame Drakes!
+        if (isAwakened) {
+          c.fillStyle = "#fef08a";
+          c.beginPath(); c.moveTo(-4, -5); c.lineTo(-7, -12); c.lineTo(-1, -7); c.lineTo(2, -13); c.lineTo(4, -5); c.closePath(); c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath(); c.moveTo(-4, 0); c.lineTo(-13, -6 + wf); c.lineTo(-9, 4); c.closePath(); c.fill();
+          c.fillStyle = "#f97316"; c.beginPath(); c.ellipse(0, 0, 7, 5.5, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(3, -1, 1.8, 0, Math.PI * 2); c.fill();
+        } else {
+          c.fillStyle = "#dc2626"; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#f97316"; c.beginPath(); c.moveTo(-4, 0); c.lineTo(-10, -4 + wf); c.lineTo(-7, 3); c.closePath(); c.fill();
+          c.fillStyle = "#fef08a"; c.beginPath(); c.arc(2, -1, 1.3, 0, Math.PI * 2); c.fill();
+        }
       }
       c.restore();
     }
 
-    // Shop Rendering
+    // =========================================================================
+    // SHOP RENDERING
+    // =========================================================================
     function renderShop() {
       elShopCoins.textContent = save.coins; syncTopBar();
       tabPowers.classList.toggle("active", shopTab === "powers");
@@ -1083,13 +1344,14 @@
           const row = document.createElement("div"); row.className = "shop-item tier-" + skin.tier + (equipped ? " equipped" : "");
           const icon = document.createElement("div"); icon.className = "item-icon";
           const mini = document.createElement("canvas"); mini.width = 128; mini.height = 128; mini.style.width = "64px"; mini.style.height = "64px";
-          const mc = mini.getContext("2d"); mc.save(); mc.translate(66, 68); mc.scale(1.18, 1.18);
-          renderAnimeBird(mc, skin, false, 0.55, 0.2, 0, false, 0.5, 0); mc.restore();
+          const mc = mini.getContext("2d"); mc.save(); mc.translate(66, 68); mc.scale(1.16, 1.16);
+          renderAnimeBird(mc, skin, false, 0.55, 0.2, 0, false, 0.5, 0, false); mc.restore();
           icon.appendChild(mini);
           icon.addEventListener("click", () => { SFX.flap(skin); showToast("🔊 " + skin.name + " SFX"); });
 
+          const awkHtml = skin.awakenText ? ('<div class="skill-tag awk">' + skin.awakenText + '</div>') : "";
           const info = document.createElement("div"); info.className = "item-info";
-          info.innerHTML = '<div class="item-name-row"><span class="item-name">' + skin.name + '</span><span class="tier-badge tb-' + skin.tier + '">' + skin.tier + '</span></div><div class="item-desc">' + skin.desc + '</div><div class="skill-tags"><div class="skill-tag"><strong>' + skin.skill1.icon + ' ' + skin.skill1.name + ':</strong> ' + skin.skill1.desc + '</div><div class="skill-tag s2"><strong>' + skin.skill2.icon + ' ' + skin.skill2.name + ':</strong> ' + skin.skill2.desc + '</div></div>';
+          info.innerHTML = '<div class="item-name-row"><span class="item-name">' + skin.name + '</span><span class="tier-badge tb-' + skin.tier + '">' + skin.tier + '</span></div><div class="item-desc">' + skin.desc + '</div><div class="skill-tags"><div class="skill-tag"><strong>' + skin.skill1.icon + ' ' + skin.skill1.name + ':</strong> ' + skin.skill1.desc + '</div><div class="skill-tag s2"><strong>' + skin.skill2.icon + ' ' + skin.skill2.name + ':</strong> ' + skin.skill2.desc + '</div>' + awkHtml + '</div>';
           const ctrls = document.createElement("div"); ctrls.className = "item-controls";
           const actBtn = document.createElement("button");
           if (equipped) { actBtn.className = "btn btn-cyan btn-sm"; actBtn.textContent = "EQUIPPED"; actBtn.disabled = true; }
@@ -1102,18 +1364,21 @@
       }
     }
 
-    // Run Control & Dual Skills
+    // =========================================================================
+    // RUN CONTROL & ALL 26 UNIQUE SKILL HANDLERS
+    // =========================================================================
     function startNewRun() {
-      score = 0; runCoins = 0;
-      islands = []; creatures = []; projectiles = []; shockwaves = [];
+      score = 0; runCoins = 0; awakened = false;
+      islands = []; creatures = []; projectiles = []; shockwaves = []; skillEffects = [];
       coins = []; orbs = []; feathers = []; particles = []; popups = []; trailPoints = [];
-      islandSpawnTimer = 0.8; creatureSpawnTimer = 2.8; islandsSpawnedCount = 0;
+      activeSkillVisual = null;
+      islandSpawnTimer = 0.85; creatureSpawnTimer = 2.8; islandsSpawnedCount = 0;
       shakeTimer = 0; flashAlpha = 0;
       for (const k in activeBuffs) activeBuffs[k] = 0;
       skillCD = [0, 0];
 
       bird.x = 110; bird.y = PLAY_H * 0.44; bird.vy = 0; bird.rot = 0;
-      bird.flapBoost = 0; bird.smearTimer = 0; bird.invuln = 0; bird.tempShield = 0;
+      bird.flapBoost = 0; bird.smearTimer = 0; bird.invuln = 0; bird.tempShield = 0; bird.shieldStyle = "aegis";
       compState[0].x = bird.x - 36; compState[0].y = bird.y - 16;
       compState[1].x = bird.x - 36; compState[1].y = bird.y + 18;
 
@@ -1130,6 +1395,7 @@
 
     function updateHudBadges() {
       const chips = [];
+      if (awakened) chips.push('<span class="hud-chip awakened">✨ AWAKENED</span>');
       if (bird.hasArmor || bird.tempShield > 0) chips.push('<span class="hud-chip" style="border-color:#38bdf8;color:#7dd3fc">🛡️ SHIELD</span>');
       if (runPowerMagnet) chips.push('<span class="hud-chip" style="border-color:#f472b6;color:#f9a8d4">🧲 MAGNET</span>');
       if (runPowerDouble) chips.push('<span class="hud-chip" style="border-color:#facc15;color:#fde047">✨ 2X COINS</span>');
@@ -1137,7 +1403,7 @@
     }
 
     function spawnFlapFeathers(skin, count) {
-      const cols = skin.featherColors || ["#ffffff", "#bae6fd"];
+      const cols = awakened ? ["#ffffff", "#fef08a", "#38bdf8", "#f472b6"] : (skin.featherColors || ["#ffffff", "#bae6fd"]);
       for (let i = 0; i < (count || 4); i++) {
         feathers.push({
           x: bird.x - 10 + (Math.random() - 0.5) * 14,
@@ -1145,8 +1411,8 @@
           vx: -35 - Math.random() * 55, vy: 15 + Math.random() * 35,
           len: 7 + Math.random() * 4.5, color: cols[i % cols.length],
           swayPhase: Math.random() * 6.28, swaySpeed: 4.5 + Math.random() * 3.5,
-          rot: (Math.random() - 0.5) * 1.2, life: 1.4 + Math.random() * 0.55, maxLife: 1.95,
-          glowFire: (skin.trailType === "fire" || skin.trailType === "hellfire"),
+          rot: (Math.random() - 0.5) * 1.2, life: 1.45 + Math.random() * 0.55, maxLife: 2.0,
+          glowFire: (skin.trailType === "fire" || skin.trailType === "hellfire" || awakened),
           isPetal: (skin.trailType === "petal")
         });
       }
@@ -1162,10 +1428,12 @@
       bird.wingCycle = 0.5;
       SFX.flap(skin);
       spawnFlapFeathers(skin, 4);
-      if (skin.trailType === "fire" || skin.trailType === "hellfire") {
+      if (awakened) {
+        spawnParticles(bird.x - 10, bird.y + 6, ["#ffffff", "#fef08a", "#38bdf8", "#f472b6"], 8, 100, false);
+      } else if (skin.trailType === "fire" || skin.trailType === "hellfire") {
         spawnParticles(bird.x - 10, bird.y + 6, ["#fef08a", "#f97316", "#ef4444"], 7, 95, false);
       } else if (skin.trailType === "wind") {
-        shockwaves.push({ x: bird.x - 8, y: bird.y + 8, r: 4, maxR: 28, color: "rgba(255,255,255,0.62)", life: 0.28, maxLife: 0.28 });
+        shockwaves.push({ x: bird.x - 8, y: bird.y + 8, r: 4, maxR: 28, color: "rgba(255,255,255,0.6)", life: 0.28, maxLife: 0.28 });
       } else {
         spawnParticles(bird.x - 10, bird.y + 6, skin.featherColors, 5, 75, false);
       }
@@ -1188,6 +1456,7 @@
       return cleared;
     }
 
+    // 26 COMPLETELY UNIQUE SKILL IMPLEMENTATIONS!
     function triggerSkill(slotIdx) {
       if (state !== STATES.PLAYING || skillCD[slotIdx] > 0) return;
       const skin = getSkin(save.equippedSkin);
@@ -1196,101 +1465,208 @@
       SFX.skill(slotIdx === 1);
       showSkillBanner(sk.icon + " " + sk.name + "!");
       spawnFlapFeathers(skin, 7);
-      const pc = skin.featherColors[0] || "#38bdf8";
 
       switch (sk.type) {
-        case "dash":
+        // 1. Sky Swallow S1: Spinning horizontal wind-tunnel cyclone cone
+        case "gustCyclone":
+          activeBuffs.dash = Math.max(activeBuffs.dash, sk.dur);
+          bird.invuln = Math.max(bird.invuln, sk.dur + 0.3);
+          bird.vy = Math.min(bird.vy, -110);
+          dashClearRadius = sk.clearR; dashKillBonus = sk.bonus;
+          activeSkillVisual = { kind: "windCone", life: sk.dur, maxLife: sk.dur };
+          break;
+        // 2. Sky Swallow S2: Rising vertical thermal wind updraft columns
+        case "thermalFloat":
+          activeBuffs.glide = Math.max(activeBuffs.glide, sk.dur);
+          bird.vy = Math.min(bird.vy, -145);
+          skillEffects.push({ kind: "thermalColumns", life: sk.dur, maxLife: sk.dur });
+          break;
+
+        // 3. Sakura Crane S1: Diagonal Cherry Blossom Petal Storm across entire sky
+        case "cherryStorm":
+          skillEffects.push({ kind: "cherryStorm", life: sk.dur, maxLife: sk.dur, bonus: sk.bonus });
+          clearCreaturesInRadius(WORLD_W * 0.55, PLAY_H * 0.5, 290, sk.bonus, "#f9a8d4");
+          break;
+        // 4. Sakura Crane S2: Giant blooming pink lotus petal vortex under bird
+        case "lotusMagnet":
+          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur);
+          activeBuffs.glide = Math.max(activeBuffs.glide, 2.2);
+          activeSkillVisual = { kind: "lotusBloom", life: sk.dur, maxLife: sk.dur };
+          break;
+
+        // 5. Neon Hawk S1: Holo Blink leaving 3 cyan afterimages!
+        case "holoBlink":
           activeBuffs.dash = Math.max(activeBuffs.dash, sk.dur);
           bird.invuln = Math.max(bird.invuln, sk.dur + 0.35);
-          bird.vy = Math.min(bird.vy, -120);
-          dashClearRadius = sk.clearR || 100; dashKillBonus = sk.bonus || 3;
-          shockwaves.push({ x: bird.x, y: bird.y, r: 8, maxR: 95, color: pc, life: 0.4, maxLife: 0.4 });
-          shakeTimer = 0.16; break;
-        case "glide":
-          activeBuffs.glide = Math.max(activeBuffs.glide, sk.dur);
-          bird.vy = Math.min(bird.vy, -140);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 6, maxR: 75, color: "#e0f2fe", life: 0.45, maxLife: 0.45 }); break;
-        case "phase":
-          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 8, maxR: 85, color: "#c084fc", life: 0.45, maxLife: 0.45 }); break;
-        case "phaseGlide":
-          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
-          activeBuffs.glide = Math.max(activeBuffs.glide, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 115, color: "#fef08a", life: 0.5, maxLife: 0.5 }); break;
-        case "phaseSlow":
-          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
-          activeBuffs.slowmo = Math.max(activeBuffs.slowmo, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 130, color: "#e879f9", life: 0.5, maxLife: 0.5 }); break;
-        case "shield":
-          bird.tempShield = Math.max(bird.tempShield, sk.dur); updateHudBadges();
-          shockwaves.push({ x: bird.x, y: bird.y, r: 8, maxR: 80, color: "#7dd3fc", life: 0.4, maxLife: 0.4 }); break;
-        case "slow":
-          activeBuffs.slowmo = Math.max(activeBuffs.slowmo, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 160, color: "#bae6fd", life: 0.5, maxLife: 0.5 }); break;
-        case "vortex":
-          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur);
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 140, 3, "#f472b6");
-          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: sk.clearR || 140, color: "#f9a8d4", life: 0.5, maxLife: 0.5 }); break;
-        case "vortexShield":
-          bird.tempShield = Math.max(bird.tempShield, sk.dur);
-          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur - 1.0);
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 150, 4, "#38bdf8"); updateHudBadges();
-          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 150, color: "#67e8f9", life: 0.5, maxLife: 0.5 }); break;
-        case "blast":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 220, sk.bonus || 3, pc);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 12, maxR: sk.clearR || 220, color: "#22d3ee", life: 0.48, maxLife: 0.48 });
-          shakeTimer = 0.2; break;
-        case "volley": {
-          const cnt = sk.count || 3;
-          for (let i = 0; i < cnt; i++) {
-            const sp = (i - (cnt - 1) / 2) * 0.16;
-            projectiles.push({ x: bird.x + 18, y: bird.y, vx: Math.cos(sp) * 430, vy: Math.sin(sp) * 430, r: 9, color: sk.color || pc, bonus: sk.bonus || 3, life: 1.4 });
+          dashClearRadius = sk.clearR; dashKillBonus = sk.bonus;
+          for (let g = 1; g <= 3; g++) {
+            skillEffects.push({ kind: "holoGhost", x: bird.x - g * 24, y: bird.y + g * 3, rot: bird.rot, life: 0.75 - g * 0.12, maxLife: 0.75 });
           }
           break;
-        }
-        case "novaShield":
-          bird.tempShield = Math.max(bird.tempShield, sk.dur); updateHudBadges();
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 280, sk.bonus || 4, "#f97316");
-          shockwaves.push({ x: bird.x, y: bird.y, r: 14, maxR: sk.clearR || 280, color: "#f97316", life: 0.55, maxLife: 0.55 });
-          flashAlpha = 0.35; shakeTimer = 0.24; break;
-        case "royalBuff":
-          bird.tempShield = Math.max(bird.tempShield, sk.dur);
-          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur);
-          activeBuffs.surge = Math.max(activeBuffs.surge, sk.dur); updateHudBadges();
-          shockwaves.push({ x: bird.x, y: bird.y, r: 12, maxR: 150, color: "#fde047", life: 0.5, maxLife: 0.5 }); break;
-        case "starGift":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 260, 4, "#c084fc");
-          runCoins += (sk.giftCoins || 6); elTopCoins.textContent = save.coins + runCoins;
-          addPopup(bird.x + 10, bird.y - 24, "+" + (sk.giftCoins || 6) + " RUNE COINS!", "#fde047", 1.15);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 12, maxR: 250, color: "#c084fc", life: 0.55, maxLife: 0.55 }); break;
-        case "stormSlow":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 340, sk.bonus || 4, "#facc15");
-          activeBuffs.slowmo = Math.max(activeBuffs.slowmo, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 14, maxR: 320, color: "#facc15", life: 0.5, maxLife: 0.5 });
-          flashAlpha = 0.32; shakeTimer = 0.22; break;
-        case "ultimateGrace":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 450, 5, "#fef08a");
-          bird.tempShield = Math.max(bird.tempShield, sk.dur);
-          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, 6.0);
-          runCoins += (sk.giftCoins || 8); elTopCoins.textContent = save.coins + runCoins;
-          addPopup(WORLD_W / 2, 165, "✨ +" + (sk.giftCoins || 8) + " DIVINE COINS!", "#fef08a", 1.25); updateHudBadges();
-          shockwaves.push({ x: bird.x, y: bird.y, r: 16, maxR: 400, color: "#fef08a", life: 0.6, maxLife: 0.6 });
-          flashAlpha = 0.4; break;
-        case "ultimateNova":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 500, sk.bonus || 5, "#e879f9");
-          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur);
-          activeBuffs.surge = Math.max(activeBuffs.surge, sk.dur);
-          shockwaves.push({ x: bird.x, y: bird.y, r: 16, maxR: 420, color: "#e879f9", life: 0.62, maxLife: 0.62 });
-          flashAlpha = 0.4; shakeTimer = 0.25; break;
-        case "ultimateInferno":
-          clearCreaturesInRadius(bird.x, bird.y, sk.clearR || 480, sk.bonus || 5, "#ef4444");
-          bird.tempShield = Math.max(bird.tempShield, sk.dur); updateHudBadges();
-          for (let i = 0; i < 7; i++) {
-            const sp = (i - 3) * 0.14;
-            projectiles.push({ x: bird.x + 18, y: bird.y, vx: Math.cos(sp) * 450, vy: Math.sin(sp) * 450, r: 10, color: "#f97316", bonus: 5, life: 1.5 });
+        // 6. Neon Hawk S2: Dual sweeping cyan holographic laser scanner beams
+        case "laserSweep":
+          skillEffects.push({ kind: "laserSweep", life: sk.dur, maxLife: sk.dur, bonus: sk.bonus });
+          shakeTimer = 0.16;
+          break;
+
+        // 7. Shadow Crow S1: Sumi-e Black & Crimson Ink-Wash Cloak (phase)
+        case "inkVeil":
+          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
+          activeSkillVisual = { kind: "inkCloak", life: sk.dur, maxLife: sk.dur };
+          break;
+        // 8. Shadow Crow S2: 3 Spinning Crimson Crescent Energy Slashes
+        case "crescentFan":
+          for (let i = -1; i <= 1; i++) {
+            projectiles.push({ kind: "crescent", x: bird.x + 18, y: bird.y, vx: 420, vy: i * 95, r: 15, rot: i * 0.25, color: "#ef4444", bonus: sk.bonus, life: 1.35 });
           }
-          shockwaves.push({ x: bird.x, y: bird.y, r: 16, maxR: 420, color: "#ef4444", life: 0.6, maxLife: 0.6 });
-          flashAlpha = 0.42; shakeTimer = 0.28; break;
+          break;
+
+        // 9. Frost Owl S1: Rotating Hexagonal Snowflake Crystal Shield
+        case "hexCrystal":
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "hex";
+          updateHudBadges();
+          shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 85, color: "#bae6fd", life: 0.45, maxLife: 0.45 });
+          break;
+        // 10. Frost Owl S2: Absolute Zero frosty screen border freeze + time slow
+        case "absoluteZero":
+          activeBuffs.slowmo = Math.max(activeBuffs.slowmo, sk.dur);
+          skillEffects.push({ kind: "frostBorder", life: sk.dur, maxLife: sk.dur });
+          break;
+
+        // 11. Crimson Phoenix S1: Twin Spiraling Flame-Helix Ribbons Dash
+        case "flameHelix":
+          activeBuffs.dash = Math.max(activeBuffs.dash, sk.dur);
+          bird.invuln = Math.max(bird.invuln, sk.dur + 0.35);
+          dashClearRadius = sk.clearR; dashKillBonus = sk.bonus;
+          activeSkillVisual = { kind: "flameHelix", life: sk.dur, maxLife: sk.dur };
+          shakeTimer = 0.18;
+          break;
+        // 12. Crimson Phoenix S2: 3 Towering Vertical Solar Fire Pillars from Sea!
+        case "solarPillars":
+          skillEffects.push({ kind: "solarPillars", xs: [bird.x + 85, bird.x + 175, bird.x + 265], life: sk.dur, maxLife: sk.dur, bonus: sk.bonus });
+          flashAlpha = 0.32; shakeTimer = 0.24;
+          break;
+
+        // 13. Golden Sky-Dragon S1: Continuous Sweeping Golden Dragon Breath Cannon!
+        case "dragonBeam":
+          skillEffects.push({ kind: "dragonBeam", life: sk.dur, maxLife: sk.dur, bonus: sk.bonus });
+          shakeTimer = 0.22;
+          break;
+        // 14. Golden Sky-Dragon S2: Jade Hoard raining 8 physical coins + Jade Scale Shield
+        case "jadeHoard":
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "jade";
+          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, 4.5);
+          updateHudBadges();
+          for (let k = 0; k < 8; k++) {
+            coins.push({ x: bird.x + 45 + k * 28, y: 120 + (k % 3) * 85, r: 10, phase: k * 0.5 });
+          }
+          addPopup(bird.x + 30, bird.y - 25, "👑 IMPERIAL TREASURE!", "#fde047", 1.15);
+          break;
+
+        // 15. Azure Sky-Heron S1: Giant Stylized Anime Ocean Tsunami Wave Crest!
+        case "tsunamiWave":
+          skillEffects.push({ kind: "tsunami", x: bird.x - 10, vx: 320, bonus: sk.bonus, life: 1.7, maxLife: 1.7 });
+          break;
+        // 16. Azure Sky-Heron S2: Iridescent Soap-Bubble Pearl Dome Shield + Magnet
+        case "pearlDome":
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "pearl";
+          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur - 0.8);
+          updateHudBadges();
+          break;
+
+        // 17. Arcane Owl-Mage S1: Rotating Violet Anime Magic Circle (Mahoujin) Phase!
+        case "runeCircle":
+          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
+          activeSkillVisual = { kind: "mahoujin", life: sk.dur, maxLife: sk.dur };
+          break;
+        // 18. Arcane Owl-Mage S2: 5 Homing Magic Star-Seeker Missiles locking onto creatures!
+        case "starSeekers":
+          for (let i = 0; i < 5; i++) {
+            const ang = (i - 2) * 0.35;
+            projectiles.push({ kind: "homingStar", x: bird.x + 14, y: bird.y, vx: Math.cos(ang) * 290, vy: Math.sin(ang) * 290, r: 9, rot: 0, color: "#c084fc", bonus: sk.bonus, life: 2.0 });
+          }
+          break;
+
+        // 19. Storm Falcon S1: Jagged Chain Lightning Bolts striking every creature!
+        case "chainBolt": {
+          const pts = [{ x: bird.x + 12, y: bird.y }];
+          const targets = creatures.slice().sort((a, b) => a.x - b.x);
+          targets.forEach(cr => {
+            pts.push({ x: cr.x, y: cr.y });
+            runCoins += sk.bonus;
+            spawnParticles(cr.x, cr.y, ["#fef08a", "#38bdf8", "#ffffff"], 14, 170, false);
+            addPopup(cr.x, cr.y - 12, "+" + sk.bonus + " 🪙", "#fef08a", 1.1);
+          });
+          if (targets.length === 0) {
+            pts.push({ x: bird.x + 140, y: bird.y - 25 }, { x: bird.x + 280, y: bird.y + 15 });
+          } else {
+            creatures = [];
+            SFX.creatureClear();
+            elTopCoins.textContent = save.coins + runCoins;
+          }
+          skillEffects.push({ kind: "chainLightning", pts: pts, life: 0.55, maxLife: 0.55 });
+          flashAlpha = 0.34; shakeTimer = 0.22;
+          break;
+        }
+        // 20. Storm Falcon S2: Swirling Dark-Blue Tempest Eye slowing time + Shield
+        case "tempestEye":
+          activeBuffs.slowmo = Math.max(activeBuffs.slowmo, sk.dur);
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "aegis"; updateHudBadges();
+          activeSkillVisual = { kind: "tempestRing", life: sk.dur, maxLife: sk.dur };
+          break;
+
+        // 21. Celestial Seraph S1: Giant Holographic Golden Seraph Wings + Phase Glide!
+        case "seraphWings":
+          activeBuffs.phase = Math.max(activeBuffs.phase, sk.dur);
+          activeBuffs.glide = Math.max(activeBuffs.glide, sk.dur);
+          activeSkillVisual = { kind: "giantAngelWings", life: sk.dur, maxLife: sk.dur };
+          flashAlpha = 0.28;
+          break;
+        // 22. Celestial Seraph S2: 5 Diagonal Cathedral Light Shafts from Heaven!
+        case "choirBeams":
+          skillEffects.push({ kind: "choirBeams", life: 1.5, maxLife: 1.5, bonus: sk.bonus });
+          clearCreaturesInRadius(WORLD_W / 2, PLAY_H / 2, 460, sk.bonus, "#fef08a");
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "pearl"; updateHudBadges();
+          runCoins += sk.giftCoins; elTopCoins.textContent = save.coins + runCoins;
+          addPopup(WORLD_W / 2, 160, "🌟 +" + sk.giftCoins + " HEAVEN COINS!", "#fef08a", 1.25);
+          flashAlpha = 0.4;
+          break;
+
+        // 23. Astral Nebula-Bird S1: Swirling Mini Black Hole Singularity!
+        case "blackHole":
+          skillEffects.push({ kind: "blackHole", x: Math.min(WORLD_W - 75, bird.x + 150), y: bird.y, life: sk.dur, maxLife: sk.dur, bonus: sk.bonus });
+          activeBuffs.phase = Math.max(activeBuffs.phase, 2.2);
+          break;
+        // 24. Astral Nebula-Bird S2: Diagonal Rainbow Constellation Meteor Shower!
+        case "meteorShower":
+          activeBuffs.surge = Math.max(activeBuffs.surge, sk.dur);
+          activeBuffs.hyperMagnet = Math.max(activeBuffs.hyperMagnet, sk.dur);
+          for (let m = 0; m < 10; m++) {
+            projectiles.push({ kind: "meteor", x: 60 + m * 42, y: -20 - m * 24, vx: -135, vy: 340, r: 12, rot: 0, color: ["#e879f9", "#38bdf8", "#fde047"][m % 3], bonus: sk.bonus, life: 2.2 });
+          }
+          flashAlpha = 0.34;
+          break;
+
+        // 25. Inferno Sovereign S1: Blazing Anime Speed-Lines Solar Comet Form!
+        case "solarComet":
+          activeBuffs.dash = Math.max(activeBuffs.dash, sk.dur);
+          bird.invuln = Math.max(bird.invuln, sk.dur + 0.4);
+          dashClearRadius = sk.clearR; dashKillBonus = sk.bonus;
+          activeSkillVisual = { kind: "solarComet", life: sk.dur, maxLife: sk.dur };
+          flashAlpha = 0.36; shakeTimer = 0.22;
+          break;
+        // 26. Inferno Sovereign S2: Volcanic Magma Geysers + Obsidian Shield!
+        case "magmaGeysers":
+          bird.tempShield = Math.max(bird.tempShield, sk.dur);
+          bird.shieldStyle = "obsidian"; updateHudBadges();
+          skillEffects.push({ kind: "magmaGeysers", xs: [110, 200, 290, 365], life: 1.7, maxLife: 1.7, bonus: sk.bonus });
+          flashAlpha = 0.42; shakeTimer = 0.30;
+          break;
       }
       syncSkillButtonsUI();
     }
@@ -1300,16 +1676,16 @@
         const a = Math.random() * 6.28, spd = (0.35 + Math.random() * 0.85) * speed;
         particles.push({
           x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - (isShard ? 70 : 15),
-          size: isShard ? 3.5 + Math.random() * 3.5 : 2.4 + Math.random() * 3,
+          size: isShard ? 3.5 + Math.random() * 3.5 : 2.3 + Math.random() * 3,
           color: Array.isArray(color) ? color[i % color.length] : color,
-          life: 0.45 + Math.random() * 0.4, maxLife: 0.85,
-          gravity: isShard ? 460 : 140, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 10
+          life: 0.45 + Math.random() * 0.45, maxLife: 0.9,
+          gravity: isShard ? 460 : 130, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 10
         });
       }
     }
 
     function addPopup(x, y, text, color, scale) {
-      popups.push({ x, y, text, color: color || "#fde047", scale: scale || 1, life: 1.15, maxLife: 1.15 });
+      popups.push({ x, y, text, color: color || "#fde047", scale: scale || 1, life: 1.2, maxLife: 1.2 });
     }
 
     // Spawn Floating Sky Islands & Living Sky Creatures
@@ -1317,7 +1693,7 @@
     function spawnFloatingIslandSet() {
       islandsSpawnedCount++;
       const x = WORLD_W + 78;
-      const gap = Math.max(158, 192 - Math.min(score, 45) * 0.65);
+      const gap = Math.max(158, 194 - Math.min(score, 45) * 0.65);
       const isCenter = (islandsSpawnedCount > 1 && islandsSpawnedCount % 3 === 0);
 
       if (isCenter) {
@@ -1326,7 +1702,7 @@
         islands.push({
           x, y: iy, baseY: iy, w: iw, h: ih,
           prop: ISLAND_PROPS[islandsSpawnedCount % ISLAND_PROPS.length],
-          hasWaterfall: Math.random() < 0.65, bobPhase: Math.random() * 6.28, bobAmp: 12, scored: false
+          hasWaterfall: Math.random() < 0.65, bobPhase: Math.random() * 6.28, bobAmp: 11, scored: false
         });
         for (let k = -1; k <= 1; k++) {
           coins.push({ x: x + iw / 2 + k * 30, y: Math.max(60, iy - 52 + Math.abs(k) * 12), r: 9.5, phase: k * 0.6 });
@@ -1335,9 +1711,9 @@
         const minGY = 125 + gap / 2, maxGY = PLAY_H - 115 - gap / 2;
         const gapY = minGY + Math.random() * (maxGY - minGY);
         const topW = 86 + Math.random() * 22, topBot = gapY - gap / 2;
-        const topH = Math.max(46, Math.min(110, topBot - 16)), topY = topBot - topH;
+        const topH = Math.max(46, Math.min(108, topBot - 16)), topY = topBot - topH;
         const botW = 92 + Math.random() * 24, botY = gapY + gap / 2;
-        const botH = Math.max(54, Math.min(125, PLAY_H - botY - 14));
+        const botH = Math.max(54, Math.min(122, PLAY_H - botY - 14));
 
         islands.push({ x, y: topY, baseY: topY, w: topW, h: topH, prop: "vines", hasWaterfall: Math.random() < 0.45, bobPhase: Math.random() * 6.28, bobAmp: 7, scored: true });
         islands.push({ x: x - 3, y: botY, baseY: botY, w: botW, h: botH, prop: ISLAND_PROPS[islandsSpawnedCount % ISLAND_PROPS.length], hasWaterfall: Math.random() < 0.55, bobPhase: Math.random() * 6.28, bobAmp: 8, scored: false });
@@ -1418,14 +1794,95 @@
     function updateCompanions(dt) {
       const sk = getSkin(save.equippedSkin); if (!sk.companion) return;
       const dual = sk.tier === "legendary";
-      const t0x = bird.x - 38 + Math.cos(timeElapsed * 2.5) * 7, t0y = bird.y + (dual ? -22 : -12) + Math.sin(timeElapsed * 3.6) * 11;
+      const t0x = bird.x - 40 + Math.cos(timeElapsed * 2.5) * 7, t0y = bird.y + (dual ? -24 : -12) + Math.sin(timeElapsed * 3.6) * 11;
       compState[0].x += (t0x - compState[0].x) * Math.min(1, dt * 7);
       compState[0].y += (t0y - compState[0].y) * Math.min(1, dt * 7);
       if (dual) {
-        const t1x = bird.x - 38 + Math.cos(timeElapsed * 2.5 + Math.PI) * 7, t1y = bird.y + 22 + Math.sin(timeElapsed * 3.6 + Math.PI) * 11;
+        const t1x = bird.x - 40 + Math.cos(timeElapsed * 2.5 + Math.PI) * 7, t1y = bird.y + 24 + Math.sin(timeElapsed * 3.6 + Math.PI) * 11;
         compState[1].x += (t1x - compState[1].x) * Math.min(1, dt * 7);
         compState[1].y += (t1y - compState[1].y) * Math.min(1, dt * 7);
       }
+      // Awakened companions emit shimmering golden-prism glitter!
+      if (awakened && Math.random() < dt * 16) {
+        const ci = Math.random() < 0.5 ? 0 : 1;
+        particles.push({
+          x: compState[ci].x, y: compState[ci].y,
+          vx: -65, vy: (Math.random() - 0.5) * 28,
+          size: 2.2 + Math.random() * 1.8, color: ["#ffffff", "#fef08a", "#38bdf8", "#f472b6"][Math.floor(Math.random() * 4)],
+          life: 0.45, maxLife: 0.45, gravity: 0, rot: 0, vrot: 6
+        });
+      }
+    }
+
+    // Update Living Background World (Breaching Blue Whale + Mountain Spirit Titans + Distant Bird Flocks)
+    function spawnWhaleSplash(wx, count) {
+      for (let i = 0; i < count; i++) {
+        whaleSplashes.push({
+          x: wx + (Math.random() - 0.5) * 28,
+          y: PLAY_H + 2,
+          vx: (Math.random() - 0.5) * 90,
+          vy: -60 - Math.random() * 115,
+          r: 2.2 + Math.random() * 3.5,
+          life: 0.7 + Math.random() * 0.45,
+          maxLife: 1.15
+        });
+      }
+    }
+
+    function updateLivingWorld(dt, worldSpd) {
+      // 1. Breaching Blue Whale cycle
+      if (!whale.active) {
+        whale.cooldown -= dt;
+        if (whale.cooldown <= 0) {
+          whale.active = true;
+          whale.t = 0;
+          whale.splashedIn = false;
+          whale.xStart = 290 + Math.random() * 80;
+          whale.xEnd = 85 + Math.random() * 75;
+          whale.peakH = 135 + Math.random() * 42;
+          spawnWhaleSplash(whale.xStart, 18);
+          if (state === STATES.PLAYING || state === STATES.READY) SFX.whale();
+        }
+      } else {
+        whale.t += dt / whale.dur;
+        if (whale.t > 0.88 && !whale.splashedIn) {
+          whale.splashedIn = true;
+          spawnWhaleSplash(whale.xEnd, 22);
+        }
+        if (whale.t >= 1.0) {
+          whale.active = false;
+          whale.cooldown = 9.0 + Math.random() * 6.0;
+        }
+      }
+
+      for (let i = whaleSplashes.length - 1; i >= 0; i--) {
+        const sp = whaleSplashes[i];
+        sp.life -= dt;
+        if (sp.life <= 0) { whaleSplashes.splice(i, 1); continue; }
+        sp.vy += 260 * dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+      }
+
+      // 2. Mountain Resting Spirit Titans (breathing, ear twitch, eye blink, slow parallax)
+      mountainTitans.forEach(t => {
+        t.breath += dt * 1.4;
+        t.earPhase += dt * 2.2;
+        t.headLift = Math.sin(timeElapsed * 0.7 + t.breath) * 3.5;
+        t.blinkT -= dt;
+        if (t.blinkT <= 0) { t.blinkD = 0.22; t.blinkT = 3.2 + Math.random() * 3.5; }
+        if (t.blinkD > 0) t.blinkD = Math.max(0, t.blinkD - dt);
+        t.x -= worldSpd * 0.12 * dt;
+        if (t.x < -120) t.x = WORLD_W + 180 + Math.random() * 90;
+      });
+
+      // 3. Distant Gliding White Bird Flock
+      bgFlock.forEach(b => {
+        b.x += b.vx * dt;
+        b.ph += dt * 6.5;
+        b.y += Math.sin(b.ph * 0.4) * 6 * dt;
+        if (b.x < -40) { b.x = WORLD_W + 40 + Math.random() * 80; b.y = 85 + Math.random() * 145; }
+      });
     }
 
     function update(dt) {
@@ -1466,13 +1923,15 @@
       const dashBoost = activeBuffs.dash > 0 ? 1.55 : 1.0;
       const worldSpeed = (BASE_SPEED + Math.min(score, 60) * 1.15) * slowFactor * dashBoost;
 
+      updateLivingWorld(dt, state === STATES.PLAYING ? worldSpeed : BASE_SPEED * 0.45);
+
       const trSpeed = state === STATES.PLAYING ? worldSpeed : BASE_SPEED * 0.55;
       for (let i = trailPoints.length - 1; i >= 0; i--) {
         trailPoints[i].x -= trSpeed * dt; trailPoints[i].age += dt;
-        if (trailPoints[i].age > 0.46) trailPoints.splice(i, 1);
+        if (trailPoints[i].age > 0.48) trailPoints.splice(i, 1);
       }
       trailPoints.push({ x: bird.x - 10, y: bird.y + 2, age: 0 });
-      if (trailPoints.length > 26) trailPoints.shift();
+      if (trailPoints.length > 28) trailPoints.shift();
 
       if (state === STATES.MENU || state === STATES.SHOP || state === STATES.READY) {
         mtnFarOffset = (mtnFarOffset + 12 * dt) % WORLD_W;
@@ -1495,8 +1954,13 @@
 
         let anyBuff = false;
         for (const k in activeBuffs) { if (activeBuffs[k] > 0) { activeBuffs[k] = Math.max(0, activeBuffs[k] - dt); anyBuff = true; } }
-        if (bird.tempShield > 0) { bird.tempShield = Math.max(0, bird.tempShield - dt); if (bird.tempShield <= 0) updateHudBadges(); }
+        if (bird.tempShield > 0) { bird.tempShield = Math.max(0, bird.tempShield - dt); if (bird.tempShield <= 0) { bird.shieldStyle = "aegis"; updateHudBadges(); } }
         if (anyBuff || elOrbBars.children.length > 0) updateOrbHUD();
+
+        if (activeSkillVisual) {
+          activeSkillVisual.life -= dt;
+          if (activeSkillVisual.life <= 0) activeSkillVisual = null;
+        }
 
         if (bird.invuln > 0) bird.invuln = Math.max(0, bird.invuln - dt);
         const gravScale = activeBuffs.glide > 0 ? 0.46 : (activeBuffs.dash > 0 ? 0.25 : 1.0);
@@ -1511,8 +1975,17 @@
 
         if (activeBuffs.dash > 0) clearCreaturesInRadius(bird.x, bird.y, dashClearRadius, dashKillBonus, getSkin(save.equippedSkin).wingTip);
 
+        // Awakened Legendary continuous sparkling diamond glitter!
         const skin = getSkin(save.equippedSkin);
-        if ((skin.trailType === "fire" || skin.trailType === "hellfire") && Math.random() < dt * 28) {
+        if (awakened && Math.random() < dt * 30) {
+          particles.push({
+            x: bird.x - 10 + (Math.random() - 0.5) * 26, y: bird.y + (Math.random() - 0.5) * 22,
+            vx: -worldSpeed * 0.4, vy: (Math.random() - 0.5) * 30,
+            size: 2.2 + Math.random() * 2.5,
+            color: ["#ffffff", "#fef08a", "#38bdf8", "#f472b6", "#c084fc"][Math.floor(Math.random() * 5)],
+            life: 0.55, maxLife: 0.55, gravity: -15, rot: 0, vrot: 8
+          });
+        } else if ((skin.trailType === "fire" || skin.trailType === "hellfire") && Math.random() < dt * 26) {
           particles.push({ x: bird.x - 14, y: bird.y + (Math.random() - 0.5) * 10, vx: -worldSpeed * 0.45, vy: -18 - Math.random() * 25, size: 2.2 + Math.random() * 2.5, color: Math.random() < 0.5 ? "#fef08a" : "#f97316", life: 0.42, maxLife: 0.42, gravity: -30, rot: 0, vrot: 4 });
         }
 
@@ -1527,6 +2000,7 @@
         creatureSpawnTimer -= dt * slowFactor;
         if (creatureSpawnTimer <= 0) { spawnSkyCreature(); creatureSpawnTimer = 3.1 + Math.random() * 2.0; }
 
+        // Update Floating Islands + Trigger Legendary Awakening at Score >= 20!
         const hitR = bird.r - 2, intangible = (activeBuffs.phase > 0 || activeBuffs.dash > 0);
         for (let i = islands.length - 1; i >= 0; i--) {
           const isl = islands[i];
@@ -1534,8 +2008,21 @@
           isl.y = isl.baseY + Math.sin(isl.bobPhase) * isl.bobAmp;
           if (!isl.scored && isl.x + isl.w < bird.x) {
             isl.scored = true; score++; elLiveScore.textContent = score;
+
+            // LEGENDARY AWAKENING AT SCORE 20!
+            if (score >= 20 && !awakened && skin.tier === "legendary") {
+              awakened = true;
+              SFX.awaken();
+              flashAlpha = 0.65;
+              shakeTimer = 0.25;
+              showSkillBanner("✨ AWAKENED FORM UNLOCKED! ✨");
+              spawnParticles(bird.x, bird.y, ["#ffffff", "#fef08a", "#38bdf8", "#f472b6", "#c084fc"], 42, 240, false);
+              shockwaves.push({ x: bird.x, y: bird.y, r: 10, maxR: 260, color: "#fef08a", life: 0.7, maxLife: 0.7 });
+              updateHudBadges();
+            }
+
             if (score % 5 === 0) {
-              runCoins += 10; SFX.milestone();
+              runCoins += 10; if (!(score === 20 && skin.tier === "legendary")) SFX.milestone();
               spawnParticles(WORLD_W / 2, 130, ["#fde047", "#38bdf8", "#f472b6", "#4ade80"], 24, 200, true);
               addPopup(WORLD_W / 2, 145, "5 ISLANDS! +10 COINS!", "#fde047", 1.2);
               elTopCoins.textContent = save.coins + runCoins;
@@ -1547,6 +2034,49 @@
           if (isl.x + isl.w < -70) islands.splice(i, 1);
         }
 
+        // Update Special Active Skill Effects (Dragon Beam, Tsunami, Pillars, Black Hole, Laser Sweep!)
+        for (let i = skillEffects.length - 1; i >= 0; i--) {
+          const ef = skillEffects[i];
+          ef.life -= dt;
+          if (ef.life <= 0) { skillEffects.splice(i, 1); continue; }
+          if (ef.kind === "tsunami") {
+            ef.x += ef.vx * dt;
+            for (let c = creatures.length - 1; c >= 0; c--) {
+              if (Math.abs(creatures[c].x - ef.x) < 42) clearCreaturesInRadius(creatures[c].x, creatures[c].y, 20, ef.bonus, "#38bdf8");
+            }
+          } else if (ef.kind === "dragonBeam") {
+            for (let c = creatures.length - 1; c >= 0; c--) {
+              if (creatures[c].x > bird.x && Math.abs(creatures[c].y - bird.y) < 34) clearCreaturesInRadius(creatures[c].x, creatures[c].y, 24, ef.bonus, "#fde047");
+            }
+          } else if (ef.kind === "solarPillars" || ef.kind === "magmaGeysers") {
+            ef.xs.forEach(px => {
+              for (let c = creatures.length - 1; c >= 0; c--) {
+                if (Math.abs(creatures[c].x - px) < 34) clearCreaturesInRadius(creatures[c].x, creatures[c].y, 26, ef.bonus, "#f97316");
+              }
+            });
+          } else if (ef.kind === "laserSweep") {
+            const p = 1 - ef.life / ef.maxLife;
+            const ly1 = p * PLAY_H, ly2 = PLAY_H - p * PLAY_H;
+            for (let c = creatures.length - 1; c >= 0; c--) {
+              if (Math.abs(creatures[c].y - ly1) < 26 || Math.abs(creatures[c].y - ly2) < 26) clearCreaturesInRadius(creatures[c].x, creatures[c].y, 26, ef.bonus, "#22d3ee");
+            }
+          } else if (ef.kind === "blackHole") {
+            // Pulls both coins & creatures inward and crushes creatures into bonus coins!
+            coins.forEach(cn => {
+              const dx = ef.x - cn.x, dy = ef.y - cn.y, d = Math.hypot(dx, dy);
+              if (d < 220 && d > 1) { cn.x += (dx / d) * 320 * dt; cn.y += (dy / d) * 320 * dt; }
+            });
+            for (let c = creatures.length - 1; c >= 0; c--) {
+              const cr = creatures[c], dx = ef.x - cr.x, dy = ef.y - cr.y, d = Math.hypot(dx, dy);
+              if (d < 230 && d > 1) { cr.x += (dx / d) * 340 * dt; cr.baseY += (dy / d) * 340 * dt; }
+              if (d < 34) clearCreaturesInRadius(cr.x, cr.y, 38, ef.bonus, "#c084fc");
+            }
+          } else if (ef.kind === "cherryStorm" && Math.random() < dt * 35) {
+            feathers.push({ x: WORLD_W + 10, y: Math.random() * PLAY_H, vx: -220 - Math.random() * 90, vy: 40 + Math.random() * 45, len: 8, color: Math.random() < 0.5 ? "#f9a8d4" : "#ffffff", swayPhase: Math.random() * 6.28, swaySpeed: 6, rot: 0, life: 1.4, maxLife: 1.4, isPetal: true });
+          }
+        }
+
+        // Update Sky Creatures
         for (let i = creatures.length - 1; i >= 0; i--) {
           const cr = creatures[i];
           cr.x += cr.vx * slowFactor * dt; cr.phase += dt * 4.2 * slowFactor;
@@ -1555,13 +2085,24 @@
           if (cr.x < -60) creatures.splice(i, 1);
         }
 
+        // Update Skill Projectiles (Crescent Slashes, Homing Stars, Meteors)
         for (let i = projectiles.length - 1; i >= 0; i--) {
-          const pr = projectiles[i]; pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.life -= dt;
-          clearCreaturesInRadius(pr.x, pr.y, pr.r + 18, pr.bonus, pr.color);
-          if (pr.life <= 0 || pr.x > WORLD_W + 40) projectiles.splice(i, 1);
+          const pr = projectiles[i];
+          if (pr.kind === "homingStar" && creatures.length > 0) {
+            let best = creatures[0], bd = 9999;
+            creatures.forEach(cr => { const d = Math.hypot(cr.x - pr.x, cr.y - pr.y); if (d < bd) { bd = d; best = cr; } });
+            const dx = best.x - pr.x, dy = best.y - pr.y, d = Math.max(1, Math.hypot(dx, dy));
+            pr.vx += (dx / d) * 850 * dt; pr.vy += (dy / d) * 850 * dt;
+            const spd = Math.hypot(pr.vx, pr.vy);
+            if (spd > 420) { pr.vx = (pr.vx / spd) * 420; pr.vy = (pr.vy / spd) * 420; }
+          }
+          pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.rot += dt * 10; pr.life -= dt;
+          clearCreaturesInRadius(pr.x, pr.y, pr.r + 20, pr.bonus, pr.color);
+          if (pr.life <= 0 || pr.x > WORLD_W + 50 || pr.y > PLAY_H + 40) projectiles.splice(i, 1);
         }
 
-        const magR = activeBuffs.hyperMagnet > 0 ? 250 : (runPowerMagnet ? 135 : 0);
+        // Update Coins
+        const magR = activeBuffs.hyperMagnet > 0 ? 255 : (runPowerMagnet ? 135 : 0);
         const magPull = activeBuffs.hyperMagnet > 0 ? 540 : 320;
         const cMult = (runPowerDouble ? 2 : 1) * (activeBuffs.surge > 0 ? 2 : 1);
         for (let i = coins.length - 1; i >= 0; i--) {
@@ -1577,6 +2118,7 @@
           if (c.x < -30) coins.splice(i, 1);
         }
 
+        // Update Orbs
         for (let i = orbs.length - 1; i >= 0; i--) {
           const o = orbs[i]; o.x -= worldSpeed * dt; o.phase += dt * 4.5; o.y = o.baseY + Math.sin(o.phase) * 14;
           if (Math.hypot(bird.x - o.x, bird.y - o.y) < bird.r + o.r + 5) {
@@ -1611,7 +2153,162 @@
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.1);
     }
 
-    // Rendering — Anime Sky, God-Rays, Lens Flare, Islands, Creatures
+    // =========================================================================
+    // LIVING ANIME WORLD RENDERERS (BLUE WHALE + MOUNTAIN SPIRIT TITANS!)
+    // =========================================================================
+    function drawMountainTitans(sky) {
+      mountainTitans.forEach(t => {
+        if (t.x < -100 || t.x > WORLD_W + 100) return;
+        const baseY = PLAY_H - 36;
+        const breathY = Math.sin(t.breath) * 2.4;
+        ctx.save();
+        ctx.translate(t.x, baseY);
+
+        if (t.kind === "fox") {
+          // Giant Peaceful Sitting Mountain Spirit Nine-Tail Fox Silhouette!
+          const sil = rgba(sky.mtnNear, 0.92);
+          // Swaying giant fluffy tails behind
+          for (let k = 0; k < 3; k++) {
+            const sw = Math.sin(timeElapsed * 1.4 + k * 1.1) * 7;
+            ctx.fillStyle = sil;
+            ctx.beginPath();
+            ctx.moveTo(14, -4);
+            ctx.quadraticCurveTo(38 + k * 7, -34 + sw, 26 + k * 8, -62 + sw);
+            ctx.quadraticCurveTo(10 + k * 5, -36, 4, -6);
+            ctx.closePath(); ctx.fill();
+          }
+          // Sitting breathing body
+          ctx.fillStyle = sil;
+          ctx.beginPath();
+          ctx.ellipse(0, -14 + breathY * 0.5, 24, 20, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Head gently lifting to watch you fly
+          ctx.save();
+          ctx.translate(-8, -38 + breathY + t.headLift * 0.5);
+          ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+          // Fox snout
+          ctx.beginPath(); ctx.moveTo(-10, -2); ctx.lineTo(-24, 3); ctx.lineTo(-8, 8); ctx.closePath(); ctx.fill();
+          // Twitching pointed ears
+          const ew = Math.sin(t.earPhase) * 2;
+          ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(-10 + ew, -28); ctx.lineTo(1, -12); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(2, -12); ctx.lineTo(10 - ew, -27); ctx.lineTo(10, -8); ctx.closePath(); ctx.fill();
+          // Serene glowing golden spirit eye (blinks gently!)
+          if (t.blinkD <= 0) {
+            ctx.fillStyle = sky.nightGlow > 0.35 ? "#fef08a" : "rgba(255,255,255,0.75)";
+            ctx.beginPath(); ctx.ellipse(-7, -1, 2.4, 1.5, -0.15, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        } else {
+          // Giant Resting Ghibli Forest Spirit Deer Titan on the Ridge!
+          const sil = rgba(sky.mtnNear, 0.92);
+          ctx.fillStyle = sil;
+          // Resting deer body
+          ctx.beginPath(); ctx.ellipse(4, -12 + breathY * 0.5, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
+          // Graceful curved neck & head
+          ctx.save();
+          ctx.translate(-16, -24 + breathY);
+          ctx.beginPath(); ctx.moveTo(-4, 12); ctx.quadraticCurveTo(-8, -10, -4, -22 + t.headLift * 0.5); ctx.lineTo(6, -18 + t.headLift * 0.5); ctx.quadraticCurveTo(4, 0, 10, 12); ctx.closePath(); ctx.fill();
+          ctx.translate(-2, -24 + t.headLift * 0.5);
+          ctx.beginPath(); ctx.ellipse(-4, 0, 10, 6.5, -0.15, 0, Math.PI * 2); ctx.fill();
+          // Majestic glowing tree-branch antlers!
+          ctx.strokeStyle = sky.nightGlow > 0.35 ? "rgba(186,230,253,0.78)" : sil;
+          ctx.lineWidth = 2.4; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(1, -5); ctx.quadraticCurveTo(6, -24, 16, -32);
+          ctx.moveTo(6, -16); ctx.lineTo(1, -28);
+          ctx.moveTo(10, -22); ctx.lineTo(20, -23);
+          ctx.moveTo(-2, -5); ctx.quadraticCurveTo(-8, -22, -16, -28);
+          ctx.stroke();
+          if (t.blinkD <= 0) {
+            ctx.fillStyle = sky.nightGlow > 0.35 ? "#67e8f9" : "rgba(255,255,255,0.75)";
+            ctx.beginPath(); ctx.arc(-7, -1, 1.8, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawBreachingWhale(sky) {
+      if (!whale.active) return;
+      const p = whale.t; // 0..1 graceful parabolic leap out of the ocean!
+      const wx = lerp(whale.xStart, whale.xEnd, p);
+      const wy = PLAY_H + 28 - Math.sin(p * Math.PI) * (whale.peakH + 28);
+      // Tangent angle along leap curve (nose tilts up rising, arcs smoothly, dives nose-down!)
+      const dx = whale.xEnd - whale.xStart;
+      const dy = -Math.cos(p * Math.PI) * Math.PI * (whale.peakH + 28);
+      const ang = Math.atan2(dy, dx);
+
+      ctx.save();
+      // Clip whale cleanly above the ocean surface line!
+      ctx.beginPath();
+      ctx.rect(0, 0, WORLD_W, PLAY_H + 4);
+      ctx.clip();
+
+      ctx.translate(wx, wy);
+      ctx.rotate(ang);
+
+      // Soft sunlit oceanic mist glow behind whale
+      ctx.fillStyle = rgba(sky.sun, 0.16);
+      ctx.beginPath(); ctx.ellipse(0, 0, 56, 26, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Majestic Giant Blue Whale Body!
+      const wg = ctx.createLinearGradient(0, -18, 0, 18);
+      wg.addColorStop(0, "#1e3a8a");
+      wg.addColorStop(0.55, "#2563eb");
+      wg.addColorStop(1, "#bae6fd");
+      ctx.fillStyle = wg;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.45)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(46, 2); // snout (pointing along +x in rotated frame)
+      ctx.bezierCurveTo(36, -18, -8, -20, -44, -4);
+      // Sweeping tail fluke!
+      const tailWave = Math.sin(timeElapsed * 5) * 4;
+      ctx.lineTo(-64, -16 + tailWave);
+      ctx.quadraticCurveTo(-55, -2 + tailWave * 0.4, -56, 2);
+      ctx.quadraticCurveTo(-55, 6 + tailWave * 0.4, -64, 18 + tailWave);
+      ctx.lineTo(-44, 6);
+      ctx.bezierCurveTo(-12, 20, 32, 18, 46, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Grooved pale whale belly
+      ctx.fillStyle = "rgba(224, 242, 254, 0.85)";
+      ctx.beginPath();
+      ctx.moveTo(42, 4);
+      ctx.quadraticCurveTo(14, 17, -18, 9);
+      ctx.quadraticCurveTo(12, 9, 42, 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Long graceful pectoral fin
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.moveTo(14, 7);
+      ctx.quadraticCurveTo(2, 26, -12, 22);
+      ctx.quadraticCurveTo(-2, 12, 4, 6);
+      ctx.closePath(); ctx.fill();
+
+      // Gentle whale eye + sunlit back highlight
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(30, 1, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(36, -6); ctx.quadraticCurveTo(8, -16, -24, -8); ctx.stroke();
+
+      ctx.restore();
+
+      // Water droplets & ocean foam splashes!
+      whaleSplashes.forEach(sp => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife) * 0.85;
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+    }
+
     function drawAnimeSkyAndLandscape() {
       const sky = sampleSky(skyCycle);
       const sg = ctx.createLinearGradient(0, 0, 0, PLAY_H);
@@ -1633,9 +2330,9 @@
         });
       }
 
-      const halo = ctx.createRadialGradient(sky.sunX, sky.sunY, 8, sky.sunX, sky.sunY, 110);
-      halo.addColorStop(0, rgba(sky.sun, 0.8)); halo.addColorStop(0.38, rgba(sky.sun, 0.25)); halo.addColorStop(1, rgba(sky.sun, 0));
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sky.sunX, sky.sunY, 110, 0, Math.PI * 2); ctx.fill();
+      const halo = ctx.createRadialGradient(sky.sunX, sky.sunY, 8, sky.sunX, sky.sunY, 115);
+      halo.addColorStop(0, rgba(sky.sun, 0.82)); halo.addColorStop(0.38, rgba(sky.sun, 0.25)); halo.addColorStop(1, rgba(sky.sun, 0));
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sky.sunX, sky.sunY, 115, 0, Math.PI * 2); ctx.fill();
 
       if (sky.rayAlpha > 0.03) {
         ctx.save(); ctx.translate(sky.sunX, sky.sunY);
@@ -1649,8 +2346,7 @@
           ctx.restore();
         }
         ctx.restore();
-        // Subtle Makoto Shinkai anime lens flare orbs
-        ctx.fillStyle = rgba(sky.sun, sky.rayAlpha * 0.55);
+        ctx.fillStyle = rgba(sky.sun, sky.rayAlpha * 0.5);
         ctx.beginPath(); ctx.arc(WORLD_W - sky.sunX * 0.65, PLAY_H - sky.sunY * 0.55, 16, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(WORLD_W * 0.5 + (200 - sky.sunX) * 0.25, PLAY_H * 0.5 + (250 - sky.sunY) * 0.2, 9, 0, Math.PI * 2); ctx.fill();
       }
@@ -1659,6 +2355,17 @@
       ctx.beginPath(); ctx.arc(sky.sunX, sky.sunY, sky.isMoon ? 24 : 32, 0, Math.PI * 2); ctx.fill();
       if (sky.isMoon) { ctx.fillStyle = rgba(sky.top, 0.92); ctx.beginPath(); ctx.arc(sky.sunX + 9, sky.sunY - 5, 20, 0, Math.PI * 2); ctx.fill(); }
 
+      // Distant Gliding Bird Flock silhouettes
+      ctx.strokeStyle = rgba(sky.cloudLit, 0.65); ctx.lineWidth = 1.6; ctx.lineCap = "round";
+      bgFlock.forEach(b => {
+        const w = Math.sin(b.ph) * 4 * b.s;
+        ctx.beginPath();
+        ctx.moveTo(b.x - 6 * b.s, b.y + w); ctx.quadraticCurveTo(b.x - 2 * b.s, b.y - 3 * b.s, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + 2 * b.s, b.y - 3 * b.s, b.x + 6 * b.s, b.y + w);
+        ctx.stroke();
+      });
+
+      // Volumetric 3-tone Anime Clouds
       clouds.forEach(c => {
         ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
         ctx.fillStyle = rgba(sky.cloudShad, 0.72);
@@ -1668,6 +2375,7 @@
         ctx.restore();
       });
 
+      // Far Misty Mountains
       ctx.fillStyle = rgba(sky.mtnFar, 0.72);
       for (let t = 0; t < 2; t++) {
         const bx = t * WORLD_W - mtnFarOffset;
@@ -1677,15 +2385,21 @@
         ctx.lineTo(bx + 380, PLAY_H - 135); ctx.lineTo(bx + WORLD_W, PLAY_H - 90);
         ctx.lineTo(bx + WORLD_W, PLAY_H); ctx.closePath(); ctx.fill();
       }
+
+      // Near Mountains + Living Sitting Mountain Spirit Titans!
+      drawMountainTitans(sky);
       ctx.fillStyle = rgba(sky.mtnNear, 0.85);
       for (let t = 0; t < 2; t++) {
         const bx = t * WORLD_W - mtnNearOffset;
         ctx.beginPath(); ctx.moveTo(bx, PLAY_H);
-        ctx.quadraticCurveTo(bx + 70, PLAY_H - 95, bx + 150, PLAY_H - 35);
-        ctx.quadraticCurveTo(bx + 230, PLAY_H - 110, bx + 310, PLAY_H - 42);
-        ctx.quadraticCurveTo(bx + 365, PLAY_H - 85, bx + WORLD_W, PLAY_H - 35);
+        ctx.quadraticCurveTo(bx + 70, PLAY_H - 90, bx + 150, PLAY_H - 35);
+        ctx.quadraticCurveTo(bx + 230, PLAY_H - 102, bx + 310, PLAY_H - 40);
+        ctx.quadraticCurveTo(bx + 365, PLAY_H - 82, bx + WORLD_W, PLAY_H - 34);
         ctx.lineTo(bx + WORLD_W, PLAY_H); ctx.closePath(); ctx.fill();
       }
+
+      // Majestic Breaching Blue Whale jumping out of the ocean!
+      drawBreachingWhale(sky);
 
       ambientMotes.forEach(m => {
         const a = 0.25 + 0.45 * Math.abs(Math.sin(m.ph));
@@ -1702,7 +2416,7 @@
       });
 
       const mist = ctx.createLinearGradient(0, PLAY_H - 44, 0, PLAY_H);
-      mist.addColorStop(0, rgba(sky.bot, 0)); mist.addColorStop(1, rgba(sky.bot, 0.48));
+      mist.addColorStop(0, rgba(sky.bot, 0)); mist.addColorStop(1, rgba(sky.bot, 0.42));
       ctx.fillStyle = mist; ctx.fillRect(0, PLAY_H - 44, WORLD_W, 44);
     }
 
@@ -1713,19 +2427,18 @@
       ctx.fillStyle = sg; ctx.fillRect(0, PLAY_H, WORLD_W, SEA_H);
       ctx.fillStyle = rgba(sky.sun, 0.28);
       for (let r = 0; r < 6; r++) {
-        const rw = 44 - r * 5 + Math.sin(timeElapsed * 3 + r) * 6;
-        ctx.fillRect(sky.sunX - rw / 2, PLAY_H + 5 + r * 9, rw, 3);
+        const rw = 46 - r * 5 + Math.sin(timeElapsed * 3 + r) * 6;
+        ctx.fillRect(sky.sunX - rw / 2, PLAY_H + 5 + r * 10, rw, 3);
       }
       ctx.fillStyle = "rgba(255,255,255,0.24)";
       for (let x = -48; x < WORLD_W + 48; x += 48) {
         const rx = x - seaOffset;
-        ctx.fillRect(rx, PLAY_H + 12, 22, 2); ctx.fillRect(rx + 18, PLAY_H + 30, 16, 2); ctx.fillRect(rx + 6, PLAY_H + 48, 20, 2);
+        ctx.fillRect(rx, PLAY_H + 12, 22, 2); ctx.fillRect(rx + 18, PLAY_H + 32, 16, 2); ctx.fillRect(rx + 6, PLAY_H + 52, 20, 2);
       }
-      ctx.fillStyle = "rgba(255,255,255,0.58)"; ctx.fillRect(0, PLAY_H, WORLD_W, 2.5);
-      // Soft foreground clouds drifting over the horizon
+      ctx.fillStyle = "rgba(255,255,255,0.62)"; ctx.fillRect(0, PLAY_H, WORLD_W, 2.5);
       fgClouds.forEach(c => {
         ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s);
-        ctx.fillStyle = rgba(sky.cloudLit, 0.22);
+        ctx.fillStyle = rgba(sky.cloudLit, 0.2);
         ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.arc(28, 4, 22, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       });
@@ -1743,8 +2456,8 @@
           const wg = ctx.createLinearGradient(0, y + 12, 0, y + h + 65);
           wg.addColorStop(0, "rgba(186,230,253,0.82)"); wg.addColorStop(1, "rgba(186,230,253,0)");
           ctx.fillStyle = wg; ctx.fillRect(wx, y + 12, 8, h + 58);
-          ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.fillRect(wx + 2, y + 12 + ((timeElapsed * 65) % 24), 3, 10);
-          ctx.fillStyle = "rgba(255,255,255,0.32)";
+          ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.fillRect(wx + 2, y + 12 + ((timeElapsed * 65) % 24), 3, 10);
+          ctx.fillStyle = "rgba(255,255,255,0.34)";
           ctx.beginPath(); ctx.arc(wx + 4, y + h + 46, 9 + Math.sin(timeElapsed * 6) * 2, 0, Math.PI * 2); ctx.fill();
         }
         ctx.strokeStyle = "#15803d"; ctx.lineWidth = 2;
@@ -1830,10 +2543,193 @@
       });
     }
 
+    // =========================================================================
+    // ALL 26 UNIQUE SKILL VISUAL EFFECT RENDERERS!
+    // =========================================================================
+    function drawUniqueSkillEffects() {
+      // 1. World-space skill effects
+      skillEffects.forEach(ef => {
+        const a = Math.max(0, Math.min(1, ef.life / Math.min(0.4, ef.maxLife)));
+        ctx.save();
+        if (ef.kind === "thermalColumns") {
+          ctx.globalAlpha = a * 0.34;
+          for (let k = 0; k < 4; k++) {
+            const tx = 65 + k * 90 + Math.sin(timeElapsed * 2 + k) * 14;
+            const tg = ctx.createLinearGradient(0, PLAY_H, 0, 80);
+            tg.addColorStop(0, "rgba(224,242,254,0.85)"); tg.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.fillStyle = tg; ctx.fillRect(tx - 10, 80, 20, PLAY_H - 80);
+          }
+        } else if (ef.kind === "holoGhost") {
+          ctx.globalAlpha = (ef.life / ef.maxLife) * 0.55;
+          ctx.translate(ef.x, ef.y); ctx.rotate(ef.rot);
+          ctx.fillStyle = "#22d3ee";
+          ctx.beginPath(); ctx.ellipse(0, 0, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (ef.kind === "laserSweep") {
+          const p = 1 - ef.life / ef.maxLife;
+          const ly1 = p * PLAY_H, ly2 = PLAY_H - p * PLAY_H;
+          [ly1, ly2].forEach(ly => {
+            ctx.fillStyle = "rgba(34,211,238,0.28)"; ctx.fillRect(0, ly - 10, WORLD_W, 20);
+            ctx.fillStyle = "#ecfeff"; ctx.fillRect(0, ly - 2.5, WORLD_W, 5);
+          });
+        } else if (ef.kind === "frostBorder") {
+          ctx.globalAlpha = a * 0.42;
+          ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 20;
+          ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
+        } else if (ef.kind === "solarPillars" || ef.kind === "magmaGeysers") {
+          const isMagma = ef.kind === "magmaGeysers";
+          ef.xs.forEach(px => {
+            ctx.globalAlpha = a * 0.85;
+            const g = ctx.createLinearGradient(px - 22, 0, px + 22, 0);
+            g.addColorStop(0, "rgba(239,68,68,0)");
+            g.addColorStop(0.25, isMagma ? "#dc2626" : "#f97316");
+            g.addColorStop(0.5, "#fef9c3");
+            g.addColorStop(0.75, isMagma ? "#dc2626" : "#f97316");
+            g.addColorStop(1, "rgba(239,68,68,0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(px - 24, 0, 48, PLAY_H);
+          });
+        } else if (ef.kind === "dragonBeam") {
+          ctx.globalAlpha = a;
+          const bw = 28 + Math.sin(timeElapsed * 35) * 6;
+          const bg = ctx.createLinearGradient(0, bird.y - bw, 0, bird.y + bw);
+          bg.addColorStop(0, "rgba(16,185,129,0)");
+          bg.addColorStop(0.25, "rgba(250,204,21,0.85)");
+          bg.addColorStop(0.5, "#ffffff");
+          bg.addColorStop(0.75, "rgba(250,204,21,0.85)");
+          bg.addColorStop(1, "rgba(16,185,129,0)");
+          ctx.fillStyle = bg;
+          ctx.fillRect(bird.x + 14, bird.y - bw, WORLD_W - bird.x, bw * 2);
+        } else if (ef.kind === "tsunami") {
+          // Giant stylized Hokusai anime ocean wave crest!
+          ctx.globalAlpha = a * 0.92;
+          const wx = ef.x;
+          const wg = ctx.createLinearGradient(wx - 45, 0, wx + 30, 0);
+          wg.addColorStop(0, "rgba(14,165,233,0)");
+          wg.addColorStop(0.55, "#0284c7");
+          wg.addColorStop(0.85, "#67e8f9");
+          wg.addColorStop(1, "#ffffff");
+          ctx.fillStyle = wg;
+          ctx.beginPath();
+          ctx.moveTo(wx - 45, PLAY_H);
+          ctx.quadraticCurveTo(wx + 42, PLAY_H * 0.5, wx + 18, 45);
+          ctx.quadraticCurveTo(wx - 10, 120, wx - 45, PLAY_H);
+          ctx.closePath(); ctx.fill();
+        } else if (ef.kind === "chainLightning") {
+          ctx.globalAlpha = ef.life / ef.maxLife;
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 7; ctx.lineCap = "round";
+          ctx.beginPath();
+          for (let k = 0; k < ef.pts.length - 1; k++) {
+            const p0 = ef.pts[k], p1 = ef.pts[k + 1];
+            const mx = (p0.x + p1.x) / 2 + (Math.random() - 0.5) * 28;
+            const my = (p0.y + p1.y) / 2 + (Math.random() - 0.5) * 28;
+            ctx.moveTo(p0.x, p0.y); ctx.lineTo(mx, my); ctx.lineTo(p1.x, p1.y);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+        } else if (ef.kind === "choirBeams") {
+          ctx.globalAlpha = a * 0.55;
+          for (let k = 0; k < 5; k++) {
+            const bx = 40 + k * 82;
+            const cg = ctx.createLinearGradient(bx, 0, bx - 40, PLAY_H);
+            cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.6, "#fef08a"); cg.addColorStop(1, "rgba(254,240,138,0)");
+            ctx.fillStyle = cg;
+            ctx.beginPath(); ctx.moveTo(bx - 16, 0); ctx.lineTo(bx + 16, 0); ctx.lineTo(bx - 30, PLAY_H); ctx.lineTo(bx - 64, PLAY_H); ctx.closePath(); ctx.fill();
+          }
+        } else if (ef.kind === "blackHole") {
+          ctx.translate(ef.x, ef.y);
+          ctx.rotate(timeElapsed * 4.5);
+          const bh = ctx.createRadialGradient(0, 0, 8, 0, 0, 62);
+          bh.addColorStop(0, "#020617"); bh.addColorStop(0.32, "#7e22ce"); bh.addColorStop(0.65, "rgba(232,121,249,0.5)"); bh.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.fillStyle = bh; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#f0abfc"; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.ellipse(0, 0, 44, 14, 0.3, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#020617"; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // 2. Bird-attached unique active skill visuals
+      if (activeSkillVisual) {
+        const av = activeSkillVisual;
+        ctx.save();
+        ctx.translate(bird.x, bird.y);
+        if (av.kind === "windCone") {
+          ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 2.4;
+          for (let r = 0; r < 3; r++) {
+            const ox = 22 - r * 18 + Math.sin(timeElapsed * 25 + r) * 3;
+            ctx.beginPath(); ctx.ellipse(ox, 0, 6, 12 + r * 7, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        } else if (av.kind === "lotusBloom") {
+          ctx.rotate(timeElapsed * 1.8);
+          ctx.fillStyle = "rgba(249,168,212,0.32)"; ctx.strokeStyle = "#fbcfe8"; ctx.lineWidth = 1.6;
+          for (let k = 0; k < 6; k++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath(); ctx.ellipse(26, 0, 14, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        } else if (av.kind === "inkCloak") {
+          ctx.fillStyle = "rgba(15,23,42,0.55)"; ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(0, 0, 28 + Math.sin(timeElapsed * 16) * 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (av.kind === "flameHelix") {
+          for (let h = -1; h <= 1; h += 2) {
+            ctx.strokeStyle = h > 0 ? "#fef08a" : "#f97316"; ctx.lineWidth = 4;
+            ctx.beginPath();
+            for (let x = -48; x <= 26; x += 6) {
+              const y = Math.sin(x * 0.14 - timeElapsed * 24) * 18 * h;
+              if (x === -48) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        } else if (av.kind === "mahoujin") {
+          // Glowing violet anime magic circle (Mahoujin) rotating behind bird!
+          ctx.rotate(timeElapsed * 2.4);
+          ctx.strokeStyle = "#e879f9"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.moveTo(Math.cos(a) * 34, Math.sin(a) * 34); ctx.lineTo(Math.cos(a + 2.09) * 34, Math.sin(a + 2.09) * 34); }
+          ctx.stroke();
+        } else if (av.kind === "tempestRing") {
+          ctx.rotate(-timeElapsed * 4);
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
+          ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        } else if (av.kind === "giantAngelWings") {
+          const wf = Math.sin(timeElapsed * 9) * 10;
+          ctx.fillStyle = "rgba(254,249,195,0.45)"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-24, -56 + wf, -64, -36 + wf); ctx.quadraticCurveTo(-40, -6, -4, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-4, 4); ctx.quadraticCurveTo(-24, 56 - wf, -60, 38 - wf); ctx.quadraticCurveTo(-38, 12, -4, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (av.kind === "solarComet") {
+          // Dramatic anime comet nose cone + speed lines!
+          const cg = ctx.createRadialGradient(8, 0, 6, 0, 0, 44);
+          cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.45, "rgba(250,204,21,0.7)"); cg.addColorStop(1, "rgba(239,68,68,0)");
+          ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(4, 0, 44, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "rgba(254,240,138,0.85)"; ctx.lineWidth = 2;
+          for (let s = -2; s <= 2; s++) { ctx.beginPath(); ctx.moveTo(-16, s * 11); ctx.lineTo(-55 - Math.random() * 20, s * 11); ctx.stroke(); }
+        }
+        ctx.restore();
+      }
+    }
+
     function drawBirdTrail() {
       if (trailPoints.length < 3) return;
       const skin = getSkin(save.equippedSkin), t = skin.trailType;
       ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+      // Awakened Legendary Prismatic Rainbow Ribbon!
+      if (awakened) {
+        for (let i = 1; i < trailPoints.length; i++) {
+          const p0 = trailPoints[i - 1], p1 = trailPoints[i], pr = i / trailPoints.length;
+          const hue = (timeElapsed * 150 + i * 14) % 360;
+          ctx.strokeStyle = "hsla(" + hue + ",100%,76%," + (pr * 0.78).toFixed(2) + ")";
+          ctx.lineWidth = pr * 14;
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+          ctx.strokeStyle = "rgba(255,255,255," + (pr * 0.85).toFixed(2) + ")";
+          ctx.lineWidth = pr * 4.5;
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+
       if (t === "wind") {
         for (let ln = -1; ln <= 1; ln += 2) {
           for (let i = 1; i < trailPoints.length; i++) {
@@ -1868,7 +2764,7 @@
       feathers.forEach(f => {
         const a = Math.max(0, Math.min(1, f.life / (f.maxLife * 0.55)));
         ctx.save(); ctx.globalAlpha = a; ctx.translate(f.x, f.y); ctx.rotate(f.rot);
-        if (f.glowFire) { ctx.fillStyle = "rgba(249,115,22,0.35)"; ctx.beginPath(); ctx.ellipse(0, 0, f.len * 1.1, f.len * 0.55, 0, 0, Math.PI * 2); ctx.fill(); }
+        if (f.glowFire) { ctx.fillStyle = "rgba(249,115,22,0.32)"; ctx.beginPath(); ctx.ellipse(0, 0, f.len * 1.1, f.len * 0.55, 0, 0, Math.PI * 2); ctx.fill(); }
         ctx.fillStyle = f.color;
         if (f.isPetal) {
           ctx.beginPath(); ctx.moveTo(0, -f.len * 0.5); ctx.bezierCurveTo(f.len * 0.6, -f.len * 0.6, f.len * 0.7, f.len * 0.4, 0, f.len * 0.6); ctx.bezierCurveTo(-f.len * 0.7, f.len * 0.4, -f.len * 0.6, -f.len * 0.6, 0, -f.len * 0.5); ctx.fill();
@@ -1909,8 +2805,27 @@
       });
       projectiles.forEach(pr => {
         ctx.save(); ctx.translate(pr.x, pr.y);
-        ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(0, 0, pr.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(2, 0, pr.r * 0.45, 0, Math.PI * 2); ctx.fill();
+        if (pr.kind === "crescent") {
+          ctx.rotate(pr.rot);
+          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(0, 0, pr.r, -1.1, 1.1); ctx.stroke();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(2, 0, pr.r - 2, -0.9, 0.9); ctx.stroke();
+        } else if (pr.kind === "homingStar") {
+          ctx.rotate(pr.rot);
+          ctx.fillStyle = pr.color;
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) { const r = k % 2 === 0 ? pr.r : pr.r * 0.42, a = k * Math.PI / 4; if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (pr.kind === "meteor") {
+          ctx.strokeStyle = pr.color; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(24, -55); ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.7, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(0, 0, pr.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(2, 0, pr.r * 0.45, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
       });
     }
@@ -1918,19 +2833,13 @@
     function drawBirdAndCompanions() {
       const sk = getSkin(save.equippedSkin);
       if (sk.companion) {
-        drawSpiritCompanion(ctx, sk.companion, compState[0].x, compState[0].y, timeElapsed, 0);
-        if (sk.tier === "legendary") drawSpiritCompanion(ctx, sk.companion, compState[1].x, compState[1].y, timeElapsed, 1);
+        drawSpiritCompanion(ctx, sk.companion, compState[0].x, compState[0].y, timeElapsed, 0, awakened);
+        if (sk.tier === "legendary") drawSpiritCompanion(ctx, sk.companion, compState[1].x, compState[1].y, timeElapsed, 1, awakened);
       }
       ctx.save(); ctx.translate(bird.x, bird.y); ctx.rotate(bird.rot);
       if (bird.invuln > 0 && activeBuffs.dash <= 0 && Math.floor(bird.invuln * 18) % 2 === 0) ctx.globalAlpha = 0.45;
-      if (activeBuffs.phase > 0) {
-        ctx.globalAlpha = 0.72; ctx.strokeStyle = "#22d3ee"; ctx.fillStyle = "rgba(34,211,238,0.2)"; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      }
-      if (activeBuffs.dash > 0) {
-        ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(4, 0, 28, -0.8, 0.8); ctx.stroke();
-      }
-      renderAnimeBird(ctx, sk, (bird.hasArmor || bird.tempShield > 0), bird.wingCycle, bird.flapBoost, bird.smearTimer / 0.16, bird.blinkDur > 0, timeElapsed, bird.vy);
+      if (activeBuffs.phase > 0) ctx.globalAlpha = 0.72;
+      renderAnimeBird(ctx, sk, (bird.hasArmor || bird.tempShield > 0), bird.wingCycle, bird.flapBoost, bird.smearTimer / 0.16, bird.blinkDur > 0, timeElapsed, bird.vy, awakened);
       ctx.restore();
     }
 
@@ -1963,6 +2872,7 @@
       drawShimmeringSea();
       drawBirdTrail();
       drawFeathers();
+      drawUniqueSkillEffects();
       drawProjectilesAndShockwaves();
       drawBirdAndCompanions();
       drawParticlesAndPopups();
@@ -1982,7 +2892,7 @@
       requestAnimationFrame(loop);
     }
 
-    // Rock-solid Mobile + Desktop Input (zero double-trigger)
+    // Mobile + Desktop Input (Zero Double-Trigger)
     let lastFlapAt = 0;
     function onCanvasFlap(e) {
       const now = performance.now();
@@ -2045,6 +2955,12 @@
         elTierFilters.querySelectorAll(".tier-pill").forEach(b => b.classList.toggle("active", b === btn));
         renderShop();
       });
+    });
+
+    bindBtn("btn-bgm", () => {
+      setBgmEnabled(!save.bgm);
+      syncTopBar();
+      showToast(save.bgm ? "Music ON 🎵" : "Music OFF 🎶");
     });
 
     bindBtn("btn-sfx", () => {
