@@ -84,14 +84,20 @@
       pointer-events: none;
     }
 
-    .top-pill {
-      pointer-events: auto;
-      display: inline-flex;
+    .top-left-group {
+      display: flex;
       align-items: center;
       gap: 6px;
+      pointer-events: auto;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -99,6 +105,12 @@
       font-weight: 800;
       color: #fff;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .biome-pill {
+      font-size: 11px;
+      padding: 5px 9px;
+      color: #e2e8f0;
     }
 
     .top-actions {
@@ -112,7 +124,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #fff;
@@ -145,7 +157,7 @@
       font-size: 52px;
       font-weight: 900;
       color: #ffffff;
-      text-shadow: 0 4px 0 rgba(15, 23, 42, 0.75), 0 8px 20px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 4px 0 rgba(15, 23, 42, 0.78), 0 8px 20px rgba(0, 0, 0, 0.35);
       line-height: 1;
       letter-spacing: -1px;
     }
@@ -163,7 +175,7 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       display: inline-flex;
@@ -180,11 +192,11 @@
       flex-direction: column;
       gap: 6px;
       pointer-events: none;
-      max-width: 150px;
+      max-width: 155px;
     }
 
     .orb-bar-item {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
       padding: 4px 8px;
@@ -228,7 +240,7 @@
       display: inline-block;
       padding: 10px 22px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       border: 2px solid rgba(255, 255, 255, 0.35);
       font-size: 16px;
       font-weight: 900;
@@ -250,8 +262,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(env(safe-area-inset-top, 0px) + 54px) 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
-      background: rgba(15, 23, 42, 0.42);
+      padding: calc(env(safe-area-inset-top, 0px) + 52px) 14px calc(env(safe-area-inset-bottom, 0px) + 16px);
+      background: rgba(15, 23, 42, 0.44);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
     }
@@ -263,15 +275,23 @@
 
     .card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       max-height: 100%;
-      overflow-y: auto;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.97));
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
       border: 2px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       text-align: center;
+      overflow: hidden;
+    }
+
+    .card-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
     }
 
     .logo-title {
@@ -297,7 +317,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
@@ -338,7 +358,7 @@
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 13px 14px;
       font-size: 15px;
       font-weight: 900;
       letter-spacing: 0.4px;
@@ -348,7 +368,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn:active {
@@ -376,7 +396,7 @@
     }
 
     .btn-sm {
-      padding: 8px 12px;
+      padding: 7px 11px;
       font-size: 12px;
       border-radius: 10px;
       box-shadow: none;
@@ -388,12 +408,13 @@
       transform: none;
     }
 
-    /* Shop tabs & items */
+    /* Shop tabs, filters & items */
     .shop-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .shop-title {
@@ -419,7 +440,8 @@
       background: rgba(15, 23, 42, 0.8);
       padding: 4px;
       border-radius: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .tab-btn {
@@ -438,34 +460,80 @@
       color: #fff;
     }
 
+    .tier-filters {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .tier-pill {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tier-pill.active {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
     .shop-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+      padding-right: 2px;
     }
 
     .shop-item {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 15px;
-      padding: 10px;
+      padding: 9px 10px;
+    }
+
+    .shop-item.tier-rare {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .shop-item.tier-epic {
+      border-color: rgba(192, 132, 252, 0.48);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(255, 255, 255, 0.04));
+    }
+
+    .shop-item.tier-legendary {
+      border-color: rgba(250, 204, 21, 0.62);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(234, 88, 12, 0.08));
     }
 
     .shop-item.equipped {
-      border-color: rgba(56, 189, 248, 0.75);
-      background: rgba(56, 189, 248, 0.12);
+      box-shadow: inset 0 0 0 2px #38bdf8;
     }
 
     .item-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.7);
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
@@ -473,6 +541,8 @@
       font-size: 24px;
       flex-shrink: 0;
       overflow: hidden;
+      position: relative;
+      cursor: pointer;
     }
 
     .item-info {
@@ -480,20 +550,50 @@
       min-width: 0;
     }
 
-    .item-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #f8fafc;
+    .item-name-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
+    .item-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .tier-badge {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .tb-common { background: rgba(148, 163, 184, 0.25); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.5); }
+    .tb-rare { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .tb-epic { background: rgba(192, 132, 252, 0.24); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.65); }
+    .tb-legendary { background: rgba(250, 204, 21, 0.24); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.75); }
+
     .item-desc {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
       margin-top: 2px;
       line-height: 1.3;
+    }
+
+    .item-perk {
+      font-size: 10px;
+      color: #d8b4fe;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .item-perk.legendary {
+      color: #fde047;
     }
 
     .item-controls {
@@ -502,6 +602,21 @@
       align-items: flex-end;
       gap: 5px;
       flex-shrink: 0;
+    }
+
+    .sound-test-btn {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .sound-test-btn:active {
+      transform: scale(0.92);
     }
 
     .toggle-pill {
@@ -583,7 +698,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 11px;
       color: #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.48;
       text-align: left;
     }
 
@@ -593,8 +708,8 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 50;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.55);
       color: #fef08a;
       font-size: 12px;
       font-weight: 800;
@@ -618,7 +733,10 @@
 
       <!-- Top Bar -->
       <div id="top-bar">
-        <div class="top-pill" id="top-coin-pill">🪙 <span id="top-coins">0</span></div>
+        <div class="top-left-group">
+          <div class="top-pill" id="top-coin-pill">🪙 <span id="top-coins">0</span></div>
+          <div class="top-pill biome-pill hidden" id="top-biome-pill">☀️ Meadow</div>
+        </div>
         <div class="top-actions">
           <button class="icon-btn" id="btn-sfx" title="Toggle Sound">🔊</button>
           <button class="icon-btn" id="btn-fs" title="Fullscreen">⛶</button>
@@ -641,9 +759,9 @@
 
       <!-- MAIN MENU OVERLAY -->
       <div id="screen-menu" class="overlay">
-        <div class="card">
+        <div class="card card-scroll">
           <div class="logo-title">FLAPPY DASH</div>
-          <div class="subtitle">Dodge pipes • Collect coins • Unlock skins &amp; powers</div>
+          <div class="subtitle">15 Tiered Skins • Unique Flap VFX &amp; SFX • 6 Biomes</div>
 
           <div class="stats-grid">
             <div class="stat-box">
@@ -662,20 +780,22 @@
 
           <div class="btn-stack">
             <button class="btn btn-primary" id="btn-play">▶ PLAY</button>
-            <button class="btn btn-amber" id="btn-shop">🛒 SHOP &amp; SKINS</button>
+            <button class="btn btn-amber" id="btn-shop">🛒 SHOP &amp; 15 SKINS</button>
           </div>
 
           <div class="orb-legend">
-            <strong>Bonus &amp; Energy Orbs:</strong><br />
+            <strong>Features &amp; Bonuses:</strong><br />
             • Every <strong>5 pipes</strong> = <strong>+10 Bonus Coins</strong>!<br />
-            • 🟣 <strong>Slow-Mo</strong> &nbsp;• 🩵 <strong>Phase Shield</strong> &nbsp;• 🩷 <strong>Hyper Magnet</strong> &nbsp;• 🟡 <strong>2x Surge</strong>
+            • Every <strong>50 pipes</strong> = <strong>New Landscape Biome</strong>!<br />
+            • <strong>Epic &amp; Legendary Skins</strong> = Orbiting companions &amp; items!<br />
+            • Orbs: 🟣 Slow-Mo • 🩵 Phase • 🩷 Magnet • 🟡 2x Surge
           </div>
         </div>
       </div>
 
       <!-- SHOP OVERLAY -->
       <div id="screen-shop" class="overlay hidden">
-        <div class="card">
+        <div class="card" style="height: 92%;">
           <div class="shop-header">
             <div class="shop-title">🛒 SHOP</div>
             <div class="coin-badge">🪙 <span id="shop-coins">0</span></div>
@@ -683,12 +803,20 @@
 
           <div class="tabs">
             <button class="tab-btn active" id="tab-powers">⚡ POWER-UPS</button>
-            <button class="tab-btn" id="tab-skins">🎨 SKINS</button>
+            <button class="tab-btn" id="tab-skins">🎨 SKINS (15)</button>
+          </div>
+
+          <div id="tier-filters" class="tier-filters hidden">
+            <button class="tier-pill active" data-tier="all">All (15)</button>
+            <button class="tier-pill" data-tier="common">Common</button>
+            <button class="tier-pill" data-tier="rare">Rare</button>
+            <button class="tier-pill" data-tier="epic">Epic ✨</button>
+            <button class="tier-pill" data-tier="legendary">Legendary 👑</button>
           </div>
 
           <div id="shop-list" class="shop-list"></div>
 
-          <div class="btn-row">
+          <div class="btn-row" style="flex-shrink:0;">
             <button class="btn btn-slate" id="btn-shop-back">← MENU</button>
             <button class="btn btn-primary" id="btn-shop-play">▶ PLAY</button>
           </div>
@@ -697,7 +825,7 @@
 
       <!-- GAME OVER OVERLAY -->
       <div id="screen-gameover" class="overlay hidden">
-        <div class="card">
+        <div class="card card-scroll">
           <div class="logo-title" style="font-size:30px; background:linear-gradient(180deg,#fca5a5,#ef4444); -webkit-background-clip:text; background-clip:text;">GAME OVER</div>
           <div class="subtitle" id="go-medal-text">Keep flapping for a medal!</div>
 
@@ -751,7 +879,7 @@
     };
 
     // =========================================================================
-    // PERSISTENT PLAYER DATA
+    // PERSISTENT PLAYER DATA (Preserves existing v3 save)
     // =========================================================================
     const STORE_KEY = "flappy_dash_save_v3";
     const defaultSave = {
@@ -777,7 +905,95 @@
     }
 
     // =========================================================================
-    // DEFINITIONS: POWER-UPS, SKINS, ORBS
+    // 6 DYNAMIC LANDSCAPE BIOMES (Changes every 50 pipes!)
+    // =========================================================================
+    const BIOMES = [
+      {
+        id: "meadow",
+        name: "Meadow",
+        icon: "☀️",
+        sky: ["#0284c7", "#38bdf8", "#bae6fd"],
+        sun: { x: 320, y: 95, r: 28, glow: "rgba(254,240,138,0.28)", core: "rgba(254,249,195,0.8)" },
+        cloudColor: "rgba(255,255,255,0.86)",
+        farColor: "rgba(14,116,144,0.32)",
+        nearColor: "#16a34a",
+        pipe: ["#15803d", "#4ade80", "#22c55e", "#14532d", "#052e16"],
+        grass: ["#22c55e", "#4ade80", "#14532d"],
+        dirt: ["#d9b372", "#a67c46", "rgba(120,75,30,0.25)"]
+      },
+      {
+        id: "desert",
+        name: "Sunset Desert",
+        icon: "🏜️",
+        sky: ["#7c2d12", "#ea580c", "#fde047"],
+        sun: { x: 200, y: 210, r: 46, glow: "rgba(251,146,60,0.35)", core: "rgba(254,240,138,0.88)" },
+        cloudColor: "rgba(254,215,170,0.55)",
+        farColor: "rgba(154,52,18,0.48)",
+        nearColor: "#b45309",
+        pipe: ["#b45309", "#fbbf24", "#d97706", "#78350f", "#451a03"],
+        grass: ["#f59e0b", "#fcd34d", "#78350f"],
+        dirt: ["#d97706", "#92400e", "rgba(69,26,3,0.28)"]
+      },
+      {
+        id: "cybernight",
+        name: "Cyber Night",
+        icon: "🌃",
+        sky: ["#020617", "#0f172a", "#312e81"],
+        sun: { x: 315, y: 88, r: 26, glow: "rgba(56,189,248,0.25)", core: "#e0f2fe", crescent: true },
+        cloudColor: "rgba(99,102,241,0.22)",
+        farColor: "#1e1b4b",
+        nearColor: "#1e293b",
+        pipe: ["#0e7490", "#22d3ee", "#06b6d4", "#164e63", "#083344"],
+        grass: ["#06b6d4", "#67e8f9", "#0f172a"],
+        dirt: ["#1e293b", "#0f172a", "rgba(34,211,238,0.22)"]
+      },
+      {
+        id: "tundra",
+        name: "Frozen Tundra",
+        icon: "❄️",
+        sky: ["#0c4a6e", "#0284c7", "#e0f2fe"],
+        sun: { x: 90, y: 92, r: 24, glow: "rgba(186,230,253,0.38)", core: "#f0f9ff" },
+        cloudColor: "rgba(240,249,255,0.88)",
+        farColor: "rgba(186,230,253,0.55)",
+        nearColor: "#0369a1",
+        pipe: ["#0284c7", "#bae6fd", "#38bdf8", "#075985", "#0c4a6e"],
+        grass: ["#e0f2fe", "#ffffff", "#0284c7"],
+        dirt: ["#7dd3fc", "#38bdf8", "rgba(255,255,255,0.4)"]
+      },
+      {
+        id: "volcano",
+        name: "Volcanic Inferno",
+        icon: "🌋",
+        sky: ["#1c0505", "#7f1d1d", "#ea580c"],
+        sun: { x: 300, y: 150, r: 34, glow: "rgba(239,68,68,0.4)", core: "#fca5a5" },
+        cloudColor: "rgba(68,64,60,0.65)",
+        farColor: "#290d0d",
+        nearColor: "#450a0a",
+        pipe: ["#44403c", "#f97316", "#78716c", "#1c1917", "#0c0a09"],
+        grass: ["#ef4444", "#fb923c", "#450a0a"],
+        dirt: ["#292524", "#1c1917", "rgba(249,115,22,0.45)"]
+      },
+      {
+        id: "cosmos",
+        name: "Cosmic Nebula",
+        icon: "🌌",
+        sky: ["#090314", "#2e1065", "#701a75"],
+        sun: { x: 295, y: 112, r: 30, glow: "rgba(217,70,239,0.32)", core: "#f5d0fe", ringed: true },
+        cloudColor: "rgba(192,132,252,0.22)",
+        farColor: "rgba(88,28,135,0.55)",
+        nearColor: "#3b0764",
+        pipe: ["#7e22ce", "#e879f9", "#a855f7", "#4c1d95", "#2e1065"],
+        grass: ["#c084fc", "#f0abfc", "#3b0764"],
+        dirt: ["#2e1065", "#1e1b4b", "rgba(232,121,249,0.35)"]
+      }
+    ];
+
+    function getBiomeIndex(sc) {
+      return Math.floor(sc / 50) % BIOMES.length;
+    }
+
+    // =========================================================================
+    // DEFINITIONS: POWER-UPS, 15 TIERED SKINS, ORBS
     // =========================================================================
     const POWERUPS = [
       {
@@ -809,66 +1025,160 @@
       }
     ];
 
+    // 15 Skins across Common, Rare, Epic, and Legendary tiers!
+    // Each skin has unique flap VFX (`flapVfx`), unique flap SFX (`flapSfx`),
+    // and Epic/Legendary skins have orbiting companions/items (`orbit`)!
     const SKINS = [
+      // --- COMMON ---
       {
         id: "classic",
         name: "Classic Yellow",
+        tier: "common",
         price: 0,
-        desc: "Original golden arcade flier.",
-        body: "#facc15",
-        belly: "#fef08a",
-        wing: "#fde047",
-        beak: "#f97316",
-        outline: "#1e293b",
-        accent: null
+        desc: "Original arcade flier • Soft feather puffs",
+        body: "#facc15", belly: "#fef08a", wing: "#fde047", beak: "#f97316", outline: "#1e293b",
+        accent: null, flapVfx: "feather", flapSfx: "classic", orbit: null
       },
+
+      // --- RARE (100 - 180) ---
       {
         id: "phoenix",
         name: "Crimson Phoenix",
+        tier: "rare",
         price: 100,
-        desc: "Blazing feathers with ember crest.",
-        body: "#ef4444",
-        belly: "#fca5a5",
-        wing: "#f97316",
-        beak: "#fde047",
-        outline: "#450a0a",
-        accent: "crest"
+        desc: "Blazing flame crest • Fiery ember flap burst",
+        body: "#ef4444", belly: "#fca5a5", wing: "#f97316", beak: "#fde047", outline: "#450a0a",
+        accent: "crest", flapVfx: "fire", flapSfx: "fire", orbit: null
       },
       {
         id: "cyber",
         name: "Cyber Neon",
-        price: 150,
-        desc: "Futuristic visor & cyan neon glow.",
-        body: "#0f172a",
-        belly: "#1e293b",
-        wing: "#22d3ee",
-        beak: "#38bdf8",
-        outline: "#06b6d4",
-        accent: "visor"
+        tier: "rare",
+        price: 120,
+        desc: "Holo-visor • Digital pixel flap burst",
+        body: "#0f172a", belly: "#1e293b", wing: "#22d3ee", beak: "#38bdf8", outline: "#06b6d4",
+        accent: "visor", flapVfx: "pixel", flapSfx: "cyber", orbit: null
       },
       {
         id: "ninja",
         name: "Shadow Ninja",
-        price: 200,
-        desc: "Stealth plumage with crimson headband.",
-        body: "#334155",
-        belly: "#475569",
-        wing: "#1e293b",
-        beak: "#cbd5e1",
-        outline: "#020617",
-        accent: "headband"
+        tier: "rare",
+        price: 140,
+        desc: "Crimson headband • Smoke & shuriken burst",
+        body: "#334155", belly: "#475569", wing: "#1e293b", beak: "#cbd5e1", outline: "#020617",
+        accent: "headband", flapVfx: "shuriken", flapSfx: "ninja", orbit: null
       },
+      {
+        id: "penguin",
+        name: "Arctic Penguin",
+        tier: "rare",
+        price: 160,
+        desc: "Winter scarf • Crystal snowflake flap burst",
+        body: "#1e293b", belly: "#f8fafc", wing: "#334155", beak: "#f59e0b", outline: "#0f172a",
+        accent: "scarf", flapVfx: "snow", flapSfx: "ice", orbit: null
+      },
+      {
+        id: "sakura",
+        name: "Sakura Spirit",
+        tier: "rare",
+        price: 180,
+        desc: "Blossom hairpin • Swirling cherry petals",
+        body: "#f9a8d4", belly: "#fdf2f8", wing: "#f472b6", beak: "#fb7185", outline: "#831843",
+        accent: "flower", flapVfx: "petal", flapSfx: "sakura", orbit: null
+      },
+
+      // --- EPIC (220 - 380) — WITH ORBITING COMPANIONS / ITEMS! ---
       {
         id: "dragon",
         name: "Golden Dragon",
-        price: 300,
-        desc: "Royal gold scales with emerald crown.",
-        body: "#eab308",
-        belly: "#fef08a",
-        wing: "#10b981",
-        beak: "#f59e0b",
-        outline: "#713f12",
-        accent: "crown"
+        tier: "epic",
+        price: 220,
+        desc: "Royal gold scales • Golden dragon spark burst",
+        perk: "Orbit: Glowing Dragon Pearl 🔥",
+        body: "#eab308", belly: "#fef08a", wing: "#10b981", beak: "#f59e0b", outline: "#713f12",
+        accent: "crown", flapVfx: "goldspark", flapSfx: "dragon", orbit: "dragonPearl"
+      },
+      {
+        id: "wizard",
+        name: "Arcane Wizard",
+        tier: "epic",
+        price: 250,
+        desc: "Starry mage hat • Arcane rune star burst",
+        perk: "Orbit: Floating Mini Spellbook 📖",
+        body: "#6d28d9", belly: "#c4b5fd", wing: "#8b5cf6", beak: "#fde047", outline: "#2e1065",
+        accent: "wizardHat", flapVfx: "arcane", flapSfx: "wizard", orbit: "spellbook"
+      },
+      {
+        id: "mecha",
+        name: "Mecha Pilot",
+        tier: "epic",
+        price: 280,
+        desc: "Steel alloy chassis • Jet thruster rings",
+        perk: "Orbit: Mini Recon Drone 🤖",
+        body: "#94a3b8", belly: "#e2e8f0", wing: "#38bdf8", beak: "#f97316", outline: "#0f172a",
+        accent: "antenna", flapVfx: "jet", flapSfx: "mecha", orbit: "drone"
+      },
+      {
+        id: "koi",
+        name: "Ocean Koi",
+        tier: "epic",
+        price: 310,
+        desc: "Aqua-coral fins • Water bubble splash",
+        perk: "Orbit: Baby Koi Companion 🐟",
+        body: "#06b6d4", belly: "#ecfeff", wing: "#fb7185", beak: "#f97316", outline: "#164e63",
+        accent: "fin", flapVfx: "bubble", flapSfx: "water", orbit: "miniKoi"
+      },
+      {
+        id: "thunder",
+        name: "Storm Thunder",
+        tier: "epic",
+        price: 340,
+        desc: "Charged storm plumage • Lightning spark burst",
+        perk: "Orbit: Twin Electric Orbs ⚡",
+        body: "#1d4ed8", belly: "#93c5fd", wing: "#facc15", beak: "#fde047", outline: "#172554",
+        accent: "bolt", flapVfx: "lightning", flapSfx: "thunder", orbit: "thunderOrbs"
+      },
+      {
+        id: "vampire",
+        name: "Vampire Bat",
+        tier: "epic",
+        price: 380,
+        desc: "Crimson night cape • Violet mist flap",
+        perk: "Orbit: Mini Shadow Bat Companion 🦇",
+        body: "#3b0764", belly: "#581c87", wing: "#991b1b", beak: "#f8fafc", outline: "#090212",
+        accent: "batEars", flapVfx: "batmist", flapSfx: "vampire", orbit: "miniBat"
+      },
+
+      // --- LEGENDARY (450 - 650) — DUAL ORBITS + HALO AURA ---
+      {
+        id: "angel",
+        name: "Celestial Angel",
+        tier: "legendary",
+        price: 450,
+        desc: "Radiant wings • Golden light beam feathers",
+        perk: "Orbit: Dual Golden Light Spirits 👼✨",
+        body: "#fef9c3", belly: "#ffffff", wing: "#fde047", beak: "#fbbf24", outline: "#a16207",
+        accent: "halo", flapVfx: "holy", flapSfx: "angel", orbit: "angelWisps"
+      },
+      {
+        id: "galaxy",
+        name: "Void Galaxy",
+        tier: "legendary",
+        price: 550,
+        desc: "Living nebula core • Cosmic stardust burst",
+        perk: "Orbit: Ringed Mini Planet & Star 🪐⭐",
+        body: "#1e1b4b", belly: "#6366f1", wing: "#d946ef", beak: "#38bdf8", outline: "#c084fc",
+        accent: "starEye", flapVfx: "cosmic", flapSfx: "galaxy", orbit: "planetMoon"
+      },
+      {
+        id: "inferno",
+        name: "Inferno Demon",
+        tier: "legendary",
+        price: 650,
+        desc: "Obsidian horns • Hellfire shockwave flap",
+        perk: "Orbit: Twin Baby Fire Imps 😈🔥",
+        body: "#450a0a", belly: "#dc2626", wing: "#f97316", beak: "#facc15", outline: "#000000",
+        accent: "demonHorns", flapVfx: "hellfire", flapSfx: "inferno", orbit: "fireImps"
       }
     ];
 
@@ -884,17 +1194,35 @@
     }
 
     // =========================================================================
-    // WEB AUDIO API SOUND EFFECTS (Safe)
+    // ROCK-SOLID MOBILE WEB AUDIO ENGINE (Auto-unlock + Loud & Crisp!)
     // =========================================================================
     let audioCtx = null;
-    function getAudio() {
-      if (!save.sfx) return null;
+    let masterGain = null;
+    let noiseBuffer = null;
+
+    function initAudio() {
       try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
+          if (!AC) return null;
+          audioCtx = new AC();
+          const comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -10;
+          comp.ratio.value = 6;
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.85;
+          masterGain.connect(comp);
+          comp.connect(audioCtx.destination);
+
+          // Pre-build short white noise buffer for whooshes/flames/splashes
+          const len = Math.floor(audioCtx.sampleRate * 0.25);
+          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
         }
-        if (audioCtx && audioCtx.state === "suspended") {
+        if (audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
         }
         return audioCtx;
@@ -903,58 +1231,182 @@
       }
     }
 
-    function playTone(freq, endFreq, dur, type, vol, delay) {
-      const ctx = getAudio();
+    function unlockAudio() {
+      const ctx = initAudio();
       if (!ctx) return;
+      try {
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        // Silent 1-sample buffer unlocks iOS Safari & Android Chrome reliably
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
+
+    // Unlock audio on the very first interaction anywhere
+    ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(evt => {
+      window.addEventListener(evt, unlockAudio, { passive: true });
+    });
+
+    function tone(freq, endFreq, dur, type, vol, delay) {
+      if (!save.sfx) return;
+      const ctx = initAudio();
+      if (!ctx || !masterGain) return;
       try {
         const now = ctx.currentTime + (delay || 0);
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.setValueAtTime(Math.max(25, freq), now);
         if (endFreq && endFreq !== freq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + dur);
         }
-        gain.gain.setValueAtTime(vol || 0.14, now);
+        const v = vol || 0.28;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(v, now + Math.min(0.012, dur * 0.2));
         gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(masterGain);
         osc.start(now);
-        osc.stop(now + dur + 0.02);
+        osc.stop(now + dur + 0.03);
       } catch (e) {}
     }
 
+    function noiseBurst(dur, filterFreq, filterType, vol, delay) {
+      if (!save.sfx) return;
+      const ctx = initAudio();
+      if (!ctx || !masterGain || !noiseBuffer) return;
+      try {
+        const now = ctx.currentTime + (delay || 0);
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = filterType || "bandpass";
+        filter.frequency.setValueAtTime(filterFreq || 1200, now);
+        filter.Q.value = 1.6;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(vol || 0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        src.start(now);
+        src.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    // Unique flap sound per skin!
+    function playSkinFlapSfx(sfxType) {
+      switch (sfxType) {
+        case "fire":
+          noiseBurst(0.14, 900, "bandpass", 0.32);
+          tone(220, 480, 0.11, "sawtooth", 0.16);
+          break;
+        case "cyber":
+          tone(520, 1280, 0.08, "square", 0.16);
+          tone(880, 1760, 0.06, "sine", 0.14, 0.03);
+          break;
+        case "ninja":
+          noiseBurst(0.09, 2600, "highpass", 0.28);
+          tone(700, 260, 0.07, "triangle", 0.2);
+          break;
+        case "ice":
+          tone(1180, 1760, 0.09, "sine", 0.2);
+          tone(1560, 2340, 0.1, "triangle", 0.14, 0.025);
+          break;
+        case "sakura":
+          tone(659, 988, 0.11, "sine", 0.2);
+          tone(1318, 1568, 0.12, "sine", 0.12, 0.03);
+          break;
+        case "dragon":
+          tone(180, 420, 0.13, "sawtooth", 0.22);
+          tone(360, 720, 0.11, "triangle", 0.18, 0.02);
+          noiseBurst(0.11, 700, "lowpass", 0.22);
+          break;
+        case "wizard":
+          tone(523, 784, 0.08, "sine", 0.18);
+          tone(784, 1175, 0.09, "triangle", 0.16, 0.03);
+          tone(1047, 1568, 0.1, "sine", 0.13, 0.06);
+          break;
+        case "mecha":
+          tone(160, 340, 0.09, "square", 0.18);
+          noiseBurst(0.12, 1600, "bandpass", 0.26, 0.01);
+          break;
+        case "water":
+          tone(340, 780, 0.08, "sine", 0.24);
+          tone(540, 1100, 0.09, "sine", 0.18, 0.04);
+          break;
+        case "thunder":
+          noiseBurst(0.1, 3200, "bandpass", 0.3);
+          tone(920, 240, 0.09, "sawtooth", 0.2);
+          tone(1400, 480, 0.07, "square", 0.12, 0.03);
+          break;
+        case "vampire":
+          tone(680, 310, 0.11, "sawtooth", 0.17);
+          noiseBurst(0.1, 1400, "bandpass", 0.22);
+          break;
+        case "angel":
+          tone(587, 880, 0.13, "sine", 0.18);
+          tone(880, 1319, 0.14, "sine", 0.16, 0.03);
+          tone(1175, 1760, 0.15, "triangle", 0.13, 0.06);
+          break;
+        case "galaxy":
+          tone(280, 620, 0.14, "sine", 0.22);
+          tone(560, 1120, 0.14, "triangle", 0.16, 0.02);
+          tone(1120, 840, 0.12, "sine", 0.12, 0.05);
+          break;
+        case "inferno":
+          tone(130, 290, 0.13, "sawtooth", 0.26);
+          tone(95, 60, 0.14, "square", 0.18, 0.01);
+          noiseBurst(0.14, 650, "lowpass", 0.34);
+          break;
+        default: // classic
+          tone(320, 600, 0.1, "triangle", 0.26);
+          break;
+      }
+    }
+
     const SFX = {
-      flap() { playTone(320, 560, 0.09, "triangle", 0.12); },
+      flap(skin) { playSkinFlapSfx(skin ? skin.flapSfx : "classic"); },
       score() {
-        playTone(660, 660, 0.07, "sine", 0.11, 0);
-        playTone(880, 880, 0.12, "sine", 0.11, 0.06);
+        tone(660, 660, 0.07, "sine", 0.22, 0);
+        tone(990, 990, 0.13, "sine", 0.22, 0.06);
       },
       coin() {
-        playTone(988, 988, 0.06, "sine", 0.11, 0);
-        playTone(1319, 1319, 0.12, "sine", 0.11, 0.05);
+        tone(1047, 1047, 0.06, "sine", 0.22, 0);
+        tone(1568, 1568, 0.12, "sine", 0.22, 0.05);
       },
       milestone() {
-        playTone(523, 523, 0.09, "triangle", 0.14, 0);
-        playTone(659, 659, 0.09, "triangle", 0.14, 0.08);
-        playTone(784, 784, 0.09, "triangle", 0.14, 0.16);
-        playTone(1047, 1047, 0.22, "triangle", 0.16, 0.24);
+        tone(523, 523, 0.09, "triangle", 0.26, 0);
+        tone(659, 659, 0.09, "triangle", 0.26, 0.08);
+        tone(784, 784, 0.09, "triangle", 0.26, 0.16);
+        tone(1047, 1047, 0.24, "triangle", 0.28, 0.24);
+      },
+      biomeChange() {
+        tone(440, 440, 0.1, "triangle", 0.26, 0);
+        tone(554, 554, 0.1, "triangle", 0.26, 0.09);
+        tone(659, 659, 0.12, "triangle", 0.28, 0.18);
+        tone(880, 1175, 0.32, "sine", 0.3, 0.27);
       },
       orb() {
-        playTone(440, 880, 0.14, "sine", 0.13, 0);
-        playTone(660, 1320, 0.18, "triangle", 0.12, 0.08);
+        tone(440, 880, 0.14, "sine", 0.25, 0);
+        tone(660, 1320, 0.18, "triangle", 0.24, 0.08);
       },
       armorBreak() {
-        playTone(480, 110, 0.22, "sawtooth", 0.18, 0);
-        playTone(820, 260, 0.16, "square", 0.12, 0.03);
+        tone(520, 110, 0.24, "sawtooth", 0.32, 0);
+        tone(900, 260, 0.18, "square", 0.22, 0.03);
+        noiseBurst(0.2, 1800, "highpass", 0.32);
       },
       hit() {
-        playTone(180, 55, 0.25, "sawtooth", 0.2, 0);
-        playTone(120, 40, 0.28, "square", 0.14, 0.04);
+        tone(190, 50, 0.26, "sawtooth", 0.34, 0);
+        tone(120, 38, 0.3, "square", 0.26, 0.04);
+        noiseBurst(0.18, 500, "lowpass", 0.32);
       },
       buy() {
-        playTone(587, 587, 0.07, "sine", 0.12, 0);
-        playTone(880, 1175, 0.14, "sine", 0.13, 0.06);
+        tone(587, 587, 0.07, "sine", 0.22, 0);
+        tone(880, 1175, 0.14, "sine", 0.24, 0.06);
       }
     };
 
@@ -997,9 +1449,9 @@
     const STATES = { MENU: "MENU", SHOP: "SHOP", READY: "READY", PLAYING: "PLAYING", GAMEOVER: "GAMEOVER" };
     let state = STATES.MENU;
     let shopTab = "powers";
+    let skinTierFilter = "all";
     let gameOverAt = 0;
 
-    // Entities
     const bird = {
       x: 112,
       y: PLAY_H * 0.45,
@@ -1023,6 +1475,7 @@
 
     let score = 0;
     let runCoins = 0;
+    let currentBiomeIdx = 0;
     let pipes = [];
     let coins = [];
     let orbs = [];
@@ -1045,6 +1498,17 @@
       { x: 430, y: 150, s: 0.65, v: 8 }
     ];
 
+    // Static starfield for night / cosmos biomes
+    const stars = [];
+    for (let i = 0; i < 42; i++) {
+      stars.push({
+        x: (i * 97) % WORLD_W,
+        y: 18 + ((i * 53) % 290),
+        r: (i % 3 === 0) ? 2.1 : 1.2,
+        twinkle: i * 0.7
+      });
+    }
+
     // Physics constants
     const GRAVITY = 1320;
     const FLAP_VEL = -415;
@@ -1057,8 +1521,8 @@
     // UI ELEMENTS
     // =========================================================================
     const elTopCoins = document.getElementById("top-coins");
+    const elTopBiome = document.getElementById("top-biome-pill");
     const elBtnSfx = document.getElementById("btn-sfx");
-    const elBtnFs = document.getElementById("btn-fs");
     const elHud = document.getElementById("hud");
     const elLiveScore = document.getElementById("live-score");
     const elHudBadges = document.getElementById("hud-badges");
@@ -1075,6 +1539,7 @@
 
     const elShopCoins = document.getElementById("shop-coins");
     const elShopList = document.getElementById("shop-list");
+    const elTierFilters = document.getElementById("tier-filters");
     const tabPowers = document.getElementById("tab-powers");
     const tabSkins = document.getElementById("tab-skins");
 
@@ -1095,8 +1560,11 @@
     }
 
     function syncTopBar() {
-      elTopCoins.textContent = save.coins;
+      elTopCoins.textContent = (state === STATES.PLAYING || state === STATES.READY) ? (save.coins + runCoins) : save.coins;
       elBtnSfx.textContent = save.sfx ? "🔊" : "🔇";
+      const b = BIOMES[currentBiomeIdx];
+      elTopBiome.textContent = b.icon + " " + b.name;
+      elTopBiome.classList.toggle("hidden", state !== STATES.PLAYING && state !== STATES.READY);
     }
 
     function showScreen(nextState) {
@@ -1121,10 +1589,197 @@
     }
 
     // =========================================================================
-    // SHOP RENDERING (POWER-UPS & SKINS WITH MINI PREVIEW)
+    // SKIN & ORBITING COMPANION RENDERER (Epic & Legendary Tiers!)
     // =========================================================================
-    function renderBirdToContext(c, skin, hasArmor, wingPhase) {
+    function drawOrbitObject(c, orbitType, ox, oy, scale, phase, idx) {
       c.save();
+      c.translate(ox, oy);
+      c.scale(scale, scale);
+
+      if (orbitType === "dragonPearl") {
+        // Glowing fiery dragon pearl
+        c.fillStyle = "rgba(250, 204, 21, 0.35)";
+        c.beginPath(); c.arc(0, 0, 9.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#f97316";
+        c.strokeStyle = "#fef08a";
+        c.lineWidth = 1.6;
+        c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.arc(-1.8, -1.8, 1.8, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "spellbook") {
+        // Floating mini arcane spellbook
+        c.rotate(Math.sin(phase * 2) * 0.25);
+        c.fillStyle = "rgba(192, 132, 252, 0.35)";
+        c.beginPath(); c.arc(0, 0, 10, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#581c87";
+        c.strokeStyle = "#fde047";
+        c.lineWidth = 1.4;
+        drawRoundRect(c, -6, -7, 12, 14, 2);
+        c.fill(); c.stroke();
+        c.fillStyle = "#f8fafc";
+        c.fillRect(3.5, -5.5, 2, 11);
+        c.fillStyle = "#fde047";
+        c.beginPath(); c.arc(-1, 0, 2.2, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "drone") {
+        // Mini hovering cyber recon drone
+        c.fillStyle = "#cbd5e1";
+        c.strokeStyle = "#0f172a";
+        c.lineWidth = 1.5;
+        c.beginPath(); c.arc(0, 0, 6.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Rotor top
+        c.strokeStyle = "#38bdf8";
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(-8, -8); c.lineTo(8, -8); c.stroke();
+        c.beginPath(); c.moveTo(0, -6); c.lineTo(0, -8); c.stroke();
+        // Glowing eye
+        c.fillStyle = (Math.floor(phase * 6) % 2 === 0) ? "#22d3ee" : "#ef4444";
+        c.beginPath(); c.arc(2.5, 0, 2.3, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "miniKoi") {
+        // Tiny swimming baby Koi fish
+        c.rotate(Math.sin(phase * 3) * 0.2);
+        c.fillStyle = "#fb7185";
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 1.2;
+        c.beginPath(); c.ellipse(0, 0, 7, 4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Tail fin
+        const wag = Math.sin(phase * 10) * 2;
+        c.fillStyle = "#fde047";
+        c.beginPath();
+        c.moveTo(-6, 0);
+        c.lineTo(-11, -3.5 + wag);
+        c.lineTo(-11, 3.5 + wag);
+        c.closePath();
+        c.fill();
+        // White koi spot + eye
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.arc(1, -1, 2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0f172a";
+        c.beginPath(); c.arc(4, -0.8, 1.1, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "thunderOrbs") {
+        // Electric sphere with crackling mini arcs
+        c.fillStyle = "rgba(56, 189, 248, 0.35)";
+        c.beginPath(); c.arc(0, 0, 8.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#facc15";
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 1.5;
+        c.beginPath(); c.arc(0, 0, 4.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.strokeStyle = "#38bdf8";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(-7, -2); c.lineTo(-2, -6); c.lineTo(3, -3); c.lineTo(7, -6);
+        c.stroke();
+      } else if (orbitType === "miniBat") {
+        // Mini flapping shadow bat companion
+        const flapY = Math.sin(phase * 14) * 3.5;
+        c.fillStyle = "#1e1b4b";
+        c.strokeStyle = "#ef4444";
+        c.lineWidth = 1.1;
+        // Wings
+        c.beginPath();
+        c.moveTo(0, 0); c.lineTo(-9, -4 + flapY); c.lineTo(-6, 3); c.closePath();
+        c.moveTo(0, 0); c.lineTo(9, -4 + flapY); c.lineTo(6, 3); c.closePath();
+        c.fill(); c.stroke();
+        // Body & red eyes
+        c.fillStyle = "#0f172a";
+        c.beginPath(); c.arc(0, 0, 3.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ef4444";
+        c.beginPath(); c.arc(-1.3, -0.5, 0.9, 0, Math.PI * 2); c.arc(1.3, -0.5, 0.9, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "angelWisps") {
+        // Radiant golden cherub light spirit
+        c.fillStyle = "rgba(254, 240, 138, 0.4)";
+        c.beginPath(); c.arc(0, 0, 9.5, 0, Math.PI * 2); c.fill();
+        // Tiny wings
+        c.fillStyle = "#ffffff";
+        const w = Math.sin(phase * 10 + idx) * 2;
+        c.beginPath();
+        c.ellipse(-5.5, -1 + w, 4.5, 2.2, -0.3, 0, Math.PI * 2);
+        c.ellipse(5.5, -1 + w, 4.5, 2.2, 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#fef08a";
+        c.beginPath(); c.arc(0, 0, 4.2, 0, Math.PI * 2); c.fill();
+      } else if (orbitType === "planetMoon") {
+        if (idx === 0) {
+          // Ringed mini planet
+          c.fillStyle = "#a855f7";
+          c.strokeStyle = "#f0abfc";
+          c.lineWidth = 1.2;
+          c.beginPath(); c.arc(0, 0, 5.8, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.strokeStyle = "#38bdf8";
+          c.lineWidth = 1.8;
+          c.beginPath(); c.ellipse(0, 0, 10.5, 3, -0.35, 0, Math.PI * 2); c.stroke();
+        } else {
+          // Sparkling golden star
+          c.fillStyle = "#fde047";
+          c.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const r = (k % 2 === 0) ? 6.5 : 2.5;
+            const a = (k * Math.PI) / 4 + phase;
+            if (k === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          c.closePath();
+          c.fill();
+        }
+      } else if (orbitType === "fireImps") {
+        // Baby fire imp skull/ember companion
+        c.fillStyle = "rgba(239, 68, 68, 0.38)";
+        c.beginPath(); c.arc(0, 0, 9.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#f97316";
+        c.strokeStyle = "#450a0a";
+        c.lineWidth = 1.2;
+        c.beginPath(); c.arc(0, 0, 5.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Little horns
+        c.fillStyle = "#1c1917";
+        c.beginPath();
+        c.moveTo(-4, -3); c.lineTo(-6, -8); c.lineTo(-1, -5); c.closePath();
+        c.moveTo(4, -3); c.lineTo(6, -8); c.lineTo(1, -5); c.closePath();
+        c.fill();
+        // Glowing yellow eyes
+        c.fillStyle = "#fef08a";
+        c.beginPath(); c.arc(-1.8, -0.5, 1.2, 0, Math.PI * 2); c.arc(1.8, -0.5, 1.2, 0, Math.PI * 2); c.fill();
+      }
+
+      c.restore();
+    }
+
+    function getOrbitItems(orbitType, phase) {
+      if (!orbitType) return [];
+      const isDual = (orbitType === "thunderOrbs" || orbitType === "angelWisps" || orbitType === "planetMoon" || orbitType === "fireImps");
+      const count = isDual ? 2 : 1;
+      const items = [];
+      for (let i = 0; i < count; i++) {
+        const angle = phase * 2.8 + i * Math.PI;
+        const rx = isDual ? 29 : 27;
+        const ry = 14;
+        const ox = Math.cos(angle) * rx;
+        const oy = Math.sin(angle) * ry;
+        const depth = Math.sin(angle); // <0 behind bird, >=0 in front
+        const scale = 0.78 + (depth + 1) * 0.22;
+        items.push({ ox, oy, depth, scale, idx: i });
+      }
+      return items;
+    }
+
+    function renderBirdToContext(c, skin, hasArmor, wingPhase, orbitPhase) {
+      const orbitItems = getOrbitItems(skin.orbit, orbitPhase || 0);
+
+      // Draw orbit companions that are BEHIND the bird
+      orbitItems.forEach(it => {
+        if (it.depth < 0) drawOrbitObject(c, skin.orbit, it.ox, it.oy, it.scale, orbitPhase || 0, it.idx);
+      });
+
+      c.save();
+
+      // Legendary soft glow aura
+      if (skin.tier === "legendary") {
+        c.fillStyle = skin.id === "angel" ? "rgba(254,240,138,0.24)"
+          : skin.id === "galaxy" ? "rgba(192,132,252,0.26)"
+          : "rgba(239,68,68,0.26)";
+        c.beginPath();
+        c.arc(0, 0, 21 + Math.sin((orbitPhase || 0) * 5) * 1.8, 0, Math.PI * 2);
+        c.fill();
+      }
+
       // Body
       c.fillStyle = skin.body;
       c.strokeStyle = skin.outline;
@@ -1144,73 +1799,131 @@
       if (skin.accent === "crest") {
         c.fillStyle = "#facc15";
         c.beginPath();
-        c.moveTo(-4, -14);
-        c.lineTo(-10, -23);
-        c.lineTo(1, -16);
-        c.lineTo(4, -22);
-        c.lineTo(8, -13);
-        c.closePath();
-        c.fill();
+        c.moveTo(-4, -14); c.lineTo(-10, -23); c.lineTo(1, -16); c.lineTo(4, -22); c.lineTo(8, -13);
+        c.closePath(); c.fill();
       } else if (skin.accent === "headband") {
         c.fillStyle = "#ef4444";
         c.fillRect(-14, -9, 28, 4.5);
         c.beginPath();
-        c.moveTo(-14, -7);
-        c.lineTo(-22, -10);
-        c.lineTo(-20, -4);
-        c.closePath();
-        c.fill();
+        c.moveTo(-14, -7); c.lineTo(-22, -10); c.lineTo(-20, -4);
+        c.closePath(); c.fill();
+      } else if (skin.accent === "scarf") {
+        c.fillStyle = "#ef4444";
+        c.fillRect(-13, 8, 25, 4.5);
+        c.fillStyle = "#ffffff";
+        c.fillRect(-8, 8, 4, 4.5);
+        c.fillRect(2, 8, 4, 4.5);
+        c.fillStyle = "#ef4444";
+        c.beginPath();
+        c.moveTo(-10, 11); c.lineTo(-18, 17); c.lineTo(-13, 19); c.lineTo(-7, 12);
+        c.closePath(); c.fill();
+      } else if (skin.accent === "flower") {
+        c.fillStyle = "#ffffff";
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5;
+          c.beginPath();
+          c.arc(-3 + Math.cos(a) * 4, -14 + Math.sin(a) * 4, 3, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = "#facc15";
+        c.beginPath(); c.arc(-3, -14, 2.2, 0, Math.PI * 2); c.fill();
       } else if (skin.accent === "crown") {
         c.fillStyle = "#fde047";
         c.strokeStyle = "#854d0e";
         c.lineWidth = 1.5;
         c.beginPath();
-        c.moveTo(-8, -13);
-        c.lineTo(-9, -22);
-        c.lineTo(-3, -17);
-        c.lineTo(0, -24);
-        c.lineTo(3, -17);
-        c.lineTo(9, -22);
-        c.lineTo(8, -13);
-        c.closePath();
-        c.fill();
+        c.moveTo(-8, -13); c.lineTo(-9, -22); c.lineTo(-3, -17); c.lineTo(0, -24);
+        c.lineTo(3, -17); c.lineTo(9, -22); c.lineTo(8, -13);
+        c.closePath(); c.fill(); c.stroke();
+      } else if (skin.accent === "wizardHat") {
+        c.fillStyle = "#4c1d95";
+        c.strokeStyle = "#fde047";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.ellipse(0, -12, 16, 4, -0.08, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.beginPath();
+        c.moveTo(-10, -13); c.lineTo(-2, -30); c.lineTo(9, -13);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = "#fde047";
+        c.beginPath(); c.arc(-1, -20, 2, 0, Math.PI * 2); c.fill();
+      } else if (skin.accent === "antenna") {
+        c.strokeStyle = "#0f172a";
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(0, -14); c.lineTo(0, -23); c.stroke();
+        c.fillStyle = "#38bdf8";
+        c.beginPath(); c.arc(0, -24, 3, 0, Math.PI * 2); c.fill();
+      } else if (skin.accent === "fin") {
+        c.fillStyle = "#fb7185";
+        c.strokeStyle = "#164e63";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(-8, -12); c.quadraticCurveTo(-2, -25, 8, -13);
+        c.closePath(); c.fill(); c.stroke();
+      } else if (skin.accent === "bolt") {
+        c.fillStyle = "#facc15";
+        c.strokeStyle = "#172554";
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(2, -25); c.lineTo(-4, -16); c.lineTo(1, -16); c.lineTo(-2, -9); c.lineTo(7, -18); c.lineTo(2, -18);
+        c.closePath(); c.fill(); c.stroke();
+      } else if (skin.accent === "batEars") {
+        c.fillStyle = "#3b0764";
+        c.strokeStyle = "#090212";
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(-10, -10); c.lineTo(-13, -22); c.lineTo(-3, -14); c.closePath();
+        c.moveTo(3, -14); c.lineTo(10, -22); c.lineTo(11, -10); c.closePath();
+        c.fill(); c.stroke();
+      } else if (skin.accent === "halo") {
+        c.strokeStyle = "#fde047";
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.ellipse(0, -21, 11, 3.6, 0, 0, Math.PI * 2);
         c.stroke();
+      } else if (skin.accent === "demonHorns") {
+        c.fillStyle = "#1c1917";
+        c.strokeStyle = "#f97316";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(-9, -11); c.quadraticCurveTo(-15, -22, -6, -24); c.lineTo(-3, -14); c.closePath();
+        c.moveTo(3, -14); c.quadraticCurveTo(10, -24, 14, -20); c.lineTo(10, -11); c.closePath();
+        c.fill(); c.stroke();
       }
 
       // Wing
-      const wingY = Math.sin(wingPhase) * 3.5;
+      const wingY = Math.sin(wingPhase) * 3.8;
       c.fillStyle = skin.wing;
       c.strokeStyle = skin.outline;
       c.lineWidth = 2;
       c.beginPath();
-      c.ellipse(-6, 2 + wingY, 8.5, 5.5, -0.25, 0, Math.PI * 2);
+      c.ellipse(-6, 2 + wingY, 8.8, 5.5, -0.25, 0, Math.PI * 2);
       c.fill();
       c.stroke();
 
-      // Eye or Cyber Visor
+      // Eye / Visor / Star Eye
       if (skin.accent === "visor") {
         c.fillStyle = "#22d3ee";
         c.strokeStyle = "#ecfeff";
         c.lineWidth = 1.5;
         drawRoundRect(c, 1, -8, 13, 7, 3);
-        c.fill();
-        c.stroke();
+        c.fill(); c.stroke();
+      } else if (skin.accent === "starEye") {
+        c.fillStyle = "#0f172a";
+        c.strokeStyle = "#f0abfc";
+        c.lineWidth = 1.8;
+        c.beginPath(); c.arc(6, -4, 5.8, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#fde047";
+        c.beginPath(); c.arc(6.5, -4, 2.5, 0, Math.PI * 2); c.fill();
       } else {
-        c.fillStyle = "#ffffff";
+        c.fillStyle = skin.id === "inferno" ? "#fef08a" : "#ffffff";
         c.strokeStyle = skin.outline;
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(6, -4, 5.5, 0, Math.PI * 2);
-        c.fill();
-        c.stroke();
-        c.fillStyle = "#0f172a";
-        c.beginPath();
-        c.arc(8, -4, 2.3, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(6, -4, 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = skin.id === "vampire" || skin.id === "inferno" ? "#dc2626" : "#0f172a";
+        c.beginPath(); c.arc(8, -4, 2.3, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#ffffff";
-        c.beginPath();
-        c.arc(8.7, -5, 0.9, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(8.7, -5, 0.9, 0, Math.PI * 2); c.fill();
       }
 
       // Beak
@@ -1218,45 +1931,30 @@
       c.strokeStyle = skin.outline;
       c.lineWidth = 2;
       c.beginPath();
-      c.moveTo(12, 0);
-      c.lineTo(22, 3.5);
-      c.lineTo(12, 7.5);
+      c.moveTo(12, 0); c.lineTo(22, 3.5); c.lineTo(12, 7.5);
       c.closePath();
-      c.fill();
-      c.stroke();
+      c.fill(); c.stroke();
 
       // Bird Armor Overlay (Helmet + Chestplate + Cyan Aura)
       if (hasArmor) {
-        // Metallic cyan aura
-        c.strokeStyle = "rgba(56, 189, 248, 0.75)";
+        c.strokeStyle = "rgba(56, 189, 248, 0.78)";
         c.lineWidth = 2.5;
-        c.beginPath();
-        c.arc(0, 0, 20, 0, Math.PI * 2);
-        c.stroke();
+        c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.stroke();
 
-        // Knight Helmet Dome
         c.fillStyle = "#cbd5e1";
         c.strokeStyle = "#0f172a";
         c.lineWidth = 2;
         c.beginPath();
         c.arc(0, -2, 15.5, Math.PI * 1.05, Math.PI * 1.95);
-        c.lineTo(12, -8);
-        c.lineTo(-12, -8);
+        c.lineTo(12, -8); c.lineTo(-12, -8);
         c.closePath();
-        c.fill();
-        c.stroke();
+        c.fill(); c.stroke();
 
-        // Helmet Cyan Crest
         c.fillStyle = "#38bdf8";
         c.beginPath();
-        c.moveTo(-2, -17);
-        c.lineTo(-7, -23);
-        c.lineTo(4, -20);
-        c.lineTo(3, -16);
-        c.closePath();
-        c.fill();
+        c.moveTo(-2, -17); c.lineTo(-7, -23); c.lineTo(4, -20); c.lineTo(3, -16);
+        c.closePath(); c.fill();
 
-        // Chestplate
         c.fillStyle = "#94a3b8";
         c.strokeStyle = "#0f172a";
         c.lineWidth = 1.8;
@@ -1264,24 +1962,29 @@
         c.arc(3, 6, 10, 0.15, Math.PI * 0.85);
         c.lineTo(-4, 6);
         c.closePath();
-        c.fill();
-        c.stroke();
+        c.fill(); c.stroke();
 
-        // Chestplate Gem
         c.fillStyle = "#38bdf8";
-        c.beginPath();
-        c.arc(4, 10, 2.5, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(4, 10, 2.5, 0, Math.PI * 2); c.fill();
       }
 
       c.restore();
+
+      // Draw orbit companions that are IN FRONT of the bird
+      orbitItems.forEach(it => {
+        if (it.depth >= 0) drawOrbitObject(c, skin.orbit, it.ox, it.oy, it.scale, orbitPhase || 0, it.idx);
+      });
     }
 
+    // =========================================================================
+    // SHOP RENDERING (POWER-UPS & 15 TIERED SKINS + LIVE MINI PREVIEWS)
+    // =========================================================================
     function renderShop() {
       elShopCoins.textContent = save.coins;
       syncTopBar();
       tabPowers.classList.toggle("active", shopTab === "powers");
       tabSkins.classList.toggle("active", shopTab === "skins");
+      elTierFilters.classList.toggle("hidden", shopTab !== "skins");
       elShopList.innerHTML = "";
 
       if (shopTab === "powers") {
@@ -1298,7 +2001,10 @@
           const info = document.createElement("div");
           info.className = "item-info";
           info.innerHTML = `
-            <div class="item-name">${p.name} <span style="color:#38bdf8;font-size:12px;">×${stock}</span></div>
+            <div class="item-name-row">
+              <span class="item-name">${p.name}</span>
+              <span style="color:#38bdf8;font-size:12px;font-weight:800;">×${stock}</span>
+            </div>
             <div class="item-desc">${p.desc}</div>
           `;
 
@@ -1336,34 +2042,51 @@
           elShopList.appendChild(row);
         });
       } else {
-        SKINS.forEach(skin => {
+        const list = skinTierFilter === "all"
+          ? SKINS
+          : SKINS.filter(s => s.tier === skinTierFilter);
+
+        list.forEach(skin => {
           const owned = save.ownedSkins.indexOf(skin.id) !== -1;
           const equipped = save.equippedSkin === skin.id;
 
           const row = document.createElement("div");
-          row.className = "shop-item" + (equipped ? " equipped" : "");
+          row.className = `shop-item tier-${skin.tier}` + (equipped ? " equipped" : "");
 
-          // Mini preview canvas
+          // Mini preview canvas (shows skin + orbiting companion/item!)
           const icon = document.createElement("div");
           icon.className = "item-icon";
+          icon.title = "Tap to preview flap sound";
           const mini = document.createElement("canvas");
-          mini.width = 92;
-          mini.height = 92;
-          mini.style.width = "46px";
-          mini.style.height = "46px";
+          mini.width = 108;
+          mini.height = 108;
+          mini.style.width = "54px";
+          mini.style.height = "54px";
           const mc = mini.getContext("2d");
           mc.save();
-          mc.translate(44, 50);
-          mc.scale(1.5, 1.5);
-          renderBirdToContext(mc, skin, false, 0.5);
+          mc.translate(54, 58);
+          mc.scale(1.22, 1.22);
+          renderBirdToContext(mc, skin, false, 0.5, 0.45);
           mc.restore();
           icon.appendChild(mini);
+          icon.addEventListener("click", () => {
+            SFX.flap(skin);
+            showToast(`🔊 ${skin.name} flap SFX`);
+          });
 
           const info = document.createElement("div");
           info.className = "item-info";
+          const tierClass = `tb-${skin.tier}`;
+          const perkHtml = skin.perk
+            ? `<div class="item-perk ${skin.tier === "legendary" ? "legendary" : ""}">${skin.perk}</div>`
+            : "";
           info.innerHTML = `
-            <div class="item-name">${skin.name}</div>
+            <div class="item-name-row">
+              <span class="item-name">${skin.name}</span>
+              <span class="tier-badge ${tierClass}">${skin.tier}</span>
+            </div>
             <div class="item-desc">${skin.desc}</div>
+            ${perkHtml}
           `;
 
           const ctrls = document.createElement("div");
@@ -1380,7 +2103,7 @@
             actBtn.addEventListener("click", () => {
               save.equippedSkin = skin.id;
               persist();
-              SFX.buy();
+              SFX.flap(skin);
               showToast(`Equipped ${skin.name}!`);
               renderShop();
             });
@@ -1395,12 +2118,21 @@
               save.equippedSkin = skin.id;
               persist();
               SFX.milestone();
+              setTimeout(() => SFX.flap(skin), 220);
               showToast(`Unlocked ${skin.name}!`);
               renderShop();
             });
           }
 
+          const sfxBtn = document.createElement("button");
+          sfxBtn.className = "sound-test-btn";
+          sfxBtn.textContent = "🔊 SFX";
+          sfxBtn.addEventListener("click", () => {
+            SFX.flap(skin);
+          });
+
           ctrls.appendChild(actBtn);
+          ctrls.appendChild(sfxBtn);
           row.appendChild(icon);
           row.appendChild(info);
           row.appendChild(ctrls);
@@ -1415,6 +2147,7 @@
     function startNewRun() {
       score = 0;
       runCoins = 0;
+      currentBiomeIdx = 0;
       pipes = [];
       coins = [];
       orbs = [];
@@ -1436,7 +2169,6 @@
       bird.rot = 0;
       bird.invuln = 0;
 
-      // Consume auto-equipped power-ups
       bird.hasArmor = false;
       runPowerMagnet = false;
       runPowerDouble = false;
@@ -1468,15 +2200,272 @@
       elHudBadges.innerHTML = chips.join("");
     }
 
+    // =========================================================================
+    // SKIN-SPECIFIC FLAP PARTICLES (VFX)
+    // =========================================================================
+    function spawnSkinFlapVfx(skin) {
+      const x = bird.x - 10;
+      const y = bird.y + 6;
+      const vfx = skin.flapVfx || "feather";
+
+      const pushP = (opts) => {
+        particles.push(Object.assign({
+          x, y,
+          vx: -60 - Math.random() * 60,
+          vy: 20 + (Math.random() - 0.5) * 80,
+          size: 4,
+          color: "#ffffff",
+          life: 0.45,
+          maxLife: 0.45,
+          gravity: 160,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 10,
+          shape: "circle"
+        }, opts));
+      };
+
+      switch (vfx) {
+        case "fire":
+          for (let i = 0; i < 9; i++) {
+            pushP({
+              vx: -55 - Math.random() * 85,
+              vy: 20 + (Math.random() - 0.5) * 90,
+              size: 3.5 + Math.random() * 4,
+              color: ["#fef08a", "#f97316", "#ef4444"][i % 3],
+              life: 0.4 + Math.random() * 0.25,
+              maxLife: 0.65,
+              gravity: -90,
+              shape: "diamond"
+            });
+          }
+          break;
+        case "pixel":
+          for (let i = 0; i < 8; i++) {
+            pushP({
+              vx: -70 - Math.random() * 70,
+              vy: (Math.random() - 0.5) * 95,
+              size: 4 + Math.random() * 3,
+              color: ["#22d3ee", "#38bdf8", "#a855f7"][i % 3],
+              life: 0.42,
+              maxLife: 0.42,
+              gravity: 30,
+              vrot: 0,
+              shape: "square"
+            });
+          }
+          break;
+        case "shuriken":
+          for (let i = 0; i < 6; i++) {
+            pushP({
+              vx: -70 - Math.random() * 70,
+              vy: 15 + (Math.random() - 0.5) * 80,
+              size: i < 2 ? 5.5 : 4,
+              color: i < 2 ? "#e2e8f0" : "#475569",
+              life: 0.48,
+              maxLife: 0.48,
+              gravity: i < 2 ? 90 : -30,
+              vrot: 18,
+              shape: i < 2 ? "star" : "circle"
+            });
+          }
+          break;
+        case "snow":
+          for (let i = 0; i < 8; i++) {
+            pushP({
+              vx: -40 - Math.random() * 60,
+              vy: 25 + (Math.random() - 0.5) * 70,
+              size: 4.5 + Math.random() * 2.5,
+              color: ["#ffffff", "#bae6fd", "#7dd3fc"][i % 3],
+              life: 0.6,
+              maxLife: 0.6,
+              gravity: 65,
+              shape: "star"
+            });
+          }
+          break;
+        case "petal":
+          for (let i = 0; i < 8; i++) {
+            pushP({
+              vx: -45 - Math.random() * 65,
+              vy: 15 + (Math.random() - 0.5) * 85,
+              size: 5 + Math.random() * 2.5,
+              color: ["#fbcfe8", "#f472b6", "#ffffff"][i % 3],
+              life: 0.68,
+              maxLife: 0.68,
+              gravity: 55,
+              shape: "petal"
+            });
+          }
+          break;
+        case "goldspark":
+          for (let i = 0; i < 10; i++) {
+            pushP({
+              vx: -60 - Math.random() * 80,
+              vy: (Math.random() - 0.5) * 100,
+              size: 4 + Math.random() * 3.5,
+              color: ["#fef08a", "#eab308", "#10b981"][i % 3],
+              life: 0.5,
+              maxLife: 0.5,
+              gravity: 40,
+              shape: "star"
+            });
+          }
+          break;
+        case "arcane":
+          for (let i = 0; i < 9; i++) {
+            pushP({
+              vx: -50 - Math.random() * 80,
+              vy: (Math.random() - 0.5) * 100,
+              size: i === 0 ? 11 : 4.5,
+              color: ["#e9d5ff", "#a855f7", "#fde047"][i % 3],
+              life: 0.52,
+              maxLife: 0.52,
+              gravity: 20,
+              shape: i === 0 ? "ring" : "star"
+            });
+          }
+          break;
+        case "jet":
+          pushP({
+            vx: -100, vy: 15, size: 9, color: "#38bdf8",
+            life: 0.35, maxLife: 0.35, gravity: 0, shape: "ring"
+          });
+          for (let i = 0; i < 7; i++) {
+            pushP({
+              vx: -95 - Math.random() * 80,
+              vy: 10 + (Math.random() - 0.5) * 55,
+              size: 3.5 + Math.random() * 3,
+              color: ["#38bdf8", "#f97316", "#f8fafc"][i % 3],
+              life: 0.35,
+              maxLife: 0.35,
+              gravity: 20,
+              shape: "diamond"
+            });
+          }
+          break;
+        case "bubble":
+          for (let i = 0; i < 9; i++) {
+            pushP({
+              vx: -45 - Math.random() * 65,
+              vy: (Math.random() - 0.5) * 80,
+              size: 3.5 + Math.random() * 4.5,
+              color: ["#67e8f9", "#ecfeff", "#38bdf8"][i % 3],
+              life: 0.62,
+              maxLife: 0.62,
+              gravity: -55,
+              shape: "ring"
+            });
+          }
+          break;
+        case "lightning":
+          for (let i = 0; i < 9; i++) {
+            pushP({
+              vx: -70 - Math.random() * 90,
+              vy: (Math.random() - 0.5) * 120,
+              size: 4.5 + Math.random() * 3,
+              color: ["#fef08a", "#38bdf8", "#ffffff"][i % 3],
+              life: 0.34,
+              maxLife: 0.34,
+              gravity: 0,
+              shape: "diamond"
+            });
+          }
+          break;
+        case "batmist":
+          for (let i = 0; i < 9; i++) {
+            pushP({
+              vx: -50 - Math.random() * 75,
+              vy: (Math.random() - 0.5) * 90,
+              size: 4.5 + Math.random() * 3.5,
+              color: ["#7e22ce", "#dc2626", "#1e1b4b"][i % 3],
+              life: 0.55,
+              maxLife: 0.55,
+              gravity: -35,
+              shape: i % 2 === 0 ? "diamond" : "circle"
+            });
+          }
+          break;
+        case "holy":
+          pushP({
+            vx: -40, vy: 5, size: 12, color: "#fef08a",
+            life: 0.42, maxLife: 0.42, gravity: 0, shape: "ring"
+          });
+          for (let i = 0; i < 10; i++) {
+            pushP({
+              vx: -50 - Math.random() * 75,
+              vy: (Math.random() - 0.5) * 100,
+              size: 5 + Math.random() * 3,
+              color: ["#ffffff", "#fef08a", "#fde047"][i % 3],
+              life: 0.6,
+              maxLife: 0.6,
+              gravity: 35,
+              shape: i % 2 === 0 ? "petal" : "star"
+            });
+          }
+          break;
+        case "cosmic":
+          pushP({
+            vx: -45, vy: 0, size: 13, color: "#e879f9",
+            life: 0.45, maxLife: 0.45, gravity: 0, shape: "ring"
+          });
+          for (let i = 0; i < 11; i++) {
+            pushP({
+              vx: -55 - Math.random() * 85,
+              vy: (Math.random() - 0.5) * 115,
+              size: 4 + Math.random() * 3.5,
+              color: ["#c084fc", "#38bdf8", "#fde047", "#f472b6"][i % 4],
+              life: 0.62,
+              maxLife: 0.62,
+              gravity: 10,
+              shape: "star"
+            });
+          }
+          break;
+        case "hellfire":
+          pushP({
+            vx: -60, vy: 10, size: 13, color: "#ef4444",
+            life: 0.4, maxLife: 0.4, gravity: -30, shape: "ring"
+          });
+          for (let i = 0; i < 12; i++) {
+            pushP({
+              vx: -65 - Math.random() * 95,
+              vy: 15 + (Math.random() - 0.5) * 105,
+              size: 4.5 + Math.random() * 4,
+              color: ["#facc15", "#f97316", "#dc2626", "#1c1917"][i % 4],
+              life: 0.55,
+              maxLife: 0.55,
+              gravity: -110,
+              shape: "diamond"
+            });
+          }
+          break;
+        default: // classic feather
+          for (let i = 0; i < 6; i++) {
+            pushP({
+              vx: -45 - Math.random() * 55,
+              vy: 15 + (Math.random() - 0.5) * 65,
+              size: 4 + Math.random() * 2,
+              color: i % 2 === 0 ? "#ffffff" : "#fef08a",
+              life: 0.45,
+              maxLife: 0.45,
+              gravity: 120,
+              shape: "petal"
+            });
+          }
+          break;
+      }
+    }
+
     function flap() {
       if (state === STATES.READY) {
         showScreen(STATES.PLAYING);
       }
       if (state !== STATES.PLAYING) return;
+      const skin = getSkin(save.equippedSkin);
       bird.vy = FLAP_VEL;
       bird.wingPhase = 0;
-      SFX.flap();
-      spawnParticles(bird.x - 10, bird.y + 6, "#ffffff", 5, 70);
+      SFX.flap(skin);
+      spawnSkinFlapVfx(skin);
     }
 
     // =========================================================================
@@ -1487,8 +2476,7 @@
         const ang = Math.random() * Math.PI * 2;
         const spd = (0.35 + Math.random() * 0.85) * speed;
         particles.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd - (isShard ? 80 : 20),
           size: isShard ? 3.5 + Math.random() * 4 : 2.5 + Math.random() * 3,
@@ -1498,20 +2486,18 @@
           gravity: isShard ? 520 : 220,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 12,
-          isShard: !!isShard
+          shape: isShard ? "square" : "circle"
         });
       }
     }
 
     function addPopup(x, y, text, color, scale) {
       popups.push({
-        x,
-        y,
-        text,
+        x, y, text,
         color: color || "#fde047",
         scale: scale || 1,
-        life: 1.0,
-        maxLife: 1.0
+        life: 1.15,
+        maxLife: 1.15
       });
     }
 
@@ -1536,7 +2522,6 @@
         passed: false
       });
 
-      // Coin inside pipe gap (75% chance)
       if (Math.random() < 0.75) {
         coins.push({
           x: x + PIPE_WIDTH / 2,
@@ -1546,7 +2531,6 @@
         });
       }
 
-      // Between pipes: either a Random Energy Orb or a 3-coin arc
       const midX = x + PIPE_WIDTH / 2 + 122;
       if (pipesSpawnedCount >= 2 && pipesSpawnedCount % 3 === 0 && Math.random() < 0.72) {
         const orbDef = ORB_TYPES[Math.floor(Math.random() * ORB_TYPES.length)];
@@ -1593,13 +2577,10 @@
       }
 
       if (bird.hasArmor) {
-        // Armor absorbs 1 hit and shatters!
         bird.hasArmor = false;
         bird.invuln = 1.6;
         bird.vy = FLAP_VEL * 0.92;
-        if (fromGround) {
-          bird.y = PLAY_H - bird.r - 4;
-        }
+        if (fromGround) bird.y = PLAY_H - bird.r - 4;
         shakeTimer = 0.28;
         flashAlpha = 0.55;
         SFX.armorBreak();
@@ -1609,19 +2590,15 @@
         return;
       }
 
-      // Game Over
       SFX.hit();
       shakeTimer = 0.35;
       flashAlpha = 0.75;
       spawnParticles(bird.x, bird.y, ["#facc15", "#f97316", "#ffffff"], 18, 180, true);
 
-      if (score > save.best) {
-        save.best = score;
-      }
+      if (score > save.best) save.best = score;
       save.coins += runCoins;
       persist();
 
-      // Medal determination
       let medal = { icon: "🕊️", bg: "linear-gradient(135deg,#475569,#1e293b)", text: "Score 10+ to earn a Bronze Medal!" };
       if (score >= 50) {
         medal = { icon: "💎", bg: "linear-gradient(135deg,#e0f2fe,#38bdf8)", text: "PLATINUM MEDAL! Legendary flight!" };
@@ -1673,14 +2650,13 @@
     function update(dt) {
       timeElapsed += dt;
 
-      // Clouds drift always
       clouds.forEach(c => {
         c.x -= c.v * dt;
         if (c.x < -70) c.x = WORLD_W + 70;
       });
 
       const speedScale = activeOrbs.slowmo > 0 ? 0.58 : 1.0;
-      const pipeSpeed = (BASE_PIPE_SPEED + Math.min(score, 45) * 1.6) * speedScale;
+      const pipeSpeed = (BASE_PIPE_SPEED + Math.min(score, 80) * 1.35) * speedScale;
 
       if (state === STATES.MENU || state === STATES.SHOP || state === STATES.READY) {
         groundOffset = (groundOffset + BASE_PIPE_SPEED * 0.55 * dt) % 36;
@@ -1696,7 +2672,6 @@
         cityOffset = (cityOffset + pipeSpeed * 0.16 * dt) % WORLD_W;
         bushOffset = (bushOffset + pipeSpeed * 0.38 * dt) % WORLD_W;
 
-        // Countdown orb powers
         let anyOrb = false;
         for (const key in activeOrbs) {
           if (activeOrbs[key] > 0) {
@@ -1704,29 +2679,23 @@
             anyOrb = true;
           }
         }
-        if (anyOrb || elOrbBars.children.length > 0) {
-          updateOrbHUD();
-        }
+        if (anyOrb || elOrbBars.children.length > 0) updateOrbHUD();
 
-        // Bird physics
         if (bird.invuln > 0) bird.invuln = Math.max(0, bird.invuln - dt);
         bird.vy = Math.min(MAX_FALL, bird.vy + GRAVITY * dt);
         bird.y += bird.vy * dt;
         bird.wingPhase += dt * (bird.vy < 0 ? 22 : 9);
 
-        // Rotation: upward snap on flap, smooth nosedive on fall
         const targetRot = bird.vy < 0
           ? -0.45
           : Math.min(Math.PI * 0.45, (bird.vy / MAX_FALL) * 1.25);
         bird.rot += (targetRot - bird.rot) * Math.min(1, dt * 10);
 
-        // Ceiling clamp
         if (bird.y < bird.r + 4) {
           bird.y = bird.r + 4;
           if (bird.vy < 0) bird.vy = 0;
         }
 
-        // Ground collision
         if (bird.y + bird.r >= PLAY_H) {
           if (activeOrbs.phase > 0) {
             bird.y = PLAY_H - bird.r - 2;
@@ -1737,37 +2706,45 @@
           }
         }
 
-        // Spawn pipes
         pipeSpawnTimer -= dt * speedScale;
         if (pipeSpawnTimer <= 0) {
           spawnPipeSet();
           pipeSpawnTimer = PIPE_INTERVAL;
         }
 
-        // Update pipes & check collisions
-        const hitR = bird.r - 3; // forgiving circular hitbox
+        const hitR = bird.r - 3;
         for (let i = pipes.length - 1; i >= 0; i--) {
           const p = pipes[i];
           p.x -= pipeSpeed * dt;
 
-          // Score check
           if (!p.passed && p.x + p.w < bird.x) {
             p.passed = true;
             score += 1;
             elLiveScore.textContent = score;
+
+            // Check 50-Pipe Landscape Biome Transition!
+            const nextBiome = getBiomeIndex(score);
+            if (nextBiome !== currentBiomeIdx) {
+              currentBiomeIdx = nextBiome;
+              const b = BIOMES[currentBiomeIdx];
+              flashAlpha = 0.65;
+              SFX.biomeChange();
+              syncTopBar();
+              spawnParticles(WORLD_W / 2, 180, ["#ffffff", "#fde047", "#38bdf8", "#f472b6"], 36, 260, true);
+              addPopup(WORLD_W / 2, 185, b.icon + " " + b.name.toUpperCase() + "!", "#ffffff", 1.35);
+            }
+
             if (score % 5 === 0) {
-              // 5-Pipe Milestone Bonus (+10 Coins!)
               runCoins += 10;
-              SFX.milestone();
-              spawnParticles(WORLD_W / 2, 130, ["#facc15", "#22c55e", "#38bdf8", "#f472b6", "#fb923c"], 28, 220, true);
-              addPopup(WORLD_W / 2, 145, "5 PIPES! +10 COINS!", "#fde047", 1.25);
+              if (score % 50 !== 0) SFX.milestone();
+              spawnParticles(WORLD_W / 2, 130, ["#facc15", "#22c55e", "#38bdf8", "#f472b6", "#fb923c"], 26, 220, true);
+              addPopup(WORLD_W / 2, 145, "5 PIPES! +10 COINS!", "#fde047", 1.2);
               elTopCoins.textContent = save.coins + runCoins;
             } else {
               SFX.score();
             }
           }
 
-          // Pipe collision (skipped when Phase Shield orb is active)
           if (activeOrbs.phase <= 0) {
             const topH = p.gapY - p.gap / 2;
             const botY = p.gapY + p.gap / 2;
@@ -1779,12 +2756,9 @@
             }
           }
 
-          if (p.x + p.w < -40) {
-            pipes.splice(i, 1);
-          }
+          if (p.x + p.w < -40) pipes.splice(i, 1);
         }
 
-        // Update coins
         const magnetRadius = activeOrbs.hyperMagnet > 0 ? 220 : (runPowerMagnet ? 125 : 0);
         const magnetPull = activeOrbs.hyperMagnet > 0 ? 520 : 310;
         const coinMult = (runPowerDouble ? 2 : 1) * (activeOrbs.surge > 0 ? 2 : 1);
@@ -1812,11 +2786,9 @@
             coins.splice(i, 1);
             continue;
           }
-
           if (c.x < -30) coins.splice(i, 1);
         }
 
-        // Update random energy orbs
         for (let i = orbs.length - 1; i >= 0; i--) {
           const o = orbs[i];
           o.x -= pipeSpeed * dt;
@@ -1833,12 +2805,10 @@
             orbs.splice(i, 1);
             continue;
           }
-
           if (o.x < -40) orbs.splice(i, 1);
         }
       }
 
-      // Particles update
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.life -= dt;
@@ -1852,7 +2822,6 @@
         pt.rot += pt.vrot * dt;
       }
 
-      // Floating popups update
       for (let i = popups.length - 1; i >= 0; i--) {
         const pop = popups[i];
         pop.life -= dt;
@@ -1861,39 +2830,79 @@
       }
 
       if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
-      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.4);
+      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
     }
 
     // =========================================================================
-    // RENDERING
+    // RENDERING (6 BIOME LANDSCAPES + CUSTOM PARTICLE SHAPES)
     // =========================================================================
     function drawSkyAndParallax() {
-      // Sky gradient (shifts cooler during Slow-Mo)
+      const b = BIOMES[currentBiomeIdx];
+
+      // Sky gradient (shifts slightly cooler during Slow-Mo orb)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, PLAY_H);
       if (activeOrbs.slowmo > 0) {
         skyGrad.addColorStop(0, "#1e1b4b");
         skyGrad.addColorStop(0.55, "#4338ca");
         skyGrad.addColorStop(1, "#818cf8");
       } else {
-        skyGrad.addColorStop(0, "#0284c7");
-        skyGrad.addColorStop(0.55, "#38bdf8");
-        skyGrad.addColorStop(1, "#bae6fd");
+        skyGrad.addColorStop(0, b.sky[0]);
+        skyGrad.addColorStop(0.55, b.sky[1]);
+        skyGrad.addColorStop(1, b.sky[2]);
       }
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, WORLD_W, PLAY_H);
 
-      // Soft sun glow
-      ctx.fillStyle = "rgba(254, 240, 138, 0.25)";
-      ctx.beginPath();
-      ctx.arc(320, 95, 58, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(254, 249, 195, 0.7)";
-      ctx.beginPath();
-      ctx.arc(320, 95, 28, 0, Math.PI * 2);
-      ctx.fill();
+      // Stars for Cyber Night, Cosmos, or Slow-Mo
+      if (b.id === "cybernight" || b.id === "cosmos" || activeOrbs.slowmo > 0) {
+        stars.forEach(s => {
+          const alpha = 0.4 + 0.6 * Math.abs(Math.sin(timeElapsed * 2.2 + s.twinkle));
+          ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Aurora ribbons for Frozen Tundra
+      if (b.id === "tundra") {
+        ctx.save();
+        ctx.globalAlpha = 0.25;
+        const aurGrad = ctx.createLinearGradient(0, 40, WORLD_W, 180);
+        aurGrad.addColorStop(0, "#34d399");
+        aurGrad.addColorStop(0.5, "#38bdf8");
+        aurGrad.addColorStop(1, "#a78bfa");
+        ctx.fillStyle = aurGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 90);
+        for (let x = 0; x <= WORLD_W; x += 25) {
+          ctx.lineTo(x, 85 + Math.sin(x * 0.02 + timeElapsed * 1.4) * 22);
+        }
+        ctx.lineTo(WORLD_W, 155);
+        ctx.lineTo(0, 145);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Sun / Moon / Ringed Planet
+      const sun = b.sun;
+      ctx.fillStyle = sun.glow;
+      ctx.beginPath(); ctx.arc(sun.x, sun.y, sun.r * 2.0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = sun.core;
+      ctx.beginPath(); ctx.arc(sun.x, sun.y, sun.r, 0, Math.PI * 2); ctx.fill();
+      if (sun.crescent) {
+        ctx.fillStyle = b.sky[1];
+        ctx.beginPath(); ctx.arc(sun.x + 10, sun.y - 6, sun.r * 0.85, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sun.ringed) {
+        ctx.strokeStyle = "rgba(56,189,248,0.7)";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(sun.x, sun.y, sun.r * 1.9, sun.r * 0.45, -0.32, 0, Math.PI * 2); ctx.stroke();
+      }
 
       // Parallax clouds
-      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.fillStyle = b.cloudColor;
       clouds.forEach(c => {
         ctx.save();
         ctx.translate(c.x, c.y);
@@ -1907,50 +2916,114 @@
         ctx.restore();
       });
 
-      // Distant city skyline
-      ctx.fillStyle = activeOrbs.slowmo > 0 ? "rgba(49, 46, 129, 0.55)" : "rgba(14, 116, 144, 0.32)";
-      const buildings = [
-        [0, 56, 36], [40, 92, 42], [88, 68, 34], [128, 108, 48],
-        [182, 74, 38], [226, 98, 46], [278, 62, 36], [320, 88, 44], [370, 72, 30]
-      ];
+      // Far landscape layer (unique per biome!)
+      ctx.fillStyle = b.farColor;
       for (let tile = 0; tile < 2; tile++) {
         const baseX = tile * WORLD_W - cityOffset;
-        buildings.forEach(b => {
-          ctx.fillRect(baseX + b[0], PLAY_H - b[1], b[2], b[1]);
-        });
+        if (b.id === "desert") {
+          // Pyramids
+          const pyrs = [[20, 110, 120], [160, 80, 95], [270, 125, 130]];
+          pyrs.forEach(p => {
+            ctx.beginPath();
+            ctx.moveTo(baseX + p[0], PLAY_H);
+            ctx.lineTo(baseX + p[0] + p[1] / 2, PLAY_H - p[2]);
+            ctx.lineTo(baseX + p[0] + p[1], PLAY_H);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else if (b.id === "tundra" || b.id === "volcano") {
+          // Jagged peaks / volcanoes
+          const peaks = [[0, 120, 130], [95, 140, 160], [210, 110, 115], [295, 130, 145]];
+          peaks.forEach(p => {
+            ctx.beginPath();
+            ctx.moveTo(baseX + p[0], PLAY_H);
+            ctx.lineTo(baseX + p[0] + p[1] * 0.45, PLAY_H - p[2]);
+            ctx.lineTo(baseX + p[0] + p[1] * 0.55, PLAY_H - p[2] + (b.id === "volcano" ? 12 : 0));
+            ctx.lineTo(baseX + p[0] + p[1], PLAY_H);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else if (b.id === "cosmos") {
+          // Floating crystal spires
+          const spires = [[30, 32, 120], [110, 44, 155], [205, 36, 110], [290, 48, 165], [360, 30, 100]];
+          spires.forEach(sp => {
+            ctx.beginPath();
+            ctx.moveTo(baseX + sp[0], PLAY_H);
+            ctx.lineTo(baseX + sp[0] + sp[1] / 2, PLAY_H - sp[2]);
+            ctx.lineTo(baseX + sp[0] + sp[1], PLAY_H);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else {
+          // City skyline (Meadow & Cyber Night)
+          const buildings = [
+            [0, 56, 36], [40, 92, 42], [88, 68, 34], [128, 108, 48],
+            [182, 74, 38], [226, 98, 46], [278, 62, 36], [320, 88, 44], [370, 72, 30]
+          ];
+          buildings.forEach(bl => {
+            ctx.fillRect(baseX + bl[0], PLAY_H - bl[1], bl[2], bl[1]);
+            if (b.id === "cybernight") {
+              ctx.fillStyle = "rgba(34,211,238,0.45)";
+              for (let wy = PLAY_H - bl[1] + 8; wy < PLAY_H - 16; wy += 14) {
+                ctx.fillRect(baseX + bl[0] + 6, wy, 6, 6);
+                ctx.fillRect(baseX + bl[0] + bl[2] - 12, wy, 6, 6);
+              }
+              ctx.fillStyle = b.farColor;
+            }
+          });
+        }
       }
 
-      // Foreground rolling bushes
-      ctx.fillStyle = activeOrbs.slowmo > 0 ? "#312e81" : "#16a34a";
+      // Near foreground silhouettes
+      ctx.fillStyle = b.nearColor;
       for (let tile = 0; tile < 2; tile++) {
         const baseX = tile * WORLD_W - bushOffset;
-        for (let bx = 0; bx <= WORLD_W; bx += 44) {
-          ctx.beginPath();
-          ctx.arc(baseX + bx, PLAY_H, 28, Math.PI, 0);
-          ctx.fill();
+        if (b.id === "tundra") {
+          // Pine trees
+          for (let bx = 0; bx <= WORLD_W; bx += 48) {
+            ctx.beginPath();
+            ctx.moveTo(baseX + bx, PLAY_H);
+            ctx.lineTo(baseX + bx + 16, PLAY_H - 46);
+            ctx.lineTo(baseX + bx + 32, PLAY_H);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (b.id === "desert") {
+          // Rolling sand dunes
+          for (let bx = 0; bx <= WORLD_W; bx += 80) {
+            ctx.beginPath();
+            ctx.ellipse(baseX + bx, PLAY_H, 55, 24, 0, Math.PI, 0);
+            ctx.fill();
+          }
+        } else {
+          // Rolling bushes / obsidian hills / cosmic hills
+          for (let bx = 0; bx <= WORLD_W; bx += 44) {
+            ctx.beginPath();
+            ctx.arc(baseX + bx, PLAY_H, 28, Math.PI, 0);
+            ctx.fill();
+          }
         }
       }
     }
 
     function drawPipeRect(x, y, w, h, isTop) {
       if (h <= 0) return;
+      const pCols = BIOMES[currentBiomeIdx].pipe;
       const grad = ctx.createLinearGradient(x, 0, x + w, 0);
-      grad.addColorStop(0, "#15803d");
-      grad.addColorStop(0.28, "#4ade80");
-      grad.addColorStop(0.52, "#22c55e");
-      grad.addColorStop(1, "#14532d");
+      grad.addColorStop(0, pCols[0]);
+      grad.addColorStop(0.28, pCols[1]);
+      grad.addColorStop(0.52, pCols[2]);
+      grad.addColorStop(1, pCols[3]);
 
       ctx.fillStyle = grad;
-      ctx.strokeStyle = "#052e16";
+      ctx.strokeStyle = pCols[4];
       ctx.lineWidth = 2.5;
       ctx.fillRect(x, y, w, h);
       ctx.strokeRect(x, y, w, h);
 
-      // Glossy highlight strip
       ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
       ctx.fillRect(x + 9, y, 7, h);
 
-      // Pipe cap
       const capH = 26;
       const capX = x - 5;
       const capW = w + 10;
@@ -1966,9 +3039,7 @@
 
     function drawPipes() {
       ctx.save();
-      if (activeOrbs.phase > 0) {
-        ctx.globalAlpha = 0.55;
-      }
+      if (activeOrbs.phase > 0) ctx.globalAlpha = 0.55;
       pipes.forEach(p => {
         const topH = p.gapY - p.gap / 2;
         const botY = p.gapY + p.gap / 2;
@@ -1988,15 +3059,10 @@
         ctx.fillStyle = "#facc15";
         ctx.strokeStyle = "#92400e";
         ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, c.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = "#fef08a";
-        ctx.beginPath();
-        ctx.arc(0, 0, c.r * 0.6, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, c.r * 0.6, 0, Math.PI * 2); ctx.fill();
 
         ctx.fillStyle = "#b45309";
         ctx.font = "900 10px sans-serif";
@@ -2013,24 +3079,16 @@
         ctx.save();
         ctx.translate(o.x, o.y);
 
-        // Outer glow
         ctx.fillStyle = o.def.color;
         ctx.globalAlpha = 0.28;
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r * 1.65 * pulse, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, o.r * 1.65 * pulse, 0, Math.PI * 2); ctx.fill();
 
-        // Core sphere
         ctx.globalAlpha = 1;
         ctx.fillStyle = o.def.color;
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r * pulse, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, o.r * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        // Icon
         ctx.font = "14px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -2040,12 +3098,11 @@
     }
 
     function drawGround() {
-      // Grass strip
-      ctx.fillStyle = "#22c55e";
+      const b = BIOMES[currentBiomeIdx];
+      ctx.fillStyle = b.grass[0];
       ctx.fillRect(0, PLAY_H, WORLD_W, 18);
 
-      // Diagonal grass stripes
-      ctx.fillStyle = "#4ade80";
+      ctx.fillStyle = b.grass[1];
       for (let x = -36; x < WORLD_W + 36; x += 36) {
         const sx = x - groundOffset;
         ctx.beginPath();
@@ -2057,20 +3114,17 @@
         ctx.fill();
       }
 
-      // Grass border
-      ctx.fillStyle = "#14532d";
+      ctx.fillStyle = b.grass[2];
       ctx.fillRect(0, PLAY_H, WORLD_W, 3);
       ctx.fillRect(0, PLAY_H + 16, WORLD_W, 3);
 
-      // Dirt base
       const dirtGrad = ctx.createLinearGradient(0, PLAY_H + 18, 0, WORLD_H);
-      dirtGrad.addColorStop(0, "#d9b372");
-      dirtGrad.addColorStop(1, "#a67c46");
+      dirtGrad.addColorStop(0, b.dirt[0]);
+      dirtGrad.addColorStop(1, b.dirt[1]);
       ctx.fillStyle = dirtGrad;
       ctx.fillRect(0, PLAY_H + 19, WORLD_W, GROUND_H - 19);
 
-      // Subtle pebbles
-      ctx.fillStyle = "rgba(120, 75, 30, 0.25)";
+      ctx.fillStyle = b.dirt[2];
       for (let x = -36; x < WORLD_W + 36; x += 36) {
         const sx = x - groundOffset;
         ctx.fillRect(sx + 8, PLAY_H + 34, 10, 5);
@@ -2083,49 +3137,73 @@
       ctx.translate(bird.x, bird.y);
       ctx.rotate(bird.rot);
 
-      // Blink during invulnerability
       if (bird.invuln > 0 && Math.floor(bird.invuln * 18) % 2 === 0) {
         ctx.globalAlpha = 0.42;
       }
 
-      // Phase shield aura
       if (activeOrbs.phase > 0) {
         ctx.save();
         ctx.strokeStyle = "#22d3ee";
         ctx.fillStyle = "rgba(34, 211, 238, 0.22)";
         ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, 24 + Math.sin(timeElapsed * 12) * 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 24 + Math.sin(timeElapsed * 12) * 2, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
         ctx.restore();
       }
 
-      // Hyper magnet ring
       if (activeOrbs.hyperMagnet > 0) {
         ctx.save();
         ctx.strokeStyle = "rgba(244, 114, 182, 0.65)";
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.arc(0, 0, 29, timeElapsed * 4, timeElapsed * 4 + Math.PI * 2);
+        ctx.beginPath(); ctx.arc(0, 0, 29, timeElapsed * 4, timeElapsed * 4 + Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
 
-      renderBirdToContext(ctx, getSkin(save.equippedSkin), bird.hasArmor, bird.wingPhase);
+      renderBirdToContext(ctx, getSkin(save.equippedSkin), bird.hasArmor, bird.wingPhase, timeElapsed);
       ctx.restore();
     }
 
     function drawParticlesAndPopups() {
       particles.forEach(pt => {
+        const ratio = Math.max(0, pt.life / pt.maxLife);
         ctx.save();
-        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.globalAlpha = ratio;
         ctx.translate(pt.x, pt.y);
         ctx.rotate(pt.rot);
         ctx.fillStyle = pt.color;
-        if (pt.isShard) {
-          ctx.fillRect(-pt.size / 2, -pt.size / 2, pt.size, pt.size * 0.7);
+        ctx.strokeStyle = pt.color;
+
+        if (pt.shape === "square") {
+          ctx.fillRect(-pt.size / 2, -pt.size / 2, pt.size, pt.size);
+        } else if (pt.shape === "diamond") {
+          ctx.beginPath();
+          ctx.moveTo(0, -pt.size);
+          ctx.lineTo(pt.size * 0.7, 0);
+          ctx.lineTo(0, pt.size);
+          ctx.lineTo(-pt.size * 0.7, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else if (pt.shape === "petal") {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pt.size, pt.size * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pt.shape === "ring") {
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, pt.size * (1.4 - ratio * 0.5), 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (pt.shape === "star") {
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const r = (k % 2 === 0) ? pt.size : pt.size * 0.42;
+            const a = (k * Math.PI) / 4;
+            if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath();
+          ctx.fill();
         } else {
           ctx.beginPath();
           ctx.arc(0, 0, pt.size, 0, Math.PI * 2);
@@ -2141,7 +3219,7 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(15, 23, 42, 0.9)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.92)";
         ctx.strokeText(pop.text, pop.x, pop.y);
         ctx.fillStyle = pop.color;
         ctx.fillText(pop.text, pop.x, pop.y);
@@ -2156,7 +3234,6 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
-      // Scale world (400x680) to fill canvas cleanly
       const scaleX = cw / WORLD_W;
       const scaleY = ch / WORLD_H;
       ctx.scale(scaleX, scaleY);
@@ -2197,6 +3274,7 @@
     // INPUT & BUTTON HANDLERS
     // =========================================================================
     function handleCanvasInput(e) {
+      unlockAudio();
       if (state === STATES.READY || state === STATES.PLAYING) {
         if (e && e.cancelable) e.preventDefault();
         flap();
@@ -2207,6 +3285,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+        unlockAudio();
         if (state === STATES.READY || state === STATES.PLAYING) {
           e.preventDefault();
           flap();
@@ -2222,6 +3301,7 @@
       if (!el) return;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
+        unlockAudio();
         el.blur();
         fn();
       });
@@ -2240,11 +3320,23 @@
     bindBtn("tab-powers", () => { shopTab = "powers"; renderShop(); });
     bindBtn("tab-skins", () => { shopTab = "skins"; renderShop(); });
 
+    // Tier filter buttons
+    elTierFilters.querySelectorAll(".tier-pill").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        unlockAudio();
+        skinTierFilter = btn.getAttribute("data-tier") || "all";
+        elTierFilters.querySelectorAll(".tier-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderShop();
+      });
+    });
+
     bindBtn("btn-sfx", () => {
       save.sfx = !save.sfx;
       persist();
       syncTopBar();
-      showToast(save.sfx ? "Sound ON" : "Sound MUTED");
+      if (save.sfx) SFX.coin();
+      showToast(save.sfx ? "Sound ON 🔊" : "Sound MUTED 🔇");
     });
 
     bindBtn("btn-fs", () => {
